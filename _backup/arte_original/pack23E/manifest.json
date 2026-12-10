@@ -1,0 +1,1378 @@
+{
+  "schema": "barna84.motion.study.23e.v1",
+  "pack": "23E",
+  "status": "PROVISIONAL_STUDIES_NOT_FOR_INTEGRATION",
+  "basePacks": [
+    "23A",
+    "23D"
+  ],
+  "engineModified": false,
+  "validatedFullCycles": 0,
+  "generatedMotionPreviewFrames": 20,
+  "singleContactCandidates": 1,
+  "animationPreviews": 3,
+  "clips": [
+    {
+      "key": "rival_carrera_estudio_SE",
+      "character": "rival",
+      "name": "Rival",
+      "action": "carrera_estudio",
+      "direction": "SE",
+      "frameCount": 8,
+      "previewFrameMs": 120,
+      "sourceFrameMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "loopForPreviewOnly": true,
+      "productionMethod": "generated_batch_motion_preview",
+      "status": "PROVISIONAL_NOT_FOR_INTEGRATION",
+      "source": "source/rival_carrera_estudio_SE_original.gif",
+      "sourceSha256": "039dce2f2d5ff0e5079ea618e476492e2a156834206133b46e3454f8be391e5b",
+      "idleReference": "reference/rival_SE_idle.png",
+      "idleAtlasSha256": "e2055ea7eb611cad5af28ef28acd0c63f45b00ae43926c24e2754726f4272abb",
+      "sourceToStandardScale": 0.1946222791293214,
+      "motionReview": [
+        "Frame 4 y 5: elevaciones de pierna muy parecidas; alternancia no confirmada.",
+        "Frame 6 y 7: apoyos muy parecidos.",
+        "Cierre 8 a 1 brusco; marcha demasiado vigorosa. No es una carrera validada."
+      ],
+      "continuityAccepted": false,
+      "anatomicalLateralIdentity": "unverified",
+      "formats": {
+        "standard": {
+          "atlas": "assets/standard/rival_carrera_estudio_SE.webp",
+          "sha256": "71f3973499dc68b100d763abe1fe0f227b8c1bbdec35facde4b969132f003c79",
+          "bytes": 42780,
+          "columns": 8,
+          "rows": 1,
+          "frameWidth": 64,
+          "frameHeight": 96,
+          "pivotPx": [
+            32,
+            84
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                11,
+                6,
+                57,
+                84
+              ],
+              "sourceBounds": [
+                101,
+                21,
+                338,
+                421
+              ],
+              "sha256RGBA": "bafdee0b91bbc7e57c094317adcd038987024b750ff0632a25b3ca55e20f7c5e"
+            },
+            {
+              "index": 1,
+              "rect": [
+                64,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                9,
+                9,
+                56,
+                84
+              ],
+              "sourceBounds": [
+                96,
+                32,
+                339,
+                417
+              ],
+              "sha256RGBA": "4dd596fc3465bba4ac7a55150db664e7e716c19c2ffaa89b140b5eeb521b0e83"
+            },
+            {
+              "index": 2,
+              "rect": [
+                128,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                17,
+                8,
+                47,
+                84
+              ],
+              "sourceBounds": [
+                144,
+                20,
+                298,
+                410
+              ],
+              "sha256RGBA": "43f74739c441a61080b38d742e388ee16f0679fa3d136562892ec18c4fb6cf3d"
+            },
+            {
+              "index": 3,
+              "rect": [
+                192,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                11,
+                11,
+                56,
+                84
+              ],
+              "sourceBounds": [
+                111,
+                16,
+                340,
+                392
+              ],
+              "sha256RGBA": "b291afb292f8c7d625d951820202b96e4d77525f82cd10b51f33b902a03fd9dd"
+            },
+            {
+              "index": 4,
+              "rect": [
+                256,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                15,
+                10,
+                54,
+                85
+              ],
+              "sourceBounds": [
+                132,
+                10,
+                331,
+                393
+              ],
+              "sha256RGBA": "aa0f8a9f56f06fe9a46abafe4595d54024e9cfa3a2bba8aac5f6509f961e9e4b"
+            },
+            {
+              "index": 5,
+              "rect": [
+                320,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                10,
+                6,
+                53,
+                85
+              ],
+              "sourceBounds": [
+                102,
+                13,
+                325,
+                417
+              ],
+              "sha256RGBA": "cbbf4ab67ce1f73ea9a54665f5f6ca2da1c7e55309b9bdd573153aab3242a6cc"
+            },
+            {
+              "index": 6,
+              "rect": [
+                384,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                12,
+                8,
+                46,
+                84
+              ],
+              "sourceBounds": [
+                114,
+                17,
+                290,
+                408
+              ],
+              "sha256RGBA": "26db063bce86a84a88240139733d107865d7ba7fc14eb3139741c0ffd514f54c"
+            },
+            {
+              "index": 7,
+              "rect": [
+                448,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                11,
+                6,
+                55,
+                84
+              ],
+              "sourceBounds": [
+                108,
+                24,
+                335,
+                427
+              ],
+              "sha256RGBA": "f5e4faa19682cdb5d9f630fd69e832de705690003863b2cf4d5afed2d0a6f6a3"
+            }
+          ],
+          "worldScaleMultiplier": 1.0
+        },
+        "hd": {
+          "atlas": "assets/hd/rival_carrera_estudio_SE.webp",
+          "sha256": "c8d41c79d2b91d38624552c3a3b2a7a901ab90ab9e45355201de15c9d34807c3",
+          "bytes": 130152,
+          "columns": 8,
+          "rows": 1,
+          "frameWidth": 128,
+          "frameHeight": 192,
+          "pivotPx": [
+            64,
+            168
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                21,
+                13,
+                113,
+                169
+              ],
+              "sourceBounds": [
+                101,
+                21,
+                338,
+                421
+              ],
+              "sha256RGBA": "42831a39b736c09f0cde1a0cda4fe09d0c749bf70170ef699d46a15e2bae6923"
+            },
+            {
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                18,
+                19,
+                113,
+                169
+              ],
+              "sourceBounds": [
+                96,
+                32,
+                339,
+                417
+              ],
+              "sha256RGBA": "0510429f0c7cb143fb3ebc9273b8370bd3e9e0827e24335a486717576bec75d9"
+            },
+            {
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                34,
+                17,
+                94,
+                169
+              ],
+              "sourceBounds": [
+                144,
+                20,
+                298,
+                410
+              ],
+              "sha256RGBA": "cd68fab4dea041c0fb3b527388117adf22d927560ad097c4a068898c94e4c5a1"
+            },
+            {
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                22,
+                22,
+                111,
+                168
+              ],
+              "sourceBounds": [
+                111,
+                16,
+                340,
+                392
+              ],
+              "sha256RGBA": "51ca5844f8904e8ce5c2ac7fecc14d965564c20f78e6361e29d2a2fc3db9f595"
+            },
+            {
+              "index": 4,
+              "rect": [
+                512,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                31,
+                19,
+                108,
+                168
+              ],
+              "sourceBounds": [
+                132,
+                10,
+                331,
+                393
+              ],
+              "sha256RGBA": "c83734fef5aa196f55c7818651b84d91f73c6be7f712b23eda054efb74a4e57a"
+            },
+            {
+              "index": 5,
+              "rect": [
+                640,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                20,
+                11,
+                107,
+                168
+              ],
+              "sourceBounds": [
+                102,
+                13,
+                325,
+                417
+              ],
+              "sha256RGBA": "3eadc1d1c486d1b0fc3a1be8be0bb07b70a77a2bd53fb647e66b9bcd3be4addb"
+            },
+            {
+              "index": 6,
+              "rect": [
+                768,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                24,
+                16,
+                93,
+                168
+              ],
+              "sourceBounds": [
+                114,
+                17,
+                290,
+                408
+              ],
+              "sha256RGBA": "44b5161de1e3d68f347afce9ab949efae1695a35ba61919154d9157314f72eed"
+            },
+            {
+              "index": 7,
+              "rect": [
+                896,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                22,
+                12,
+                110,
+                169
+              ],
+              "sourceBounds": [
+                108,
+                24,
+                335,
+                427
+              ],
+              "sha256RGBA": "4d89f3c13ba4b122c6e86d2a5b5997ef88496b7c1004d5239e9bd26ae800b831"
+            }
+          ],
+          "worldScaleMultiplier": 0.5
+        }
+      }
+    },
+    {
+      "key": "cazador_marcha_estudio_SE",
+      "character": "cazador",
+      "name": "Cazador",
+      "action": "marcha_estudio",
+      "direction": "SE",
+      "frameCount": 6,
+      "previewFrameMs": 145,
+      "sourceFrameMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loopForPreviewOnly": true,
+      "productionMethod": "generated_batch_motion_preview",
+      "status": "PROVISIONAL_NOT_FOR_INTEGRATION",
+      "source": "source/cazador_marcha_estudio_SE_original.gif",
+      "sourceSha256": "ca9be0ff21969bf4ac2411ec4dd1308a097350cfaf808f47f6b917f42a09334c",
+      "idleReference": "reference/cazador_SE_idle.png",
+      "idleAtlasSha256": "147e12e1864804263c4450c2f880e625b2b9ad107668b06c2a4775baab811a1e",
+      "sourceToStandardScale": 0.171875,
+      "motionReview": [
+        "El abrigo cambia de silueta y tiene movimiento secundario dibujado.",
+        "Frame 1 y 5 parecen repetir una extensión; lateralidad parcialmente oculta.",
+        "No hay ocho anclas completas; cierre 6 a 1 abrupto."
+      ],
+      "continuityAccepted": false,
+      "anatomicalLateralIdentity": "unverified",
+      "formats": {
+        "standard": {
+          "atlas": "assets/standard/cazador_marcha_estudio_SE.webp",
+          "sha256": "b6e8b6c96c2e693167c2f7ca76107ff3d7118f0a54d737c42ead68bac8b1abb1",
+          "bytes": 28610,
+          "columns": 6,
+          "rows": 1,
+          "frameWidth": 64,
+          "frameHeight": 96,
+          "pivotPx": [
+            32,
+            84
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                9,
+                7,
+                58,
+                84
+              ],
+              "sourceBounds": [
+                101,
+                27,
+                388,
+                475
+              ],
+              "sha256RGBA": "65ee3b9c03392edb58c9447173d24c41d7597496ce64961653dee0075d692acb"
+            },
+            {
+              "index": 1,
+              "rect": [
+                64,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                11,
+                9,
+                49,
+                85
+              ],
+              "sourceBounds": [
+                124,
+                27,
+                343,
+                467
+              ],
+              "sha256RGBA": "eaf0a599ad2212799c493215f8254f4c67a919c27b414bcc9a6b32dc1c5eebf6"
+            },
+            {
+              "index": 2,
+              "rect": [
+                128,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                13,
+                8,
+                45,
+                84
+              ],
+              "sourceBounds": [
+                139,
+                23,
+                326,
+                467
+              ],
+              "sha256RGBA": "9ab5768bdecc4639c3b3b12ddc2cf436569c73a0d9daaa0201af7753626b8430"
+            },
+            {
+              "index": 3,
+              "rect": [
+                192,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                9,
+                7,
+                46,
+                84
+              ],
+              "sourceBounds": [
+                124,
+                18,
+                342,
+                467
+              ],
+              "sha256RGBA": "1702fd7238d7926fc55e59df1a6ea049275212407e7db1686955a3ddff108aae"
+            },
+            {
+              "index": 4,
+              "rect": [
+                256,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                10,
+                6,
+                57,
+                84
+              ],
+              "sourceBounds": [
+                113,
+                23,
+                386,
+                476
+              ],
+              "sha256RGBA": "f851e49f8b00d65b9599408d45ff604ef3029cd7d19dbc4c48e7ccf8f7da2b1b"
+            },
+            {
+              "index": 5,
+              "rect": [
+                320,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                10,
+                7,
+                50,
+                84
+              ],
+              "sourceBounds": [
+                112,
+                28,
+                346,
+                476
+              ],
+              "sha256RGBA": "e61005ddcfcfbef5eee3dfc10286728e9ab343967294e90645eae7d2451ba921"
+            }
+          ],
+          "worldScaleMultiplier": 1.0
+        },
+        "hd": {
+          "atlas": "assets/hd/cazador_marcha_estudio_SE.webp",
+          "sha256": "b86a34d27a3b741a0b91954b49a2df4c6ba7edf07de09c86d9947819e4e74e26",
+          "bytes": 85218,
+          "columns": 6,
+          "rows": 1,
+          "frameWidth": 128,
+          "frameHeight": 192,
+          "pivotPx": [
+            64,
+            168
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                18,
+                14,
+                117,
+                168
+              ],
+              "sourceBounds": [
+                101,
+                27,
+                388,
+                475
+              ],
+              "sha256RGBA": "6418c3b64063cb1429573c21969263a8e42be79e46b9083195d188c3e729c10c"
+            },
+            {
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                22,
+                17,
+                97,
+                168
+              ],
+              "sourceBounds": [
+                124,
+                27,
+                343,
+                467
+              ],
+              "sha256RGBA": "0d9974f145093cfdd5ea440be9d5690f5692b6361282e04fd037866c778c8b4e"
+            },
+            {
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                27,
+                16,
+                91,
+                169
+              ],
+              "sourceBounds": [
+                139,
+                23,
+                326,
+                467
+              ],
+              "sha256RGBA": "851c211a9fcde02b1da1da37a2301b25201febd762c4cf2c420f8a09a6bf7b51"
+            },
+            {
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                19,
+                14,
+                94,
+                168
+              ],
+              "sourceBounds": [
+                124,
+                18,
+                342,
+                467
+              ],
+              "sha256RGBA": "f742a924a6ece539234f17b5dd0c3b1251b08a4fb008953700f02e71a1950acc"
+            },
+            {
+              "index": 4,
+              "rect": [
+                512,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                20,
+                13,
+                114,
+                169
+              ],
+              "sourceBounds": [
+                113,
+                23,
+                386,
+                476
+              ],
+              "sha256RGBA": "933cd2853684c9dbaf974b28ffeb23eacca6f02cb0210edc7bba5723c7c25ca7"
+            },
+            {
+              "index": 5,
+              "rect": [
+                640,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                21,
+                14,
+                101,
+                168
+              ],
+              "sourceBounds": [
+                112,
+                28,
+                346,
+                476
+              ],
+              "sha256RGBA": "602c7d1c293a065cc5b34f0c351891a9b75666b206ff35a4cb2530a157d81b25"
+            }
+          ],
+          "worldScaleMultiplier": 0.5
+        }
+      }
+    },
+    {
+      "key": "cazador_marcha_estudio_E",
+      "character": "cazador",
+      "name": "Cazador",
+      "action": "marcha_estudio",
+      "direction": "E",
+      "frameCount": 6,
+      "previewFrameMs": 145,
+      "sourceFrameMs": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loopForPreviewOnly": true,
+      "productionMethod": "generated_batch_motion_preview",
+      "status": "PROVISIONAL_NOT_FOR_INTEGRATION",
+      "source": "source/cazador_marcha_estudio_E_original.gif",
+      "sourceSha256": "01782734a11d6892f9f13457d042ffbcc6c6d28ed1894b002b9bc7822ed8f3d1",
+      "idleReference": "reference/cazador_E_idle.png",
+      "idleAtlasSha256": "147e12e1864804263c4450c2f880e625b2b9ad107668b06c2a4775baab811a1e",
+      "sourceToStandardScale": 0.15425531914893617,
+      "motionReview": [
+        "Vista lateral menos elevada que el reposo.",
+        "Los frames 1 y 5 tienen extensión parecida; no se confirma lateralidad de ambas piernas.",
+        "No hay ocho anclas completas; cierre 6 a 1 abrupto."
+      ],
+      "continuityAccepted": false,
+      "anatomicalLateralIdentity": "unverified",
+      "formats": {
+        "standard": {
+          "atlas": "assets/standard/cazador_marcha_estudio_E.webp",
+          "sha256": "948593070ee631db5634087c4e4271911d9d1688fdbfec35516695c44b90bdde",
+          "bytes": 27644,
+          "columns": 6,
+          "rows": 1,
+          "frameWidth": 64,
+          "frameHeight": 96,
+          "pivotPx": [
+            32,
+            84
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                8,
+                10,
+                61,
+                84
+              ],
+              "sourceBounds": [
+                81,
+                12,
+                425,
+                493
+              ],
+              "sha256RGBA": "a8bb82b2524e886d03ecb2ae1e4890c79c209fd5bd976efa35502723720ee5c7"
+            },
+            {
+              "index": 1,
+              "rect": [
+                64,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                10,
+                10,
+                50,
+                84
+              ],
+              "sourceBounds": [
+                103,
+                13,
+                362,
+                493
+              ],
+              "sha256RGBA": "7fb84ceae2a6019b7042e91361745dd4f9c1d3a2a32ab0aa2b75d902275ea468"
+            },
+            {
+              "index": 2,
+              "rect": [
+                128,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                13,
+                10,
+                45,
+                84
+              ],
+              "sourceBounds": [
+                126,
+                10,
+                336,
+                492
+              ],
+              "sha256RGBA": "23a7ca5e640273536f64a2a5ca9d95401b62aab74e819a6aa4551d8c39421b4a"
+            },
+            {
+              "index": 3,
+              "rect": [
+                192,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                11,
+                9,
+                50,
+                84
+              ],
+              "sourceBounds": [
+                108,
+                9,
+                359,
+                495
+              ],
+              "sha256RGBA": "cc3ed540974c8ed34384587df119aeab6d39a16d17a0ac09938b2e9782aa05c5"
+            },
+            {
+              "index": 4,
+              "rect": [
+                256,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                9,
+                10,
+                61,
+                84
+              ],
+              "sourceBounds": [
+                93,
+                11,
+                428,
+                492
+              ],
+              "sha256RGBA": "3b08580605bed828b0c44370d87ff35f3e393d2a4d798e4aeeb561fbcbb2b07b"
+            },
+            {
+              "index": 5,
+              "rect": [
+                320,
+                0,
+                64,
+                96
+              ],
+              "pivotPx": [
+                32,
+                84
+              ],
+              "bounds": [
+                9,
+                11,
+                52,
+                84
+              ],
+              "sourceBounds": [
+                98,
+                15,
+                377,
+                490
+              ],
+              "sha256RGBA": "3dd9422281d431170ad1cb5fa6171126c7c0f8e5c6e2bd4ebe5dd2ba143a50cb"
+            }
+          ],
+          "worldScaleMultiplier": 1.0
+        },
+        "hd": {
+          "atlas": "assets/hd/cazador_marcha_estudio_E.webp",
+          "sha256": "b15a264c94622e54a9ba39bd25f941cdf981d561a2fb5e377421e9b9d622c5ac",
+          "bytes": 92140,
+          "columns": 6,
+          "rows": 1,
+          "frameWidth": 128,
+          "frameHeight": 192,
+          "pivotPx": [
+            64,
+            168
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                16,
+                20,
+                122,
+                168
+              ],
+              "sourceBounds": [
+                81,
+                12,
+                425,
+                493
+              ],
+              "sha256RGBA": "90d52311de88dd736537432fd6d6596ad3936fb76562526a1977c2e20cba83f8"
+            },
+            {
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                20,
+                20,
+                100,
+                168
+              ],
+              "sourceBounds": [
+                103,
+                13,
+                362,
+                493
+              ],
+              "sha256RGBA": "1257b3e24cb5b4e9c478d39f8dc2d5b9b121ca1dfcc4a79c28ae143c9c943168"
+            },
+            {
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                26,
+                20,
+                91,
+                169
+              ],
+              "sourceBounds": [
+                126,
+                10,
+                336,
+                492
+              ],
+              "sha256RGBA": "8bc415cae5c6539fbd323f85ed130c048d2cb9343d547cbfb0be2778dd285df8"
+            },
+            {
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                21,
+                18,
+                98,
+                168
+              ],
+              "sourceBounds": [
+                108,
+                9,
+                359,
+                495
+              ],
+              "sha256RGBA": "4272bebea8099886fc22bd0991a7002fd9684dd43b69625cd6f537c037d3183a"
+            },
+            {
+              "index": 4,
+              "rect": [
+                512,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                18,
+                20,
+                121,
+                168
+              ],
+              "sourceBounds": [
+                93,
+                11,
+                428,
+                492
+              ],
+              "sha256RGBA": "8d6e73b9113b0fd025eae20cd9cfb780ed6b3b20cfdb1776fe585248719ad96a"
+            },
+            {
+              "index": 5,
+              "rect": [
+                640,
+                0,
+                128,
+                192
+              ],
+              "pivotPx": [
+                64,
+                168
+              ],
+              "bounds": [
+                18,
+                22,
+                104,
+                169
+              ],
+              "sourceBounds": [
+                98,
+                15,
+                377,
+                490
+              ],
+              "sha256RGBA": "ef1fa1289e829f46f313c78392aa080faf7a0005b88578f620b88dcd17eb2ab0"
+            }
+          ],
+          "worldScaleMultiplier": 0.5
+        }
+      }
+    },
+    {
+      "key": "toni_contacto_estudio_E",
+      "character": "toni",
+      "name": "Toni",
+      "action": "contacto_estudio",
+      "direction": "E",
+      "frameCount": 1,
+      "previewFrameMs": 150,
+      "sourceFrameMs": [
+        150
+      ],
+      "loopForPreviewOnly": false,
+      "productionMethod": "generated_individual_pose",
+      "status": "PROVISIONAL_NOT_FOR_INTEGRATION",
+      "source": "source/toni_contacto_estudio_E_original.png",
+      "sourceSha256": "0b4ad35d8ef88577947b94a448eede2d583f5cacb46382a46eb1c4aeb2649184",
+      "idleReference": "reference/toni_E_idle.png",
+      "idleAtlasSha256": "05bed195a9fa566fc3b00deb94f6afff3471e237d3356c84c3ac775857d096b6",
+      "sourceToStandardScale": 0.08498349834983498,
+      "motionReview": [
+        "Solo un dibujo: contacto de marcha.",
+        "Piernas separadas, brazos contrapuestos; cámara algo menos elevada y anatomía algo más alargada que el maestro.",
+        "Sin segundo fotograma válido, no es una animación."
+      ],
+      "continuityAccepted": false,
+      "anatomicalLateralIdentity": "unverified",
+      "formats": {
+        "standard": {
+          "atlas": "assets/standard/toni_contacto_estudio_E.webp",
+          "sha256": "16f8f266ebb09e663f4d07aafd0014841baad29345c5eee3c0c084e2e85e6c28",
+          "bytes": 10138,
+          "columns": 1,
+          "rows": 1,
+          "frameWidth": 96,
+          "frameHeight": 128,
+          "pivotPx": [
+            48,
+            110
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                96,
+                128
+              ],
+              "pivotPx": [
+                48,
+                110
+              ],
+              "bounds": [
+                16,
+                7,
+                83,
+                110
+              ],
+              "sourceBounds": [
+                152,
+                73,
+                942,
+                1285
+              ],
+              "sha256RGBA": "fe048ac3f55ae65bd3b4ca12073d890f8a2e05b14d464797c4a12578e6b7a31e"
+            }
+          ],
+          "worldScaleMultiplier": 1.0
+        },
+        "hd": {
+          "atlas": "assets/hd/toni_contacto_estudio_E.webp",
+          "sha256": "89c60009b38772ce0885d8e96bf44f94f54bc99c40b2ac95fcbd67cb45462aeb",
+          "bytes": 29386,
+          "columns": 1,
+          "rows": 1,
+          "frameWidth": 192,
+          "frameHeight": 256,
+          "pivotPx": [
+            96,
+            220
+          ],
+          "frames": [
+            {
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                192,
+                256
+              ],
+              "pivotPx": [
+                96,
+                220
+              ],
+              "bounds": [
+                31,
+                14,
+                165,
+                220
+              ],
+              "sourceBounds": [
+                152,
+                73,
+                942,
+                1285
+              ],
+              "sha256RGBA": "e2c6541ac8a3c35aadb6c222c84d772c180dcee1a7649f18632b4ee6599e6467"
+            }
+          ],
+          "worldScaleMultiplier": 0.5
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Generated drawings, not hand-drawn by a human; batch motion previews, not a validated sequential production chain.",
+    "No image of attack meeting the request was obtained. No attack, motorbike or other directional atlas is delivered.",
+    "No raster limb warping or duplicated frames added. Translation and one fixed resampling scale per clip only.",
+    "Root and contact plane estimated; no verified IK/foot contacts.",
+    "No game integration, no runtime or mobile performance validation.",
+    "No automatic replacement of existing assets."
+  ],
+  "remaining": "All full 8-direction walk/run/attack sets and personalized riders still pending; 3 single-direction studies only."
+}

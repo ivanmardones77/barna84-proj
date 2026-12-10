@@ -121,3 +121,9 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Pack 23C: Cazador, Vigilante y el rival con pose nueva (quietos, mirando al sureste); abuela sin bolso, quieta.
 - Revisión: el tráfico civil ya no sube a la acera (busca otra calle posible, respeta sentidos únicos y vuelve a la calzada si se había salido). Minijuegos: no se estiran en el móvil y en vertical se giran para usar el lado largo; se reajustan al girar. Peatones: ya no dan media vuelta sin parar delante de un obstáculo (cambian de acera) y los edificios nuevos se apartaron de sus líneas de paseo. Interiores: mesas de despacho en banco, comisaría y pensión; banco de herramientas y armarios en la nave del contrabando; vitrinas en la lonja; barra y estanterías de frente; pantalla de cine con imagen.
 - Pack 23D: Cazador, Vigilante, lugarteniente rival y abuela sin bolso en 8 direcciones, con andar generado a partir de esos dibujos (mismo método que el 13C).
+
+## Pack 23E — estudios de movimiento (archivado, NO integrado)
+- Rival SE (8 dibujos, carrera), Cazador SE y E (6 dibujos, marcha) y un contacto de Toni E. Solo una dirección cada uno.
+- El propio pack los marca como provisionales: apoyos casi iguales, cierre del bucle con saltos y alternancia de piernas sin confirmar.
+- Mezclarlos con el andar generado en 8 direcciones haría que el personaje "cambiara de estilo" al girar, así que se dejan en `_backup/arte_original/pack23E`.
+- Se integrarán cuando lleguen ciclos completos de 8 direcciones (ver encargo pack 24, punto 3).

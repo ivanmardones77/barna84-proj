@@ -1,0 +1,82 @@
+{
+  "structural": [
+    {
+      "clip": "rival_carrera_estudio_SE",
+      "mode": "standard",
+      "frameCount": 8,
+      "uniqueFrames": 8,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "rival_carrera_estudio_SE",
+      "mode": "hd",
+      "frameCount": 8,
+      "uniqueFrames": 8,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "cazador_marcha_estudio_SE",
+      "mode": "standard",
+      "frameCount": 6,
+      "uniqueFrames": 6,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "cazador_marcha_estudio_SE",
+      "mode": "hd",
+      "frameCount": 6,
+      "uniqueFrames": 6,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "cazador_marcha_estudio_E",
+      "mode": "standard",
+      "frameCount": 6,
+      "uniqueFrames": 6,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "cazador_marcha_estudio_E",
+      "mode": "hd",
+      "frameCount": 6,
+      "uniqueFrames": 6,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "toni_contacto_estudio_E",
+      "mode": "standard",
+      "frameCount": 1,
+      "uniqueFrames": 1,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    },
+    {
+      "clip": "toni_contacto_estudio_E",
+      "mode": "hd",
+      "frameCount": 1,
+      "uniqueFrames": 1,
+      "boundsInsideCell": true,
+      "alphaRoundTrip": true,
+      "saturatedGreenPixels": 0
+    }
+  ],
+  "visual": "see docs/revision_light.png and revision_dark.png; clips provisional; no accepted full cycles",
+  "runtime": "not tested",
+  "viewer": {
+    "javascriptSyntax": "pass (node --check)",
+    "chromium": "headless startup timed out; no screenshot or interactive verification"
+  }
+}

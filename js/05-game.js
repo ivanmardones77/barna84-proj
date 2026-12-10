@@ -1737,7 +1737,12 @@
           mk({ id: 'casa_patio', type: 'decor', name: 'CASA DEL PATI', tag: 'BESÒS', x: 8, y: 330, w: 160, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
           mk({ id: 'garajes', type: 'decor', name: 'GARATGES', tag: 'LLOGUER', x: 8, y: 760, w: 160, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#cbd5e1' }),
           mk({ id: 'casa_abandonada', type: 'decor', name: 'CASA ABANDONADA', tag: 'OKUPA', x: 8, y: 1700, w: 160, h: 170, wall: '#3f3a33', roof: '#57514c', neonColor: '#a8a29e' }),
-          mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 160, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' })
+          mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 160, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          // La Mina: el solar del Besòs y la franja oeste se llenan de bloques de ladrillo (decorado)
+          mk({ id: 'mina_ladrillo', type: 'decor', name: 'BLOC SANT RAMON', tag: 'LA MINA', x: 1740, y: 336, w: 180, h: 214, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'mina_balcones', type: 'decor', name: 'FINCA LA MINA', tag: 'LA MINA', x: 1940, y: 312, w: 150, h: 227, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'mina_ladrillo2', type: 'decor', name: 'BLOC SANT ADRIÀ', tag: 'LA MINA', x: 8, y: 520, w: 160, h: 190, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'mina_balcones2', type: 'decor', name: 'FINCA EL BESÒS', tag: 'LA MINA', x: 8, y: 884, w: 112, h: 166, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' })
         );
         // árboles y palmeras
         this.trees = []; this.treeGrid = {};
@@ -2446,9 +2451,9 @@
 
         const nx = this.player.x + this.player.vx * dt;
         const ny = this.player.y + this.player.vy * dt;
-        if (!this.collidesWorld(nx, this.player.y, 12)) this.player.x = nx;
+        if (!this.collidesWorld(nx, this.player.y, 12) && !(window.Zonas && Zonas.block(this.player.x, this.player.y, nx, this.player.y, 12))) this.player.x = nx;
         else this.player.vx = 0;
-        if (!this.collidesWorld(this.player.x, ny, 12)) this.player.y = ny;
+        if (!this.collidesWorld(this.player.x, ny, 12) && !(window.Zonas && Zonas.block(this.player.x, this.player.y, this.player.x, ny, 12))) this.player.y = ny;
         else this.player.vy = 0;
       },
 
@@ -2519,10 +2524,10 @@
         const nx = v.x + v.vx * dt;
         const ny = v.y + v.vy * dt;
 
-        if (!this.collidesWorld(nx, v.y, radius)) v.x = nx;
+        if (!this.collidesWorld(nx, v.y, radius) && !(window.Zonas && v === this.player.inVehicle && Zonas.block(v.x, v.y, nx, v.y, radius))) v.x = nx;
         else { v.vx *= -0.4; v.hp -= curSpeed * 0.03; this.onCrash(curSpeed); }
 
-        if (!this.collidesWorld(v.x, ny, radius)) v.y = ny;
+        if (!this.collidesWorld(v.x, ny, radius) && !(window.Zonas && v === this.player.inVehicle && Zonas.block(v.x, v.y, v.x, ny, radius))) v.y = ny;
         else { v.vy *= -0.4; v.hp -= curSpeed * 0.03; this.onCrash(curSpeed); }
 
         this.player.x = v.x;
@@ -3202,6 +3207,7 @@
           ctx.restore();
         });
 
+        if (window.Zonas) Zonas.draw(ctx, this.camera, this.canvas.width, this.canvas.height, this.tick);
         V5.renderGround(ctx);
         // Urban Props
         this.props.forEach(pr => {
@@ -3592,6 +3598,7 @@
           const x0 = Math.max(dx, cx - r), y0 = Math.max(dy, cy - r), x1 = Math.min(dx + dw, cx + r), y1 = Math.min(dy + dh, cy + r);
           if (x1 > x0 && y1 > y0) ctx.drawImage(B, (x0 - dx) / dw * B.width, (y0 - dy) / dh * B.height, (x1 - x0) / dw * B.width, (y1 - y0) / dh * B.height, x0, y0, x1 - x0, y1 - y0); }
         else { ctx.fillStyle = 'rgba(34, 90, 48, 0.6)'; ctx.fillRect(cx + (WORLD_X0 - px) * scale, cy - r, -WORLD_X0 * scale, r * 2); }
+        if (window.Zonas) Zonas.fog(ctx, x => cx + (x - px) * scale, y => cy + (y - py) * scale, 0.78);
         const wpR = this.getActiveWaypoint(), pul = (performance.now() / 1000) % 1;
         this.stations.forEach(st => { const sx = cx + (st.x - px) * scale, sy = cy + (st.y - py) * scale; if (Math.hypot(sx - cx, sy - cy) < r) { ctx.fillStyle = '#f59e0b'; ctx.fillRect(sx - 2, sy - 2, 4, 4); } });
 

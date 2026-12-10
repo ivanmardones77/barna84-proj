@@ -33,6 +33,7 @@
                    // pack 20: franja industrial del norte (Besòs)
                    // pack 21: viviendas de la franja oeste
                    casa_patio: '../residential2p5d/buildings/p21_casa_patio', garajes: '../residential2p5d/buildings/p21_garajes', casa_abandonada: '../residential2p5d/buildings/p21_casa_abandonada', bloque_hormigon: '../residential2p5d/buildings/p21_bloque_hormigon',
+                   mina_ladrillo: '../residential2p5d/buildings/p21_bloque_ladrillo', mina_balcones: '../residential2p5d/buildings/p21_finca_balcones', mina_ladrillo2: '../residential2p5d/buildings/p21_bloque_ladrillo', mina_balcones2: '../residential2p5d/buildings/p21_finca_balcones',
                    fabrica_besos: '../industrial2p5d/buildings/p20_fabrica_sierra', magatzem: '../industrial2p5d/buildings/p20_almacen_chapa', subestacio: '../industrial2p5d/props/p20_subestacion',
                    // edificios nuevos de la columna este
                    casa_cupula: 'neighborhoods/m07_finca_modernista_cupula', teatre_apolo: 'neighborhoods/m07_parallel_apolo',
@@ -83,7 +84,7 @@
         this.street = S;
       },
       // edificios nuevos sin tejado antiguo: siempre en 2.5D, también sin #ciudad25d
-      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1, esglesia: 1, escola: 1, fabrica_textil: 1, casa_patio: 1, garajes: 1, casa_abandonada: 1, bloque_hormigon: 1 },
+      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1, esglesia: 1, escola: 1, fabrica_textil: 1, casa_patio: 1, garajes: 1, casa_abandonada: 1, bloque_hormigon: 1, mina_ladrillo: 1, mina_balcones: 1, mina_ladrillo2: 1, mina_balcones2: 1 },
       active(b) { return this.always[b.id] === 1 || (this.on && (this.testIds[b.id] === 1 || !!this.landmarks[b.id])); },
       hidesOld(b) { return this.active(b); },
       // Composición de la manzana (se calcula una vez). Una sola escala para todas las piezas, para que el píxel case.

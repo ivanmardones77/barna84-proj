@@ -708,7 +708,7 @@
         const g = this.g, W = this.W, H = this.H, v = this.view; if (v.z <= 1.05) { v.x = (WORLD_X0 + WORLD_X1) / 2; v.y = WORLD_H / 2; } const k = this.fit() * v.z, t = performance.now() / 1000;
         g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.fillStyle = '#0b1520'; g.fillRect(0, 0, W, H);
         const sx = (x) => W / 2 + (x - v.x) * k, sy = (y) => H / 2 + (y - v.y) * k;
-        g.imageSmoothingQuality = 'high'; g.drawImage(this.base, sx(WORLD_X0), sy(0), (WORLD_X1 - WORLD_X0) * k, WORLD_H * k);
+        g.imageSmoothingQuality = 'high'; g.drawImage(this.base, sx(WORLD_X0), sy(0), (WORLD_X1 - WORLD_X0) * k, WORLD_H * k); if (window.Zonas) Zonas.fog(g, sx, sy, 0.82, true);
         const placed = []; const bad = (r) => placed.some(p => !(r.x2 < p.x1 || r.x1 > p.x2 || r.y2 < p.y1 || r.y1 > p.y2));
         const label = (txt, x, y, size, col, halo, force) => {
           g.font = `bold ${size}px "Chakra Petch",sans-serif`; const w = g.measureText(txt).width, r = { x1: x - w / 2 - 2, x2: x + w / 2 + 2, y1: y - size, y2: y + 3 };

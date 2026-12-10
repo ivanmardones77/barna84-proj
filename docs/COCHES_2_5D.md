@@ -148,3 +148,18 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - `Historia` engancha 5 capítulos a la campaña existente: prólogo al empezar (cap. 1), `s1..s4` al subir `Game.campaignStep` (caps. 2-5) y epílogos `fin_rey` / `fin_costa` según `Saga.ending`. Guarda escenas vistas y decisiones en `saveExtra` (`historia`). En partidas guardadas antiguas no repite lo ya jugado.
 - Decisión del cap. 4 (alijo de la farmacia): pagar un plazo de la pensión (−300 PTA, +2 fama) o repartir con la banda (+150 PTA, +3 fama); cambia una línea de los epílogos.
 - Guion = objeto `ESCENAS` al principio del archivo (líneas `{w, t, s}`); añadir escenas es solo escribir texto. Los tests automáticos deben llamar `Escena.end()` tras `launchGame`.
+
+## Radio con locutor (js/18-radio-locutor.js)
+- Con la radio puesta (rumba, synth o makina; no la policial) y conduciendo, cada ~40-70 s sale un corte de la emisora: noticias que reaccionan a lo hecho desde el último corte (`Game.stats`: puentes, atropellos, tirones, carreras, repartos, bajas, derrapes), noticias del mundo (lluvia, noche, calentón alto, fama alta, decisión de la pensión), anuncios inventados de los 80, "ahora suena" con grupos inventados y frases del locutor. Pitidito de sintonía con `AudioEngine.playOneShot`. Al cambiar de emisora anuncia lo que suena.
+- Para añadir contenido: arrays `ANUNCIOS`, `CANCIONES`, `LOCUTOR`, `REACT` al inicio del archivo.
+
+## Zonas desbloqueables (fase 1) — js/19-zonas.js
+- La ciudad empieza cerrada: solo La Mina / El Besòs (y < ~1160). Vallas de obras DURAS que el jugador no cruza (a pie ni en coche); policía y tráfico no se ven afectados.
+- Zonas y requisitos (misión = Game.campaignStep, fama = estrellas, pelas en mano): Paralelo/Centro (misiones 1-2, ★, 300 PTA) · Bellvitge (campaña, ★★, 800) · Raval y puerto (campaña, ★★★, 1500) · Tibidabo y Barceloneta (campaña, ★★★★, 2500).
+- Vallas en y=1160/1640/2600 y x=-24/2616. Aviso al acercarse (#zonaHint), toast al chocar, niebla con candado en radar y mapa (M). Al abrir: jingle, toast y noticia en la radio.
+- Se guarda en saveExtra().zonas; partidas antiguas abren solas lo que ya cumplan.
+- La Mina ampliada: 2 bloques de ladrillo en el solar (1740..2090, 312..550) y 2 en la franja oeste (x 8, y 520 y 884). Ids mina_*; arte p21 en la tabla de 03d.
+- Backup: _backup/pre-zonas/
+
+## Imagenes de escenas (modo historia)
+- assets/escenas/<id>.webp (prologo, s1..s4, fin_rey, fin_costa) se muestran de fondo en Escena.play con zoom lento y degradado para el texto. Carga bajo demanda (~450 KB cada una).

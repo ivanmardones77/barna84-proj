@@ -47,92 +47,95 @@
 
   // ----- guion -----
   // cap: tarjeta de capítulo. Cada línea puede llevar s: 'sonido'. opcion: decisión que cambia algo del juego.
+  // punto de interés horizontal (%) de cada ilustración: en móvil vertical la imagen se recorta y así enfoca a los personajes clave
+  const FOCO = { prologo: 48, s1: 62, s2: 20, s3: 55, s4: 46, fin_rey: 55, fin_costa: 45 };
   const ESCENAS = {
     prologo: {
       cap: ['CAPÍTULO 1', 'SE ACABÓ EL PLAZO'], fecha: 'BARCELONA · 23 DE OCTUBRE DE 1984', lugar: 'Pensión Las Tres Gracias · Poble Sec', amb: 'radio',
       lineas: [
-        { w: 'RADIO', t: '…y en Cataluña, el otoño ha entrado con fuerza. Dicen que los alquileres también.', s: 'radio' },
-        { w: 'NARRADOR', t: 'La pensión de la madre de Merche tiene doce habitaciones, tres goteras y una carta del banco encima de la nevera.' },
-        { w: 'MERCHE', t: 'Fin de año. Si no pagamos el plazo, mi madre duerme en el sofá de mi tía en Badalona. Y mi tía huele a coliflor.' },
-        { w: 'ÁNGEL', t: 'Tranqui, Merche. Yo tengo contactos.' },
-        { w: 'PACO', t: 'Tienes un cuñado que te debe una bujía, Ángel. No es lo mismo.' },
-        { w: 'TONI', t: 'Dejaos de rollos. Vargas presta pasta y no pregunta de dónde sale el sudor. Pero luego cobra.', s: 'puerta' },
-        { w: 'NARRADOR', t: 'Vargas tiene un bar, un Mercedes de segunda mano y una libreta donde apunta a media Barcelona.' },
-        { w: 'MERCHE', t: 'Pues a ver qué quiere. Pero lo hacemos rápido y sin heridos. Que luego salgo en la tele y mi madre se me muere.' }
+        { w: 'RADIO', t: '…y el Barça sigue buscando su sitio sin Maradona. Dicen que Venables trae un plan. Dicen muchas cosas en este país, oiga.', s: 'radio' },
+        { w: 'NARRADOR', t: 'La pensión de la madre de Merche tiene doce habitaciones, tres goteras, un loro que dice tacos y una carta del banco pegada con un imán a la nevera.' },
+        { w: 'MERCHE', t: 'Fi de mes y fi de tot, nens. Si no pagamos el plazo, mi madre acaba en el sofá de mi tía de Badalona. Y mi tía huele a coliflor.' },
+        { w: 'ÁNGEL', t: 'Tranqui, Merche, que yo tengo contactos. Un primo en el taller de la Seat y otro en el talego, pero tengo.' },
+        { w: 'PACO', t: 'Tu primo el de la Seat te debe una bujía, Ángel. No te flipes, que no es lo mismo que un contacto.' },
+        { w: 'TONI', t: 'Dejaos de rollos, tronco. Vargas presta pasta y no pregunta de dónde sale el sudor. Luego, eso sí, cobra con intereses.', s: 'puerta' },
+        { w: 'NARRADOR', t: 'Vargas tiene un bar en el Centro, un Mercedes de segunda mano y una libreta donde apunta a media Barcelona. La otra mitad le debe favores.' },
+        { w: 'MERCHE', t: 'Pues a ver qué quiere. Pero rápido y sin heridos. Que luego salimos en el Telediario como en Deprisa, deprisa y mi madre se me muere del disgusto.' }
       ]
     },
     s1: {
       cap: ['CAPÍTULO 2', 'DEDOS LARGOS'], fecha: 'BARCELONA · 24 DE OCTUBRE DE 1984', lugar: 'Bar El Chato · El Centro', amb: 'radio',
       lineas: [
-        { w: 'VARGAS', t: 'Un Renault 5 sin un rasguño. Eso sí que es talento, chavales. Y rapidez.', s: 'puerta' },
-        { w: 'TONI', t: 'Sin un rasguño, dice. A mí me ha rayado el retrovisor una farola, pero la farola tenía la culpa.' },
-        { w: 'VARGAS', t: 'Ahora hay una farmacia de guardia en el Centro. Un mancebo tiene un alijo que no debería tener.' },
-        { w: 'MERCHE', t: '¿Y eso es lo que paga el plazo?' },
-        { w: 'VARGAS', t: 'Eso es lo que empieza a pagarlo. El mancebo es de los que lloran antes de que le toques. Os lo ponen fácil.' },
-        { w: 'NARRADOR', t: 'Lo malo de que te lo pongan fácil es que casi siempre es mentira.', s: 'cinta' }
+        { w: 'VARGAS', t: 'Un Renault 5 sin un rasguño. Eso es talento, chavales. Y encima rápido, que la pasma ni se ha enterado.', s: 'puerta' },
+        { w: 'TONI', t: 'Sin un rasguño, dice. A mí me ha rayado el retrovisor una farola, pero la farola tenía la culpa, que estaba en medio.' },
+        { w: 'VARGAS', t: 'Ahora hay una farmacia de guardia en el Centro. Un mancebo tiene un alijo que no debería tener. Un chorizo con bata blanca.' },
+        { w: 'MERCHE', t: 'Ostres, ¿y eso paga el plazo?' },
+        { w: 'VARGAS', t: 'Eso empieza a pagarlo, criatura. El mancebo es de los que lloran antes de que le toquen. Os lo pone fácil, ya veréis.' },
+        { w: 'PACO', t: 'Cuando un tío te lo pone fácil es que te la está colando. Eso lo sabe hasta el loro de la pensión.' },
+        { w: 'NARRADOR', t: 'Lo malo de que te lo pongan fácil es que casi siempre es mentira. Y en el 84, en Barcelona, casi todo lo fácil lo era.', s: 'cinta' }
       ]
     },
     s2: {
       cap: ['CAPÍTULO 3', 'AL SUELO, COPÓN'], fecha: 'BARCELONA · 25 DE OCTUBRE DE 1984', lugar: 'Bar El Chato · de noche', amb: 'sirena',
       lineas: [
-        { w: 'NARRADOR', t: 'La farmacia fue bien. Demasiado bien. Vargas los esperaba con el cartel de abierto y la cara de quien ya ha repartido la herencia.' },
-        { w: 'VARGAS', t: 'Chavales… Los Zetas me han hecho una oferta. Y yo soy un hombre de negocios.', s: 'bajo' },
-        { w: 'TONI', t: '¿Los Zetas? ¿Esos que se apuntan a todo cuando hay pasta?' },
-        { w: 'ÁNGEL', t: 'Corre, que esto huele a encerrona.', s: 'frenazo' },
-        { w: 'RADIO', t: 'Atención a todas las patrullas: disturbios en el Centro, posible persecución por el Raval.', s: 'radio' },
-        { w: 'PACO', t: 'Nos ha vendido. Y yo que le había traído un detalle de Navidad.' },
-        { w: 'MERCHE', t: 'Al piso franco. Y que nadie se pare a mirar atrás, que luego nos da el aire.', s: 'sirena' }
+        { w: 'NARRADOR', t: 'La farmacia salió bien. Demasiado bien. Vargas los esperaba con el cartel de "cerrado" y la cara de quien ya ha repartido la herencia.' },
+        { w: 'VARGAS', t: 'Chavales… los Zetas me han hecho una oferta. Y yo soy un hombre de negocios, ¿entendéis? Nada personal.', s: 'bajo' },
+        { w: 'TONI', t: '¿Los Zetas? ¿Esos que se apuntan a todo cuando huele a pasta? Vas a acabar en el maletero de un Seat 124, Vargas.' },
+        { w: 'ÁNGEL', t: 'Corre, tío, que esto huele a encerrona. ¡Al coche, al coche!', s: 'frenazo' },
+        { w: 'RADIO', t: 'Atención a todas las unidades: altercado en el Centro, posible persecución por el Raval. Que alguien me explique qué pasa hoy en esta ciutat.', s: 'radio' },
+        { w: 'PACO', t: 'Nos ha vendido. Y yo que le había comprado un detalle para Navidad.' },
+        { w: 'MERCHE', t: 'Al piso franco, va. Y que nadie mire atrás, collons, que luego nos da el aire.', s: 'sirena' }
       ]
     },
     s3: {
       cap: ['CAPÍTULO 4', 'AGENDA DE CONTACTOS'], fecha: 'BARCELONA · 26 DE OCTUBRE DE 1984', lugar: 'Piso franco · El Besòs', amb: 'radio',
       lineas: [
-        { w: 'PACO', t: 'Tranquilos. Tengo una agenda con teléfonos que ni la Telefónica conoce.', s: 'telefono' },
-        { w: 'NARRADOR', t: 'En el piso franco hay cuatro colchones, una cafetera Fagor y la sensación general de que alguien ha perdido el control.' },
-        { w: 'TONI', t: 'Vargas pagaba por esto. Ahora toca ir a por lo suyo antes de que nos tire a los Zetas encima otra vez.' },
-        { w: 'PACO', t: 'Hay un banco. Una sucursal pequeña, de las que guardan lo que no figura. Mi contacto dice que el vigilante duerme.' },
-        { w: 'ÁNGEL', t: 'Esos se despiertan en cuanto te ven.' },
+        { w: 'PACO', t: 'Calma, calma. Tengo una agenda con teléfonos que ni la Telefónica conoce. Para todo hay un primo, un cuñado o un cabo retirado.', s: 'telefono' },
+        { w: 'NARRADOR', t: 'En el piso franco hay cuatro colchones, una cafetera, un radiocasete con la cinta de los Chunguitos atascada y la sensación general de que alguien ha perdido el control.' },
+        { w: 'TONI', t: 'Vargas nos vendió. Pues ahora le vamos a quitar lo suyo antes de que se lo lleven los Zetas. Ojo por ojo, tronco, como en las pelis.' },
+        { w: 'PACO', t: 'Hay un banco. Una sucursal pequeña de las que guardan lo que no figura. Mi contacto dice que el vigilante duerme la siesta con el transistor puesto.' },
+        { w: 'ÁNGEL', t: 'Ya, y justo se despierta cuando entras tú. Que los de la siesta tienen el sueño ligero, tío.' },
         {
-          w: 'NARRADOR', t: 'Antes del golpe, hay que decidir qué hacer con lo que ya han ganado.', opcion: {
+          w: 'NARRADOR', t: 'Antes del golpe, hay que decidir qué hacer con lo que ya han ganado. La pasta quema en los bolsillos.', opcion: {
             id: 'reparto', titulo: 'EL ALIJO DE LA FARMACIA',
             a: { t: '🏠 Pagar un plazo de la pensión (−300 PTA)', flag: 'pension', fx: () => { const P = Game.player; P.pelas = Math.max(0, P.pelas - 300); if (typeof Fama !== 'undefined') Fama.add(2, 'pagas por la pensión'); } },
             b: { t: '🤝 Repartir con la banda y los del barrio (+150 PTA)', flag: 'banda', fx: () => { Game.player.pelas += 150; if (typeof Fama !== 'undefined') Fama.add(3, 'repartes con el barrio'); } }
           }
         },
-        { w: 'MERCHE', t: 'Pues está dicho. Pero el banco lo hacemos sin tiros. Si hay tiros, me bajo del coche.', s: 'monedas' }
+        { w: 'MERCHE', t: 'Pues está dicho. Pero el banco lo hacemos sin tiros, ¿eh? Si hay tiros me bajo del coche y me voy andando a la Barceloneta.', s: 'monedas' }
       ]
     },
     s4: {
       cap: ['CAPÍTULO 5', 'EL ÚLTIMO GOLPE'], fecha: 'BARCELONA · 21 DE DICIEMBRE DE 1984', lugar: 'Bellvitge · de madrugada', amb: 'sirena',
       lineas: [
         { w: 'NARRADOR', t: 'Dos meses después, la pensión sigue en pie. Merche no sabe cómo. Ángel, tampoco. Toni lo sabe y no lo cuenta.' },
-        { w: 'RADIO', t: 'Los Zetas han reforzado su presencia en Bellvitge. Fuentes policiales hablan de "movimientos extraños".', s: 'radio' },
-        { w: 'PACO', t: 'Movimientos extraños. Eso soy yo en los bares.' },
-        { w: 'TONI', t: 'Esto es el último. Vargas, los Zetas, la libreta… Tres esquinas, una noche. Y luego nos olvidamos de Barcelona.' },
-        { w: 'ÁNGEL', t: 'Nadie se olvida de Barcelona. Barcelona se olvida de ti.' },
-        { w: 'MERCHE', t: 'Vamos a por lo nuestro.', s: 'motor' }
+        { w: 'RADIO', t: 'Los Zetas han reforzado su presencia en Bellvitge. Fuentes policiales hablan de "movimientos extraños". Vaya, qué novedad.', s: 'radio' },
+        { w: 'PACO', t: 'Movimientos extraños. Eso soy yo en los bares, no te jode.' },
+        { w: 'TONI', t: 'Esto es lo último, tronco. Vargas, los Zetas, la libreta… Tres esquinas, una noche. Y luego nos largamos de este barrio de mierda.' },
+        { w: 'ÁNGEL', t: 'Nadie se larga de Barcelona. Barcelona te echa o te entierra, pero no te deja irte.' },
+        { w: 'MERCHE', t: 'Calla, que me emociono. Va, a por lo nuestro. Collons, que ens ho mereixem.', s: 'motor' }
       ]
     },
     fin_rey: {
       cap: ['EPÍLOGO', 'EL BARRIO ES TUYO'], fecha: 'BARCELONA · 23 DE DICIEMBRE DE 1984', lugar: 'Bar El Chato', amb: 'radio',
       lineas: [
-        { w: 'NARRADOR', t: 'Vargas se fue con un maletín menos y una úlcera más. El bar ahora tiene otro nombre en la puerta.' },
-        { w: 'TELE', t: 'Un nuevo orden en el hampa barcelonesa, dicen en la tele. A los vecinos les da lo mismo mientras funcione el ascensor.', s: 'radio' },
-        { w: 'TONI', t: 'Hemos ganado.' },
-        { w: 'ÁNGEL', t: 'Hemos heredado un problema nuevo, que es distinto.' },
-        { w: 'MERCHE', t: 'La pensión no se cierra. Eso me basta.', flag: 'pension', t2: 'Mi madre dice que hay que volver a pintar la fachada. Qué sabrá ella.' },
-        { w: 'NARRADOR', t: 'Siguen siendo cuatro. Pero ahora, con más enemigos y menos goteras.' }
+        { w: 'NARRADOR', t: 'Vargas se fue con un maletín menos y una úlcera más. El bar ahora tiene otro nombre en la puerta y la misma barra pegajosa.' },
+        { w: 'TELE', t: 'Un nuevo orden en el hampa barcelonesa, dicen en TV3. A los vecinos les da lo mismo, siempre que funcione el ascensor y no suba la luz.', s: 'radio' },
+        { w: 'TONI', t: 'Hemos ganado, tronco. Esta ciudad es nuestra.' },
+        { w: 'ÁNGEL', t: 'Hemos heredado un marrón nuevo, que es distinto. Pero con mejor coche.' },
+        { w: 'MERCHE', t: 'La pensión no se cierra. Eso me basta.', flag: 'pension', t2: 'Mi madre dice que hay que pintar la fachada y comprar un loro nuevo. Qué sabrá ella de ser jefa de nada.' },
+        { w: 'NARRADOR', t: 'Siguen siendo cuatro. Pero ahora con más enemigos, más pasta y las mismas goteras.' }
       ]
     },
     fin_costa: {
       cap: ['EPÍLOGO', 'LA COSTA, LEJOS'], fecha: 'BARCELONA · 23 DE DICIEMBRE DE 1984', lugar: 'Autopista · camino a Tarragona', amb: 'radio',
       lineas: [
-        { w: 'NARRADOR', t: 'Un coche, cuatro maletas y una canción mala en la radio. Barcelona se hace pequeña por el retrovisor.' },
-        { w: 'RADIO', t: 'Y para los que viajan esta noche: precaución en la autopista, niebla en el Garraf.', s: 'radio' },
-        { w: 'PACO', t: 'Qué bonito el mar. Con lo que cuesta, vamos a necesitar otro golpe.' },
-        { w: 'TONI', t: 'Primero una paella.' },
-        { w: 'MERCHE', t: 'Llamaré a mi madre desde la primera cabina. Y le diré que no se acerque al sofá de mi tía.', flag: 'pension', t2: 'Llamaré a mi madre desde la primera cabina. Y le diré que ya hay dinero para el plazo.' },
-        { w: 'NARRADOR', t: 'Siguen siendo antihéroes. Pero con vistas.' }
+        { w: 'NARRADOR', t: 'Un Seat con cuatro maletas, una cinta de Los Chichos a todo volumen y Barcelona haciéndose pequeña por el retrovisor.' },
+        { w: 'RADIO', t: 'Y para los que viajan esta noche: precaución en la autopista, niebla en el Garraf. Y si pueden, no corran. Que luego pasa lo que pasa.', s: 'radio' },
+        { w: 'PACO', t: 'Qué bonito el mar. Con lo que cuesta, vamos a necesitar otro golpe, ya lo veréis.' },
+        { w: 'TONI', t: 'Primero una paella, chaval. Luego ya vemos.' },
+        { w: 'MERCHE', t: 'Llamaré a mi madre desde la primera cabina. Y le diré que no se acerque al sofá de mi tía.', flag: 'pension', t2: 'Llamaré a mi madre desde la primera cabina. Y le diré que hay dinero para el plazo y que dé de comer al loro.' },
+        { w: 'NARRADOR', t: 'Siguen siendo antihéroes. Pero ahora con vistas al Mediterráneo y un Cacaolat caliente.' }
       ]
     }
   };
@@ -146,6 +149,9 @@
       s.textContent = `#escena{position:fixed;inset:0;z-index:9500;background:#05060a;color:#e7e5e4;display:none;flex-direction:column;justify-content:space-between;font-family:'Share Tech Mono',monospace;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #escena .esc-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#2a1d12 0%,#0c0a0b 62%,#030304 100%);animation:escFlick 3.2s infinite}
 #escena .esc-bg:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+#escena .esc-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;animation:escZoom 40s linear infinite alternate}
+#escena .esc-shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.30),rgba(0,0,0,.15) 30%,rgba(0,0,0,.62) 58%,rgba(0,0,0,.88) 100%);z-index:1;pointer-events:none}
+@keyframes escZoom{from{transform:scale(1)}to{transform:scale(1.09) translate(-1%,-1%)}}
 @keyframes escFlick{0%,100%{opacity:1}47%{opacity:.93}50%{opacity:1}52%{opacity:.9}}
 #escena .esc-bar{height:12vh;background:#000;position:relative;z-index:2;flex:0 0 auto}
 #escena .esc-top{position:absolute;left:14px;right:14px;top:10px;display:flex;justify-content:space-between;gap:10px;z-index:3;font-size:12px;letter-spacing:2px;color:#fbbf24;text-shadow:0 0 6px #b45309}
@@ -166,12 +172,12 @@
 #escena .esc-opt button:hover,#escena .esc-opt button:active{border-color:#ffb703;background:#2a2118}`;
       document.head.appendChild(s);
       const e = document.createElement('div'); e.id = 'escena';
-      e.innerHTML = `<div class="esc-bg"></div><div class="esc-bar"></div><div class="esc-top"><span class="esc-fecha"></span><button class="esc-skip">SALTAR ▸▸</button></div>
+      e.innerHTML = `<div class="esc-bg"><div class="esc-img"></div></div><div class="esc-shade"></div><div class="esc-bar"></div><div class="esc-top"><span class="esc-fecha"></span><button class="esc-skip">SALTAR ▸▸</button></div>
 <div class="esc-mid"><div class="esc-lugar"></div><div class="esc-who"></div><div class="esc-txt"></div><div class="esc-opt"></div><div class="esc-hint">▼ TOCA PARA SEGUIR</div></div><div class="esc-bar"></div>
 <div class="esc-cap"><div class="c1"></div><div class="c2"></div><div class="c3"></div></div>`;
       document.body.appendChild(e); this.el = e;
       const q = (c) => e.querySelector(c);
-      this.q = { fecha: q('.esc-fecha'), lugar: q('.esc-lugar'), who: q('.esc-who'), txt: q('.esc-txt'), hint: q('.esc-hint'), cap: q('.esc-cap'), opt: q('.esc-opt'), skip: q('.esc-skip') };
+      this.img = e.querySelector('.esc-img'); this.q = { fecha: q('.esc-fecha'), lugar: q('.esc-lugar'), who: q('.esc-who'), txt: q('.esc-txt'), hint: q('.esc-hint'), cap: q('.esc-cap'), opt: q('.esc-opt'), skip: q('.esc-skip') };
       e.addEventListener('pointerdown', (ev) => { if (ev.target.closest('.esc-skip') || ev.target.closest('.esc-opt')) return; ev.preventDefault(); this.next(); });
       this.q.skip.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); this.end(); });
       addEventListener('keydown', (ev) => { if (!this.active) return; if (ev.code === 'Space' || ev.code === 'Enter') { ev.preventDefault(); ev.stopPropagation(); this.next(); } else if (ev.code === 'Escape') { ev.preventDefault(); ev.stopPropagation(); this.end(); } }, true);
@@ -180,6 +186,7 @@
       const sc = ESCENAS[id]; if (!sc) { cb && cb(); return; }
       this.build(); this.cur = sc; this.id = id; this.i = -1; this.cb = cb || null; this.active = true; this.wait = false;
       this.el.style.display = 'flex'; this.q.fecha.textContent = sc.fecha; this.q.lugar.textContent = sc.lugar; this.q.who.textContent = ''; this.q.txt.textContent = ''; this.q.opt.style.display = 'none';
+      try { const im = this.img, u = 'assets/escenas/' + id + '.webp', pre = new Image(); const fx = (FOCO[id] != null ? FOCO[id] : 50) + '%'; im.style.backgroundPosition = fx + ' 50%'; im.style.transformOrigin = fx + ' 50%'; im.style.opacity = 0; pre.onload = () => { if (this.id === id) { im.style.backgroundImage = 'url(' + u + ')'; im.style.opacity = 1; } }; pre.src = u; } catch (e) {}
       try { Snd.play('bajo'); if (sc.amb) { Snd.play(sc.amb === 'sirena' ? 'estatica' : 'estatica'); } } catch (e) {}
       const c = this.q.cap; c.querySelector('.c1').textContent = sc.cap[0]; c.querySelector('.c2').textContent = sc.cap[1]; c.querySelector('.c3').textContent = sc.fecha; c.style.display = 'flex'; c.style.opacity = 1;
       this.capT = setTimeout(() => { c.style.transition = 'opacity .6s'; c.style.opacity = 0; setTimeout(() => { c.style.display = 'none'; c.style.transition = ''; }, 620); this.next(); }, 2300);

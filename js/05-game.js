@@ -1865,16 +1865,17 @@
         // paseo y playa
         if (x1 > WORLD_SIZE) {
           const ax = Math.max(WORLD_SIZE, x0), bx = Math.min(WORLD_X1, x1);
+          // paseo + arena + mar: horneado en franjas (City25.drawShore). Si no está listo, vía antigua.
+          const shoreDone = City25.drawShore(ctx, x0, x1, y0, y1, this.tick);
           // paseo (baldosas)
           const pano = (City25.groundSig() && City25.tex('losa_piedra')) || SpriteAtlas.tex.tile_panot;
-          for (let c = 27; c <= 29; c++) { const tx = c * TILE_SIZE; if (tx + TILE_SIZE < x0 || tx > x1) continue; for (let r = Math.max(0, Math.floor(y0 / TILE_SIZE)); r <= Math.min(39, Math.floor(y1 / TILE_SIZE)); r++) ctx.drawImage(pano, tx, r * TILE_SIZE, TILE_SIZE, TILE_SIZE); }
-          ctx.fillStyle = 'rgba(40,36,30,0.65)'; ctx.fillRect(2880, y0, 6, y1 - y0);
-          // arena
+          if (!shoreDone) for (let c = 27; c <= 29; c++) { const tx = c * TILE_SIZE; if (tx + TILE_SIZE < x0 || tx > x1) continue; for (let r = Math.max(0, Math.floor(y0 / TILE_SIZE)); r <= Math.min(39, Math.floor(y1 / TILE_SIZE)); r++) ctx.drawImage(pano, tx, r * TILE_SIZE, TILE_SIZE, TILE_SIZE); }
+          if (!shoreDone) { ctx.fillStyle = 'rgba(40,36,30,0.65)'; ctx.fillRect(2880, y0, 6, y1 - y0); }
           const sx0 = Math.max(2886, ax);
-          if (!City25.drawSand(ctx, sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0)) { ctx.fillStyle = this.patSand; ctx.fillRect(sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0); }
+          if (!shoreDone && !City25.drawSand(ctx, sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0)) { ctx.fillStyle = this.patSand; ctx.fillRect(sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0); }
           // mar
           const poly = (off) => { ctx.beginPath(); ctx.moveTo(bx + 10, y0); for (let y = y0; y <= y1 + 24; y += 24) ctx.lineTo(shoreX(Math.min(y, WORLD_H)) + off, y); ctx.lineTo(bx + 10, y1 + 24); ctx.closePath(); };
-          if (!City25.drawSea(ctx, poly, y0, y1, this.tick)) {
+          if (!shoreDone && !City25.drawSea(ctx, poly, y0, y1, this.tick)) {
           ctx.save(); ctx.fillStyle = 'rgba(150,120,70,0.5)'; poly(-26 + Math.sin(this.tick * 0.8) * 8); ctx.fill(); ctx.restore();
           const sg = ctx.createLinearGradient(3680, 0, WORLD_X1, 0); sg.addColorStop(0, '#46b9c6'); sg.addColorStop(0.3, '#2a86b0'); sg.addColorStop(1, '#0d3b6e');
           ctx.fillStyle = sg; poly(0); ctx.fill();

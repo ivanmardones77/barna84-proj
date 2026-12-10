@@ -1,0 +1,96 @@
+{
+  "schema": "barna84.animation.clip.v1",
+  "status": "candidate_pending_motion_review",
+  "character": "El Rubio",
+  "clip": "walk",
+  "direction": "S",
+  "sourceMaster": "story_rubio_S.png, artistic pack 23B",
+  "sourceMethod": "eight individual generated drawings guided by original master; no external provider credits",
+  "dimensions": [
+    64,
+    96
+  ],
+  "pivot": [
+    32,
+    84
+  ],
+  "runtimeScale": 0.52,
+  "fps": 10,
+  "frameCount": 8,
+  "loop": true,
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contacto cercano",
+      "file": "frames/el_rubio_walk_S_00.png",
+      "original": "exec-2d9f708e-99bf-4895-a5ad-703406d7875b.png",
+      "sha256": "31224107b85046883b4692758a283f90b54fcb5964648aa9cabab485a8e41677"
+    },
+    {
+      "index": 1,
+      "phase": "descenso cercano",
+      "file": "frames/el_rubio_walk_S_01.png",
+      "original": "exec-b0ff563f-c83f-409e-9a83-37701cda31d1.png",
+      "sha256": "83592c07dc6182a41182b687837d8b3d71aa04ff43761435bf673c0783d62f36"
+    },
+    {
+      "index": 2,
+      "phase": "cruce cercano",
+      "file": "frames/el_rubio_walk_S_02.png",
+      "original": "exec-a72c80c4-f02e-444c-8f25-095dc0e320f7.png",
+      "sha256": "ae73d5955063c048dd2535a803a30c14d9dabe33bad088421bd4a8227a6d463e"
+    },
+    {
+      "index": 3,
+      "phase": "elevación cercana",
+      "file": "frames/el_rubio_walk_S_03.png",
+      "original": "exec-4f0133d7-0de0-440b-9853-28fc5afcfd04.png",
+      "sha256": "c2916b033e1377751de857fdc392c606de5245e2d3c302fa45ca3f3f6f0837ff"
+    },
+    {
+      "index": 4,
+      "phase": "contacto lejano",
+      "file": "frames/el_rubio_walk_S_04.png",
+      "original": "exec-bb7fb474-881c-4177-bf31-784fb08d5a92.png",
+      "sha256": "6292aeca3133303892eb3e5b216f98cbeb71176bc5d3e062eb02a972b078b2d1"
+    },
+    {
+      "index": 5,
+      "phase": "descenso lejano",
+      "file": "frames/el_rubio_walk_S_05.png",
+      "original": "exec-edd79816-824f-4cd8-8ed4-618eb992b54b.png",
+      "sha256": "5717eacae011747002b4ca784e3a4052fe6a1473959df467f3940428332f39ca"
+    },
+    {
+      "index": 6,
+      "phase": "cruce lejano",
+      "file": "frames/el_rubio_walk_S_06.png",
+      "original": "exec-3ad2e06d-a7fb-4d63-9c80-cfa5bf416b0f.png",
+      "sha256": "3c53a26a951efe3d0bf77a33d48578efb3801dc96b10ee5bb78a558fea0b2f7d"
+    },
+    {
+      "index": 7,
+      "phase": "elevación lejana",
+      "file": "frames/el_rubio_walk_S_07.png",
+      "original": "exec-4d08262b-2467-4620-ba0e-cc8c45bc3f3b.png",
+      "sha256": "1cdc135f5d1e46331a5af953be3b3c856780c0b90543defe3df63bf04496e197"
+    }
+  ],
+  "artisticReview": {
+    "eachOriginalDrawingInspected": true,
+    "rejectedDrawings": [
+      "two first passing S poses: free foot remained near floor line; corrected with pose guide"
+    ],
+    "frameByFrameAtGameResolution": "all eight reduced PNGs and all eight GIF frames inspected at 5x/6x; two arms, two legs and two shoes visible",
+    "normalSpeed": "viewer supplied; artistic playback approval pending",
+    "slowSpeed": "viewer supplied; artistic playback approval pending",
+    "knownLimitations": [
+      "normal and slow temporal playback not yet artistically approved",
+      "in-game movement and foot sliding not tested"
+    ],
+    "approved": false,
+    "sourceOutfit": "S master shows two torn knees and a wristwatch on image-right wrist",
+    "gifPalette": "single shared palette with reserved transparent index"
+  },
+  "engineModified": false
+}

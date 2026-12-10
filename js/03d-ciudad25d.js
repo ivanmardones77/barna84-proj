@@ -485,6 +485,48 @@
         }
         return true;
       },
+      // Playa horneada: paseo + arena + agua (somera y profunda) se pintan UNA vez por franja de 512 px en un canvas y luego es 1 drawImage por frame.
+      // Solo se anima la orilla húmeda (dos franjas finas) y la espuma. Antes: 6 rellenos de patrón a pantalla completa cada frame.
+      _sh: {}, _shN: [],
+      shoreReady(ctx) { return this.seaOK(ctx) && !!this.groundSig() && !!this.tex('losa_piedra'); },
+      shoreBake(ctx, k) {
+        let c = this._sh[k]; if (c) return c;
+        const X0 = 2592, W = 1430, H = 512, Y0 = k * H;
+        c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.translate(-X0, -Y0);
+        const pano = this.tex('losa_piedra');
+        for (let col = 27; col <= 29; col++) for (let r = Math.floor(Y0 / 96); r <= Math.min(39, Math.floor((Y0 + H) / 96)); r++) g.drawImage(pano, col * 96, r * 96, 96, 96);
+        g.fillStyle = 'rgba(40,36,30,0.65)'; g.fillRect(2880, Y0, 6, H);
+        g.fillStyle = this._pat.arena_seca; g.fillRect(2886, Y0, 4000 - 2886, H);
+        const poly = (off) => { g.beginPath(); g.moveTo(4010, Y0); for (let y = Y0; y <= Y0 + H + 24; y += 24) g.lineTo(shoreX(Math.min(y, WORLD_H)) + off, y); g.lineTo(4010, Y0 + H + 24); g.closePath(); };
+        g.fillStyle = this._pat.arena_humeda; poly(-30); g.fill();
+        g.fillStyle = this._pat.agua_somera; poly(0); g.fill();
+        g.fillStyle = this._pat.agua_profunda;
+        for (let j = 1; j <= 4; j++) { g.globalAlpha = 0.3; poly(60 + j * 45); g.fill(); }
+        this._sh[k] = c; this._shN.push(k);
+        if (this._shN.length > 4) delete this._sh[this._shN.shift()];
+        return c;
+      },
+      drawShore(ctx, x0, x1, y0, y1, tick) {
+        if (!this.shoreReady(ctx)) return false;
+        const ax = Math.max(2592, x0), bx = Math.min(4022, x1); if (bx <= ax) return true;
+        for (let k = Math.max(0, Math.floor(y0 / 512)); k <= Math.min(7, Math.floor(y1 / 512)); k++) {
+          const c = this.shoreBake(ctx, k), ty = Math.max(y0, k * 512), by = Math.min(y1, k * 512 + 512);
+          if (by > ty) ctx.drawImage(c, ax - 2592, ty - k * 512, bx - ax, by - ty, ax, ty, bx - ax, by - ty);
+        }
+        // orilla húmeda animada: franja de arena seca y franja húmeda que se mueve (solo dos tiras finas)
+        const e = -30 + Math.sin(tick * 0.8) * 8;
+        const band = (a, b) => { ctx.beginPath(); let y = Math.floor(y0 / 24) * 24; ctx.moveTo(shoreX(y) + a, y); for (; y <= y1 + 24; y += 24) ctx.lineTo(shoreX(Math.min(y, WORLD_H)) + a, y); for (; y >= Math.floor(y0 / 24) * 24; y -= 24) ctx.lineTo(shoreX(Math.min(y, WORLD_H)) + b, y); ctx.closePath(); };
+        if (shoreX(y0) < x0 - 120 && shoreX(y1) < x0 - 120) return true;
+        ctx.fillStyle = this._pat.arena_seca; band(-40, e); ctx.fill();
+        ctx.fillStyle = this._pat.arena_humeda; band(e, 0); ctx.fill();
+        const fo = this.im18('overlays/p18_espuma_4f'), f = ((tick * 3) | 0) & 3, sw = Math.sin(tick * 1.1) * 5;
+        for (let y = Math.floor(y0 / 32) * 32; y < y1 + 32; y += 32) {
+          if (y < 0 || y >= WORLD_H) continue;
+          const fx = shoreX(y + 16) - 27 + sw; if (fx > x1 || fx + 64 < x0) continue;
+          ctx.drawImage(fo, f * 64, y % 256, 64, 32, fx, y, 64, 32);
+        }
+        return true;
+      },
       // decorado de playa fijo: [asset, x (o null = en la orilla + dx), y, escala, dx]
       beach: [['props/p18_espigon', null, 640, 0.6, 10], ['props/p18_espigon', null, 2330, 0.6, 10],
               ['props/p18_caseta', 3250, 880, 0.22], ['props/p18_caseta', 3390, 1830, 0.22], ['props/p18_caseta', 3330, 2440, 0.22],

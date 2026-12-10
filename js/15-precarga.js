@@ -23,7 +23,7 @@
 })();
 
 /* ===== Regulador de calidad: si el móvil no llega a ~35 fps de forma sostenida, baja la iluminación y quita la lluvia
-   (una sola vez por tramo, nunca sube solo). No actúa en PC ni en interiores/menús. ===== */
+   (una sola vez por tramo, nunca sube solo). Vale para móvil y PC; no actúa en interiores/menús. ===== */
 (function () {
   let last = 0, acc = 0, n = 0, bad = 0, step = 0, t0 = 0;
   function frame(t) {
@@ -35,7 +35,6 @@
     acc += dt; n++;
     if (acc < 4000) return;                                           // ventanas de 4 s
     const avg = acc / n; acc = 0; n = 0;
-    if (!matchMedia('(pointer:coarse)').matches) return;              // solo táctil
     bad = avg > 29 ? bad + 1 : 0;
     if (bad >= 2 && step < 2) {                                       // 8 s seguidos por debajo de ~35 fps
       bad = 0; step++;
@@ -47,4 +46,58 @@
     }
   }
   requestAnimationFrame(frame);
+})();
+
+/* ===== Calentar la costa antes de llegar: al acercarse a la playa (x > 1900) pide sus materiales/props, crea los patrones,
+   los sprites del tranvía y hornea, de uno en uno, las franjas de arena/mar cercanas. Así el primer vistazo al mar no
+   carga ni decodifica nada de golpe (antes todo eso ocurría justo al asomar la playa). ===== */
+(function () {
+  const KEYS = ['materials/p18_arena_seca', 'materials/p18_arena_humeda', 'materials/p18_agua_somera', 'materials/p18_agua_profunda', 'overlays/p18_espuma_4f',
+    'props/p18_espigon', 'props/p18_caseta', 'props/p18_lancha', 'props/p18_redes', 'props/p18_sombrilla_roja', 'props/p18_sombrilla_amarilla', 'props/p18_sombrilla_azul'];
+  let stage = 0;
+  function tick() {
+    if (document.hidden || typeof Game === 'undefined' || !Game.camera || !Game.ctx && !Game.canvas) return;
+    if (typeof Interior !== 'undefined' && Interior.on) return;
+    if (Game.camera.x < 1900 || !City25 || !City25.on) return;
+    try {
+      const ctx = Game.ctx || Game.canvas.getContext('2d');
+      if (stage === 0) { KEYS.forEach(k => City25.im18(k)); City25.tex && City25.tex('losa_piedra'); City25.img._tram22 || (City25.img._tram22 = Object.assign(new Image(), { src: 'assets/vehicles/tram_blau_22.webp' })); stage = 1; return; }
+      if (stage === 1) { City25.tramSprite(true); City25.tramSprite(false); stage = 2; return; }
+      if (!City25.shoreReady(ctx)) return;                 // los patrones se crean solos al estar cargadas las texturas
+      const k0 = Math.max(0, Math.floor((Game.camera.y - 400) / 512)), k1 = Math.min(7, Math.floor((Game.camera.y + 400) / 512));
+      for (let k = k0; k <= k1; k++) if (!City25._sh[k]) { City25.shoreBake(ctx, k); return; }   // una franja por tick
+    } catch (e) {}
+  }
+  setInterval(tick, 400);
+})();
+
+/* ===== Diagnóstico de rendimiento (F3, o abrir el juego con ?perf): muestra fps, peor frame, tiempo de lógica y de dibujo,
+   zona y estado (hora, lluvia, iluminación). Sirve para ver QUÉ se ralentiza y DÓNDE en cada dispositivo. ===== */
+(function () {
+  let el = null, on = /[?&]perf/.test(location.search), last = 0, fr = [], tU = 0, tR = 0, nU = 0, nR = 0, tL = 0, nL = 0, wrapped = false, shown = 0;
+  function wrap() {
+    if (wrapped || typeof Game === 'undefined') return; wrapped = true;
+    const w = (o, k, add) => { const f = o[k]; if (typeof f !== 'function') return; o[k] = function () { const a = performance.now(); const r = f.apply(this, arguments); add(performance.now() - a); return r; }; };
+    w(Game, 'update', d => { tU += d; nU++; });
+    w(Game, 'render', d => { tR += d; nR++; });
+    if (typeof Lux !== 'undefined') w(Lux, 'render', d => { tL += d; nL++; });
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (!on) { if (el) el.style.display = 'none'; last = t; return; }
+    wrap();
+    if (!el) { el = document.createElement('div'); el.style.cssText = 'position:fixed;left:4px;bottom:4px;z-index:99999;background:rgba(0,0,0,.72);color:#9f9;font:10px/1.35 monospace;padding:4px 6px;border-radius:4px;pointer-events:none;white-space:pre'; document.body.appendChild(el); }
+    el.style.display = 'block';
+    const dt = t - last; last = t; if (dt > 0 && dt < 500) fr.push(dt);
+    if (t - shown < 500) return; shown = t;
+    const n = fr.length || 1, avg = fr.reduce((a, b) => a + b, 0) / n, mx = Math.max.apply(null, fr.concat([0]));
+    const p = (typeof Game !== 'undefined' && Game.player) ? (Game.player.inVehicle || Game.player) : { x: 0, y: 0 };
+    el.textContent = (1000 / avg).toFixed(0) + ' fps  medio ' + avg.toFixed(1) + ' ms  peor ' + mx.toFixed(0) + ' ms\n' +
+      'lógica ' + (nU ? tU / nU : 0).toFixed(1) + ' ms  dibujo ' + (nR ? tR / nR : 0).toFixed(1) + ' ms  luz ' + (nL ? tL / nL : 0).toFixed(1) + ' ms\n' +
+      'x ' + Math.round(p.x) + ' y ' + Math.round(p.y) + '  ' + (Game.timeOfDay || '') + ' ' + (Game.weather || '') + ' luz q' + (typeof Lux !== 'undefined' ? Lux.q : '?') + '\n' +
+      'coches ' + (Game.vehicles ? Game.vehicles.length : 0) + '  peatones ' + (Game.peds ? Game.peds.length : 0);
+    fr = []; tU = tR = tL = 0; nU = nR = nL = 0;
+  }
+  requestAnimationFrame(frame);
+  addEventListener('keydown', e => { if (e.key === 'F3') { on = !on; e.preventDefault(); } });
 })();

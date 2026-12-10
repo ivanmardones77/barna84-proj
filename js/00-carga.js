@@ -19,11 +19,16 @@
       // tras empezar la partida: 3 imágenes cada 250 ms, solo con la pestaña visible
       start() {
         if (this.started) return; this.started = true;
-        const queue = []; this.groups.forEach(([o, s]) => Object.keys(s).forEach(k => queue.push([o, k])));
+        // En móvil (táctil) NO se precargan los fondos de minijuegos (MGI): se bajan al abrir el minijuego.
+        // Precargarlo todo decodificaba ~25 MB de imágenes en segundo plano mientras se jugaba (tirones y memoria).
+        const coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+        const skip = coarse && typeof MGI !== 'undefined' ? [MGI] : [];
+        const queue = []; this.groups.forEach(([o, s]) => { if (skip.indexOf(o) < 0) Object.keys(s).forEach(k => queue.push([o, k])); });
+        const per = coarse ? 1 : 3, gap = coarse ? 400 : 250;
         const step = () => {
           if (!queue.length) return;
-          if (!document.hidden) for (let n = 0; n < 3 && queue.length; n++) { const [o, k] = queue.shift(); void o[k]; }
-          setTimeout(step, 250);
+          if (!document.hidden) for (let n = 0; n < per && queue.length; n++) { const [o, k] = queue.shift(); void o[k]; }
+          setTimeout(step, gap);
         };
         setTimeout(step, 4000);
       }

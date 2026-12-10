@@ -495,3 +495,39 @@
   .arcade-portrait-box { height: 84px; }
   .title-logo { font-size: clamp(20px, 5vh, 34px); }
 }
+
+/* ===== SELECCIÓN DE PERSONAJE (rediseño): caras grandes y cuadradas + ficha del elegido ===== */
+#titleScreen .sel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 900px; margin: 8px 0 10px; }
+#titleScreen .char-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 12px !important; width: 100%; max-width: 860px; margin: 0 !important; }
+#titleScreen .char-card { padding: 5px !important; gap: 5px; justify-content: flex-start; }
+#titleScreen .arcade-portrait-box { height: auto !important; aspect-ratio: 1 / 1; margin: 0 !important; background: #1c1917; }
+#titleScreen .arcade-portrait-box img { object-fit: cover; object-position: 50% 22%; image-rendering: auto; }
+#titleScreen .arcade-p1-badge { top: 4px; left: 4px; font-size: 9px; padding: 0 4px; }
+#titleScreen .char-name { text-align: center; color: #d6d3d1; font-weight: 700; font-size: 12px; line-height: 1.15; padding: 1px 2px 2px; }
+#titleScreen .char-card.selected .char-name { color: #ffb703; }
+#titleScreen .char-detail { width: 100%; max-width: 860px; background: linear-gradient(180deg, #2a2118 0%, #141214 100%); border: 2px solid #ffb703; border-radius: 6px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; }
+#titleScreen .cd-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#titleScreen .cd-name { color: #ffb703; font-weight: 700; font-size: 17px; }
+#titleScreen .cd-hp { color: #d6d3d1; font-size: 11px; }
+#titleScreen .cd-stats { max-width: 300px; }
+#titleScreen .cd-stats .stat-row { font-size: 11px; margin-top: 4px; }
+#titleScreen .cd-perk { margin-top: 4px; }
+#titleScreen .cd-perk { font-size: 12px; color: #d6d3d1; line-height: 1.35; align-self: center; }
+#titleScreen .cd-perk-t { color: #fde047; font-weight: 700; margin-bottom: 2px; }
+@media (max-width: 700px) and (orientation: portrait) {
+  #titleScreen .char-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; max-width: 330px; }
+  #titleScreen .char-name { font-size: 11px; }
+  #titleScreen .char-detail { grid-template-columns: 1fr; padding: 8px 10px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #titleScreen .sel-wrap { flex-direction: row; align-items: stretch; gap: 8px; margin: 4px 0 6px; }
+  #titleScreen .char-grid { grid-template-columns: repeat(2, 1fr) !important; width: auto; flex: 0 0 auto; gap: 5px !important; max-width: none; }
+  #titleScreen > div:first-child { display: none !important; }
+  #titleScreen .char-card { width: 108px; padding: 3px !important; }
+  #titleScreen .char-name { font-size: 9px; }
+  #titleScreen .cd-stats { max-width: none; }
+  #titleScreen .char-detail { grid-template-columns: 1fr; max-width: none; flex: 1 1 auto; padding: 6px 10px; align-content: center; gap: 2px; }
+  #titleScreen .cd-name { font-size: 14px; }
+  #titleScreen .cd-stats .stat-row { margin-top: 2px; font-size: 10px; }
+  #titleScreen .cd-perk { font-size: 10px; }
+}

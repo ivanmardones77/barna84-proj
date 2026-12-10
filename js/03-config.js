@@ -110,42 +110,31 @@
     function renderCharCards() {
       const grid = document.getElementById('charSelectGrid');
       const fallbackIcons = { angel: '🔧', merche: '🗝️', toni: '⛓️', paco: '🧪' };
+      const pips = (n) => Array.from({ length: 10 }, (_, k) => `<span class="pip ${k < n ? 'on' : ''}"></span>`).join('');
+      // tarjetas: cara grande (cuadrada, sin tapar con texto) + nombre debajo
       grid.innerHTML = PROTAGONISTS.map((c, i) => {
-        const pips = (n) => Array.from({ length: 10 }, (_, k) => `<span class="pip ${k < n ? 'on' : ''}"></span>`).join('');
         const portraitUrl = getSavedPortrait(c.id);
         const portraitHtml = portraitUrl
           ? `<img src="${portraitUrl}" alt="${c.name}" />`
-          : `<div style="text-align:center;">
-               <div style="font-size:42px; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.8));">${fallbackIcons[c.id]}</div>
-               
-             </div>`;
-
+          : `<div style="font-size:42px;">${fallbackIcons[c.id]}</div>`;
         return `
           <div class="char-card ${i === selectedCharIdx ? 'selected' : ''}" onclick="pickChar(${i})">
-            <div>
-              <div class="arcade-portrait-box">
-                <span class="arcade-p1-badge">P${i + 1} SELECT</span>
-                ${portraitHtml}
-                <div class="arcade-nameplate">
-                  <div style="color:#ffb703; font-weight:700; font-size:13px; line-height:1.1;">${c.name}</div>
-                  <div class="mono" style="color:#d6d3d1; font-size:10px;">BARCELONA · ${c.maxHp} HP</div>
-                </div>
-              </div>
-
-              <div class="stat-row"><span>MAÑA</span><div>${pips(c.stats.mana)}</div></div>
-              <div class="stat-row"><span>SIGILO</span><div>${pips(c.stats.sigilo)}</div></div>
-              <div class="stat-row"><span>VOLANTE</span><div>${pips(c.stats.volante)}</div></div>
-              <div class="stat-row"><span>CHULERÍA</span><div>${pips(c.stats.chuleria)}</div></div>
-              <div class="stat-row"><span>AGUANTE</span><div>${pips(c.stats.aguante)}</div></div>
-            </div>
-
-            <div style="margin-top:7px; padding-top:5px; border-top:1px solid #3f3832; font-size:11px;">
-              <div style="color:#fde047; font-weight:700;">★ ${c.perkTitle}</div>
-              <div style="color:#d6d3d1;">${c.perkDesc}</div>
-            </div>
-          </div>
-        `;
+            <div class="arcade-portrait-box"><span class="arcade-p1-badge">P${i + 1}</span>${portraitHtml}</div>
+            <div class="char-name">${c.name}</div>
+          </div>`;
       }).join('');
+      // ficha del elegido: vida, atributos y habilidad
+      const c = PROTAGONISTS[selectedCharIdx], d = document.getElementById('charDetail');
+      if (d) d.innerHTML = `
+        <div class="cd-head"><span class="cd-name">${c.name}</span><span class="mono cd-hp">BARCELONA · ${c.maxHp} HP</span></div>
+        <div class="cd-stats">
+          <div class="stat-row"><span>MAÑA</span><div>${pips(c.stats.mana)}</div></div>
+          <div class="stat-row"><span>SIGILO</span><div>${pips(c.stats.sigilo)}</div></div>
+          <div class="stat-row"><span>VOLANTE</span><div>${pips(c.stats.volante)}</div></div>
+          <div class="stat-row"><span>CHULERÍA</span><div>${pips(c.stats.chuleria)}</div></div>
+          <div class="stat-row"><span>AGUANTE</span><div>${pips(c.stats.aguante)}</div></div>
+        </div>
+        <div class="cd-perk"><div class="cd-perk-t">★ ${c.perkTitle}</div><div>${c.perkDesc}</div></div>`;
     }
 
     function pickChar(i) { selectedCharIdx = i; renderCharCards(); }

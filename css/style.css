@@ -454,3 +454,44 @@
     .aviso.out { opacity: 0; transform: translateX(-30px); }
     @keyframes avisoIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
       @media (pointer:coarse) { #crtOverlay { display: none; } }
+
+/* ===== RESPONSIVE (revisión móvil): HUD, menú y avisos sin pisarse ===== */
+#invBar { top: calc(var(--hudB, 130px) + 4px) !important; }
+#policeTicker { top: calc(var(--hudB, 96px) + 4px); }
+#toastBanner { top: calc(var(--hudB, 96px) + 34px); }
+#styleHud { top: calc(var(--radB, 150px) + 4px) !important; }
+
+/* móvil en vertical */
+@media (max-width: 700px) and (orientation: portrait) {
+  #topHud { flex-wrap: wrap; row-gap: 4px; }
+  #topHud > .panel-84:first-child { min-width: 0 !important; max-width: none !important; flex: 1 1 calc(100% - 144px) !important; order: 1; }
+  #topHud > div[style*="132px"] { order: 2; }
+  #topHud > .panel-84:nth-child(2) { order: 3; flex: 1 1 calc(100% - 144px) !important; max-width: calc(100% - 144px) !important; text-align: left !important; padding: 4px 8px !important; }
+  #topHud > .panel-84:first-child > div:nth-child(2) { flex-wrap: wrap; }
+  #topHud .btn-84 { padding: 2px 5px !important; font-size: 9px !important; }
+  #topHud .mono { font-size: 9px !important; }
+  #hudBadges { font-size: 11px !important; letter-spacing: 1px !important; }
+  #styleHud { right: 8px !important; }
+  /* menú: dos tarjetas por fila, mucho menos scroll */
+  .char-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .char-card { padding: 5px; }
+  .arcade-portrait-box { height: 104px; }
+  .char-card .stat-row { font-size: 10px; }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  #topHud .btn-84 { padding: 2px 3px !important; font-size: 8px !important; }
+}
+
+/* móvil en horizontal (poca altura): HUD más compacto, tarjetas en una fila */
+@media (max-height: 480px) and (orientation: landscape) {
+  #topHud .panel-84 { padding: 4px 7px !important; }
+  #topHud .panel-84:first-child { min-width: 0 !important; max-width: 58vw !important; }
+  #topHud .btn-84 { padding: 1px 5px !important; font-size: 9px !important; }
+  #topHud .mono { font-size: 9px !important; }
+  #topHud > .panel-84:nth-child(2) { max-width: 30vw !important; }
+  #hudBadges { font-size: 11px !important; }
+  .char-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 8px; }
+  .char-card { padding: 5px; }
+  .arcade-portrait-box { height: 84px; }
+  .title-logo { font-size: clamp(20px, 5vh, 34px); }
+}

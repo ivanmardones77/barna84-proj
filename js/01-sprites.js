@@ -1,3 +1,4 @@
+try { Object.keys(localStorage).forEach(k => { if (k.startsWith('nb3_')) localStorage.removeItem(k); }); } catch (e) {} // sin subida de gráficos: se borran importaciones antiguas
     /**
      * ============================================================================
      * 1. 16-BIT SPRITE ATLAS + 5-SHEET NANO BANANA 3 STUDIO + .JSON PACK EXPORT

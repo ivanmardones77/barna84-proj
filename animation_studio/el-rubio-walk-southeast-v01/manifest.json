@@ -1,0 +1,98 @@
+{
+  "schema": "barna84.animation.clip.v1",
+  "status": "REJECTED_EXTRA_ARM_FRAMES_04_05",
+  "character": "El Rubio",
+  "clip": "walk",
+  "direction": "SE",
+  "sourceMaster": "story_rubio_SE.png, artistic pack 23B",
+  "sourceMethod": "eight individual generated drawings guided by original master; no external provider credits",
+  "dimensions": [
+    64,
+    96
+  ],
+  "pivot": [
+    32,
+    84
+  ],
+  "runtimeScale": 0.52,
+  "fps": 10,
+  "frameCount": 8,
+  "loop": true,
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contacto cercano",
+      "file": "frames/el_rubio_walk_SE_00.png",
+      "original": "exec-9b357358-48b9-44c3-a106-21b736fe8c99.png",
+      "sha256": "dc88c2aeada1695ad2d5bd497e73f0211be49338df700074998939fcbfedff56"
+    },
+    {
+      "index": 1,
+      "phase": "descenso cercano",
+      "file": "frames/el_rubio_walk_SE_01.png",
+      "original": "exec-c56c90e1-095d-4bb2-89e8-6e6df3093159.png",
+      "sha256": "a17932512f060848f98c1e0973650d3e1342a00bfcb6e352abbddec4711b3206"
+    },
+    {
+      "index": 2,
+      "phase": "cruce cercano",
+      "file": "frames/el_rubio_walk_SE_02.png",
+      "original": "exec-a22cc8de-1580-4cba-8d8a-c79e4101f2ad.png",
+      "sha256": "434c4e64373385e1b6e6cd9289f915955aa5e1afb7cec5e80aaaa696b784c698"
+    },
+    {
+      "index": 3,
+      "phase": "elevación cercana",
+      "file": "frames/el_rubio_walk_SE_03.png",
+      "original": "exec-c628e01f-90b9-4f74-b9f7-2e20757dff34.png",
+      "sha256": "d36ce1c29e98b61037fc2c97314c32a62b3ca1c3dcff744061e6efeb4c85f177"
+    },
+    {
+      "index": 4,
+      "phase": "contacto lejano",
+      "file": "frames/el_rubio_walk_SE_04.png",
+      "original": "exec-013c6c12-a393-4d74-b3c7-263b6aa61579.png",
+      "sha256": "5dbd46a822e65bb6fa5c3d7796926a2b4550726ee132bc76063c462e75bfa6de"
+    },
+    {
+      "index": 5,
+      "phase": "descenso lejano",
+      "file": "frames/el_rubio_walk_SE_05.png",
+      "original": "exec-5c4742c5-6947-474d-bb74-a385d56fce07.png",
+      "sha256": "1416227955680709b99f21155be71d3c3081eaed32c98f1ad5585456fb99dbee"
+    },
+    {
+      "index": 6,
+      "phase": "cruce lejano",
+      "file": "frames/el_rubio_walk_SE_06.png",
+      "original": "exec-f3937e73-9bd6-4bf8-a89b-9378cd7e79a1.png",
+      "sha256": "bb83c4073c407ceb45a1b3dcd8ca6ebabee105faf3084bb7164402d097424265"
+    },
+    {
+      "index": 7,
+      "phase": "elevación lejana",
+      "file": "frames/el_rubio_walk_SE_07.png",
+      "original": "exec-805c97d1-dad5-44e9-a338-ddd36fdd28f7.png",
+      "sha256": "cd4691dd11ab86a08b0087754f1188d3bcaaf8f3743540e27b2caf15aa465a24"
+    }
+  ],
+  "artisticReview": {
+    "eachOriginalDrawingInspected": true,
+    "rejectedDrawings": [
+      "first passing SE pose: far foot failed to cross"
+    ],
+    "frameByFrameAtGameResolution": "inspected contact sheet at 6x; all limbs present",
+    "normalSpeed": "viewer supplied; artistic playback approval pending",
+    "slowSpeed": "viewer supplied; artistic playback approval pending",
+    "knownLimitations": [
+      "arm bend varies noticeably across the cycle",
+      "new painted drawings differ in detail from the tiny original atlas"
+    ],
+    "approved": false
+  },
+  "engineModified": false,
+  "rejection": {
+    "reason": "Frames 04 and 05 contain a third arm/hand, observed by the user and confirmed on large drawings",
+    "supersededBy": "el-rubio-walk-southeast-v02"
+  }
+}

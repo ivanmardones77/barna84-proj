@@ -127,3 +127,9 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - El propio pack los marca como provisionales: apoyos casi iguales, cierre del bucle con saltos y alternancia de piernas sin confirmar.
 - Mezclarlos con el andar generado en 8 direcciones haría que el personaje "cambiara de estilo" al girar, así que se dejan en `_backup/arte_original/pack23E`.
 - Se integrarán cuando lleguen ciclos completos de 8 direcciones (ver encargo pack 24, punto 3).
+
+## Revisión: UI responsive, rendimiento y gameplay nuevo
+- Quitadas las opciones de subir hojas de sprites / retrato / pack .JSON y de cambiar gráficos (botones NB3 del menú y de la HUD, botón "📷 Retrato"). Al arrancar se borran las importaciones antiguas guardadas (`nb3_*` en localStorage). Backup: `_backup/pre-ui-calle`.
+- UI responsive (`css/style.css` al final + `js/14-ui-responsive.js`): en vertical la HUD se reparte en dos filas junto al radar y el panel de misión ya no queda en una columna estrecha; en horizontal bajo 480 px de alto la HUD es más compacta; el menú pasa a 2 (vertical) o 4 (horizontal) tarjetas por fila; los avisos (ticker, toast, inventario, ESTILO/FAMA) se colocan bajo la HUD midiendo su altura real (`--hudB`, `--radB`). ESTILO/FAMA ya no se ve en el menú.
+- Rendimiento (`js/15-precarga.js`): precarga por cercanía de las piezas de los edificios (evita el "pop-in") y regulador de calidad solo en táctil: si durante 8 s seguidos no llega a ~35 fps baja la iluminación y quita la lluvia (una vez, nunca sube solo).
+- Gameplay nuevo (`js/16-calle.js`): carreras ilegales en 3 circuitos (100 PTA de inscripción, oro/plata/bronce por tiempo, récords guardados), repartos en moto (recoger y entregar con límite de tiempo y rachas) y 12 retos del barrio con premio, visibles en el Álbum. Botón único en pantalla o tecla G. Se guarda con la partida.

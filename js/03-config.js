@@ -117,7 +117,7 @@
           ? `<img src="${portraitUrl}" alt="${c.name}" />`
           : `<div style="text-align:center;">
                <div style="font-size:42px; filter:drop-shadow(0 4px 6px rgba(0,0,0,0.8));">${fallbackIcons[c.id]}</div>
-               <div class="mono" style="font-size:10px; color:#a8a29e; margin-top:4px;">SUBE RETRATO NB3</div>
+               
              </div>`;
 
         return `
@@ -125,10 +125,6 @@
             <div>
               <div class="arcade-portrait-box">
                 <span class="arcade-p1-badge">P${i + 1} SELECT</span>
-                <label onclick="event.stopPropagation()" style="position:absolute; top:5px; right:5px; z-index:3; background:rgba(15,23,42,0.88); border:1px solid #38bdf8; color:#bae6fd; font-size:10px; font-weight:700; padding:2px 6px; border-radius:3px; cursor:pointer;">
-                  📷 Retrato
-                  <input type="file" accept="image/*" style="display:none;" onchange="SpriteAtlas.importPortrait('${c.id}', this.files[0])" />
-                </label>
                 ${portraitHtml}
                 <div class="arcade-nameplate">
                   <div style="color:#ffb703; font-weight:700; font-size:13px; line-height:1.1;">${c.name}</div>
@@ -156,7 +152,7 @@
 
     function launchGame(cont) {
       document.getElementById('titleScreen').style.display = 'none';
-      document.getElementById('topHud').style.display = 'flex';
+      document.getElementById('topHud').style.display = 'flex'; const sh = document.getElementById('styleHud'); if (sh) sh.style.display = 'block';
       const isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
       document.getElementById('touchControls').style.display = isTouch ? 'block' : 'none';
       window.focus();

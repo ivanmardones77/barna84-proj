@@ -1,0 +1,1 @@
+NO INTEGRAR: los fotogramas 04 y 05 tienen un tercer brazo/mano. Usar v02 como candidato de revision.

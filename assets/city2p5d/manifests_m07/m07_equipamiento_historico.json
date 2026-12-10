@@ -1,0 +1,59 @@
+{
+  "id": "city84_m07_equipamiento_historico",
+  "label": "Equipamiento historico",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_equipamiento_historico.webp",
+  "width": 221,
+  "height": 179,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    217,
+    175
+  ],
+  "anchorPixels": [
+    110.0,
+    174
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    1082,
+    178,
+    1299,
+    350
+  ],
+  "sourcePolygon": [
+    [
+      1082,
+      225
+    ],
+    [
+      1178,
+      178
+    ],
+    [
+      1203,
+      178
+    ],
+    [
+      1297,
+      223
+    ],
+    [
+      1298,
+      344
+    ],
+    [
+      1082,
+      349
+    ]
+  ],
+  "sha256": "21e0b4f588c0e2514cebaf4de187380bf7065fb8b5a4ec7b624461c6a84e1f35",
+  "compressedBytes": 52052,
+  "decodedRGBABytes": 158236,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Equipamiento historico imaginado, no reproduccion de la Universitat de Barcelona. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

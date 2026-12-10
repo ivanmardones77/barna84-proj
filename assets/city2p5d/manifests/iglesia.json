@@ -1,0 +1,33 @@
+{
+  "id": "city84_iglesia",
+  "label": "Iglesia de barrio",
+  "category": "buildings",
+  "role": "landmark",
+  "path": "assets/city2p5d/buildings/iglesia.webp",
+  "width": 331,
+  "height": 198,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    328,
+    195
+  ],
+  "anchorPixels": [
+    165.0,
+    194.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    1202,
+    486,
+    326,
+    192
+  ],
+  "sha256": "d4f11b2bc942b153039c2e5354a335727f5543b0332add7f20b7e9c57e4e447c",
+  "compressedBytes": 95550,
+  "decodedRGBABytes": 262152,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Con arboles integrados; no usar la silueta visual como colision."
+}

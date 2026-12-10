@@ -1,0 +1,353 @@
+{
+  "source_sha256": "bb599d6be8afd36ed52df28129aba5acf06c9fec602ed94fe1bac1ae3fc69cb5",
+  "size": [
+    380,
+    1292
+  ],
+  "columns": 5,
+  "rows": [
+    {
+      "row": 0,
+      "id": "abuela_bolso",
+      "master_bbox": [
+        18,
+        24,
+        57,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 1,
+      "id": "obrero",
+      "master_bbox": [
+        16,
+        23,
+        59,
+        53
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 2,
+      "id": "joven_amarilla",
+      "master_bbox": [
+        17,
+        26,
+        58,
+        49
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 3,
+      "id": "vecino_calvo",
+      "master_bbox": [
+        16,
+        22,
+        59,
+        53
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 4,
+      "id": "nacional_1",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 5,
+      "id": "nacional_2",
+      "master_bbox": [
+        16,
+        23,
+        60,
+        52
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 6,
+      "id": "urbana_1",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 7,
+      "id": "urbana_2",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 8,
+      "id": "rival_chandal",
+      "master_bbox": [
+        17,
+        24,
+        59,
+        51
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 9,
+      "id": "rival_rapado",
+      "master_bbox": [
+        16,
+        23,
+        60,
+        53
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 10,
+      "id": "rival_cuadros",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        51
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 11,
+      "id": "rival_panuelo",
+      "master_bbox": [
+        17,
+        24,
+        59,
+        51
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 12,
+      "id": "mecanico",
+      "master_bbox": [
+        16,
+        23,
+        60,
+        53
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 13,
+      "id": "vecina_verde",
+      "master_bbox": [
+        17,
+        24,
+        59,
+        51
+      ],
+      "hip_x": 46,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 14,
+      "id": "vecino_jersey",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 15,
+      "id": "joven_vaquero",
+      "master_bbox": [
+        16,
+        24,
+        59,
+        52
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    },
+    {
+      "row": 16,
+      "id": "abuela_sin_bolso",
+      "master_bbox": [
+        18,
+        24,
+        57,
+        51
+      ],
+      "hip_x": 45,
+      "native_cell": [
+        76,
+        76
+      ],
+      "pivot": [
+        38,
+        38
+      ],
+      "status": "derived_candidate"
+    }
+  ],
+  "orientation": "head-left; feet-right; same as crew",
+  "motion": "derived offline pixel limb stretch, four alternating phases plus idle",
+  "review": "contact sheet visual; gameplay and physical contacts pending"
+}

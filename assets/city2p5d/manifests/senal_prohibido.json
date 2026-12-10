@@ -1,0 +1,33 @@
+{
+  "id": "city84_senal_prohibido",
+  "label": "Senal de prohibido",
+  "category": "props",
+  "role": "sign",
+  "path": "assets/city2p5d/props/senal_prohibido.webp",
+  "width": 42,
+  "height": 107,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    39,
+    104
+  ],
+  "anchorPixels": [
+    20.5,
+    103.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    979,
+    477,
+    36,
+    101
+  ],
+  "sha256": "c57dbb580ca456a2f1fc0fa8e57dab036b3707cfcff281908cb88fae3306e3a9",
+  "compressedBytes": 3180,
+  "decodedRGBABytes": 17976,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla inferior."
+}

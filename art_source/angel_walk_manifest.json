@@ -1,0 +1,91 @@
+{
+  "status": "experimental_preview_not_artistically_approved",
+  "production_method": "derived",
+  "master_sha256": "d0543d279f903272f3dc4993ac3c97fcf2a67d2a3667766616d7daa566242058",
+  "source_master_sha256": "b2df4bd4bd0584af86633cd7dc991adaebe39d9d972ab51365df4ee894ae4860",
+  "atlas": "assets/characters/angel_walk.webp",
+  "cell": [
+    76,
+    76
+  ],
+  "logical_size": [
+    38,
+    38
+  ],
+  "pivot": [
+    38,
+    38
+  ],
+  "cycle_distance": 72,
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contact_R",
+      "source": "art_source/angel_walk_candidates/00_contact_R.png",
+      "sha256": "96508a56a2c45738342a225028f66491c46d4a501d8b445f597416a6cc1e0d20",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 1,
+      "phase": "down_R",
+      "source": "art_source/angel_walk_candidates/01_down_R.png",
+      "sha256": "790807e7f1dd0785283059e7fdb121deaf7866fd978ad978ca500f5f5935f454",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 2,
+      "phase": "passing_R",
+      "source": "art_source/angel_walk_candidates/02_passing_R.png",
+      "sha256": "831846afa0cfe183d821227cf54dad66295705cb28b807f7197e35fe83d7e180",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 3,
+      "phase": "up_R",
+      "source": "art_source/angel_walk_candidates/03_up_R.png",
+      "sha256": "611627adb97fb5009fddcf3a460c7b67fd773751bbd3428456cb846387da519a",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 4,
+      "phase": "contact_L",
+      "source": "art_source/angel_walk_candidates/04_contact_L.png",
+      "sha256": "d43689e11d26dea19935d402a109b9b11e2011d9377217b975349b5dc23713fc",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 5,
+      "phase": "down_L",
+      "source": "art_source/angel_walk_candidates/05_down_L.png",
+      "sha256": "8ce0f592e2a34ea72d841b2992b8c4b162e93ab604c1450c1a78d82994f08d65",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 6,
+      "phase": "passing_L",
+      "source": "art_source/angel_walk_candidates/06_passing_L.png",
+      "sha256": "8dbb53781b4f3df9d8baf66ad88ee81fe7fffdcc6141343b1984fa4ed6263ffc",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    },
+    {
+      "index": 7,
+      "phase": "up_L",
+      "source": "art_source/angel_walk_candidates/07_up_L.png",
+      "sha256": "c78b3f25f58eddc4688e7c51059f99ae15a02b27e2c3d3217507f193167ad2b2",
+      "decision": "preview_only",
+      "visual_observation": "Original hair, face and clothes preserved; opposing limb projection; exact ground contacts not visible in overhead sprite."
+    }
+  ],
+  "limitations": [
+    "Projected top-down art does not reveal knee, heel, pelvis or precise contact heights.",
+    "Not eight independent drawings; pixel patches derived from original.",
+    "Human playback and game GPU validation pending."
+  ]
+}

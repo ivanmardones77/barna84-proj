@@ -1,0 +1,59 @@
+{
+  "id": "city84_m07_ciutat_vella",
+  "label": "Ciutat Vella",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_ciutat_vella.webp",
+  "width": 193,
+  "height": 151,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    189,
+    147
+  ],
+  "anchorPixels": [
+    96.0,
+    146
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    311,
+    399,
+    496,
+    549
+  ],
+  "sourcePolygon": [
+    [
+      311,
+      426
+    ],
+    [
+      367,
+      399
+    ],
+    [
+      431,
+      410
+    ],
+    [
+      489,
+      415
+    ],
+    [
+      495,
+      544
+    ],
+    [
+      311,
+      548
+    ]
+  ],
+  "sha256": "1c1ddeef96551cf2ead3da8d2184b75bcc81db6703a68314058603a4b5d1caf5",
+  "compressedBytes": 45206,
+  "decodedRGBABytes": 116572,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Conjunto de viviendas antiguas con paso bajo arco, decorado no navegable automaticamente. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

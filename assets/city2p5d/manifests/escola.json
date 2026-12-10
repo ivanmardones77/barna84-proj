@@ -1,0 +1,33 @@
+{
+  "id": "city84_escola",
+  "label": "Escuela de barrio",
+  "category": "buildings",
+  "role": "civic",
+  "path": "assets/city2p5d/buildings/escola.webp",
+  "width": 283,
+  "height": 164,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    280,
+    161
+  ],
+  "anchorPixels": [
+    141.0,
+    160.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    920,
+    511,
+    280,
+    158
+  ],
+  "sha256": "0e6988ac557a8d2de22c96a7916bbc9800e9956543e0f3482fa86ceaab3f015f",
+  "compressedBytes": 76404,
+  "decodedRGBABytes": 185648,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Decorado nuevo, sin mecanica asociada."
+}

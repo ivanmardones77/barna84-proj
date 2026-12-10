@@ -1,0 +1,33 @@
+{
+  "id": "city84_semaforo",
+  "label": "Semaforo",
+  "category": "props",
+  "role": "traffic_light",
+  "path": "assets/city2p5d/props/semaforo.webp",
+  "width": 36,
+  "height": 113,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    33,
+    110
+  ],
+  "anchorPixels": [
+    17.5,
+    109.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1037,
+    474,
+    30,
+    107
+  ],
+  "sha256": "205847f019663231cb2bf5352241c7fb1858d311f025f86c00ac61a39739189a",
+  "compressedBytes": 5134,
+  "decodedRGBABytes": 16272,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Sprite estatico; no implementa estados luminosos."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "city84_jardinera",
+  "label": "Jardinera de piedra",
+  "category": "vegetation",
+  "role": "planter",
+  "path": "assets/city2p5d/vegetation/jardinera.webp",
+  "width": 130,
+  "height": 80,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    127,
+    77
+  ],
+  "anchorPixels": [
+    64.5,
+    76.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1165,
+    606,
+    124,
+    74
+  ],
+  "sha256": "263536e348dd443d80e5240655b86d0f72ae8f5c30fd2dddbe7762603c19360d",
+  "compressedBytes": 18682,
+  "decodedRGBABytes": 41600,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Pieza decorativa."
+}

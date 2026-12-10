@@ -1,0 +1,33 @@
+{
+  "id": "city84_cabina",
+  "label": "Cabina telefonica",
+  "category": "props",
+  "role": "telephone",
+  "path": "assets/city2p5d/props/cabina.webp",
+  "width": 71,
+  "height": 111,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    68,
+    108
+  ],
+  "anchorPixels": [
+    35.0,
+    107.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    460,
+    473,
+    65,
+    105
+  ],
+  "sha256": "f3f6f4ea1ddcda2c4b51231cbf3d9a57f3e4fb05d4aab89ab17df66f8cfef75e",
+  "compressedBytes": 13076,
+  "decodedRGBABytes": 31524,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Candidata para prop_booth; no cambia activadores."
+}

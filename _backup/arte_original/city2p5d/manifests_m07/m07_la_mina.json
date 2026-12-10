@@ -1,0 +1,79 @@
+{
+  "id": "city84_m07_la_mina",
+  "label": "Bloque de La Mina",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_la_mina.webp",
+  "width": 191,
+  "height": 154,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    187,
+    150
+  ],
+  "anchorPixels": [
+    95.0,
+    149
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    899,
+    400,
+    1089,
+    549
+  ],
+  "sourcePolygon": [
+    [
+      899,
+      441
+    ],
+    [
+      911,
+      439
+    ],
+    [
+      927,
+      430
+    ],
+    [
+      927,
+      402
+    ],
+    [
+      934,
+      402
+    ],
+    [
+      934,
+      430
+    ],
+    [
+      1026,
+      405
+    ],
+    [
+      1070,
+      417
+    ],
+    [
+      1084,
+      529
+    ],
+    [
+      1089,
+      544
+    ],
+    [
+      899,
+      548
+    ]
+  ],
+  "sha256": "33250040a50d41d9c8fddd888501b6f65e24cf99e3eddfdd0dc53f3c59adeba1",
+  "compressedBytes": 46936,
+  "decodedRGBABytes": 117656,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Bloque largo de vivienda colectiva, interpretacion artistica. Grafiti inventado. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

@@ -1,0 +1,102 @@
+    /* ===== PERSONAJES (arte GPT v8.4, integrado en el motor propio) =====
+       - Protagonistas: retrato, pose quieta y marcha de 8 fases (76 px, se dibujan a 38).
+       - Peatones: un atlas de 17 identidades x (quieto + 4 pasos).
+       Todo mira a la derecha (ángulo 0), igual que los sprites anteriores.
+       Rendimiento: una drawImage por personaje, sin strings ni búsquedas por fotograma; la identidad
+       del peatón se sortea una vez y se guarda en el propio objeto.
+       Comparar con lo anterior: #legacyart en la dirección. Si una imagen no carga, se usa el render antiguo. */
+    const CharArt = {
+      on: !/(?:^|[#&])legacyart(?:$|[#&])/.test(location.hash),
+      CELL: 76, SIZE: 38,
+      crewIds: ['angel', 'merche', 'toni', 'paco'],
+      crew: {},          // id -> { idle, walk, cycle }
+      npc: null,         // atlas de peatones
+      portraits: { angel: 'assets/characters/angel_portrait.webp', merche: 'assets/characters/merche_portrait.webp', toni: 'assets/characters/toni_portrait.webp', paco: 'assets/characters/paco_portrait.webp' },
+      // filas del atlas de peatones por rol; 0 y 16 = abuela con y sin bolso
+      rows: { civil: [1, 2, 3, 12, 13, 14, 15], police: [4, 5, 6, 7], rival: [8, 9, 10, 11], quinqui: [12, 13, 14, 15] },
+      defTex: {},
+      key0: { civil: 'char_civil_0', police: 'char_police_0', rival: 'char_rival_0', quinqui: 'char_quinqui_0' },        // char_<rol>_0 por defecto, para respetar las importaciones NB3 del jugador
+      ok(im) { return !!(im && im.complete && im.naturalWidth); },
+      load(src) { const im = new Image(); im.decoding = 'async'; im.src = src; return im; },
+      init() {
+        const cyc = { angel: 72, merche: 68, toni: 78, paco: 74 };
+        this.crewIds.forEach(id => { this.crew[id] = { idle: this.load(`assets/characters/${id}_idle.webp`), walk: this.load(`assets/characters/${id}_walk.webp`), cycle: cyc[id] }; });
+        this.npc = this.load('assets/npc/street_atlas.webp');
+      },
+      captureDefaults() { for (const r in this.key0) this.defTex[r] = SpriteAtlas.tex[this.key0[r]]; },
+      smoothAngle(o) {
+        const a = Number.isFinite(o.angle) ? o.angle : 0, prev = Number.isFinite(o.ra) ? o.ra : a, d = a - prev;
+        o.ra = prev + Math.atan2(Math.sin(d), Math.cos(d)) * 0.28; return o.ra;
+      },
+      // ===== Pack 13C: protagonistas en 2.5D (8 direcciones, sin rotar el cuerpo), solo con #ciudad25d =====
+      // Celda 96x128, pie en (48,110). Se carga solo el personaje que se está usando (≈0,6 MB), y solo en el modo.
+      SC25: 0.5,
+      c25: {},
+      atlas25(id) {
+        let a = this.c25[id];
+        if (!a) { a = this.c25[id] = {}; ['idle', 'walk', 'run', 'combat'].forEach(k => { a[k] = this.load(`assets/characters25/${id}/${id}_${k}_8dir.webp`); }); }
+        return a;
+      },
+      drawCrew25(ctx, id, o, after) {
+        if (typeof City25 === 'undefined' || !City25.on) return false;
+        const a = this.atlas25(id); if (!this.ok(a.idle)) return false;
+        // movimiento: la cadencia sale de la distancia recorrida (contra una pared no patina)
+        const lx = o._cx25, ly = o._cy25; o._cx25 = o.x; o._cy25 = o.y;
+        const dist = lx === undefined ? 0 : Math.hypot(o.x - lx, o.y - ly);
+        const moving = dist > 0.05 && dist < 30;
+        const sp = Number.isFinite(o.vx) ? Math.hypot(o.vx, o.vy || 0) : dist * 60;
+        const run = moving && sp > 100 && this.ok(a.run);
+        const cyc = run ? 72 : 46;
+        o._st25 = moving ? ((o._st25 || 0) + dist) % cyc : 0;
+        // dirección con histéresis (no tiembla en las diagonales)
+        const ang = Number.isFinite(o.angle) ? o.angle : 0, t = ((ang / (Math.PI / 4)) % 8 + 8) % 8;
+        let d = o._d25;
+        if (d === undefined) d = Math.round(t) % 8;
+        else { const df = ((t - d + 4) % 8 + 8) % 8 - 4; if (Math.abs(df) > 0.63) d = Math.round(t) % 8; }
+        o._d25 = d;
+        // golpe: el clip de combate sigue al enfriamiento del ataque (solo visual)
+        const cd = o.attackCd || 0; if (cd > (o._cdp25 || 0) + 0.01) o._cd025 = cd; o._cdp25 = cd;
+        let im = a.idle, col = 0;
+        if (cd > 0 && o._cd025 && this.ok(a.combat)) { im = a.combat; col = Math.min(3, ((1 - cd / o._cd025) * 4) | 0); }
+        else if (moving && (run || this.ok(a.walk))) { im = run ? a.run : a.walk; col = ((o._st25 * 6 / cyc) | 0) % 6; }
+        const S = this.SC25, gx = o.x, gy = o.y + 5;
+        const back = d >= 5;                                   // mirando al norte: el arma queda detrás del cuerpo
+        const wpn = () => { if (!after) return; ctx.save(); ctx.translate(gx + Math.cos(ang) * 8, gy - 30 + Math.sin(ang) * 3); ctx.rotate(ang); ctx.scale(0.8, 0.8); after(ctx, 38, 38); ctx.restore(); };
+        if (back) wpn();
+        ctx.drawImage(im, col * 96, d * 128, 96, 128, gx - 48 * S, gy - 110 * S, 96 * S, 128 * S);
+        if (!back) wpn();
+        return true;
+      },
+      // Protagonista. La zancada avanza con la distancia recorrida: contra una pared no "patina".
+      drawCrew(ctx, id, o, after) {
+        if (this.drawCrew25(ctx, id, o, after)) return true;
+        const c = this.on && this.crew[id]; if (!c || !this.ok(c.idle)) return false;
+        const lx = o._cx, ly = o._cy; o._cx = o.x; o._cy = o.y;
+        const dist = lx === undefined ? 0 : Math.hypot(o.x - lx, o.y - ly);
+        const moving = dist > 0.05 && dist < 30;
+        o._stride = moving ? ((o._stride || 0) + dist) % c.cycle : 0;
+        const S = this.SIZE, h = S / 2;
+        ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(this.smoothAngle(o));
+        if (moving && this.ok(c.walk)) ctx.drawImage(c.walk, ((o._stride * 8 / c.cycle) | 0) * this.CELL, 0, this.CELL, this.CELL, -h, -h, S, S);
+        else ctx.drawImage(c.idle, -h, -h, S, S);
+        if (after) after(ctx, S, S);
+        ctx.restore(); return true;
+      },
+      // Peatón anónimo. Devuelve false para personajes con nombre o arte NB3 importado.
+      drawNPC(ctx, o, moving, role) {
+        if (!this.on || !this.ok(this.npc) || o.crew || o.hunter || o.golpeGuard || (o.bb && o.bb !== 'rival')) return false;
+        let row;
+        if (o.abuela) row = o.bag === false ? 16 : 0;
+        else {
+          const fam = this.rows[role]; if (!fam || SpriteAtlas.tex[this.key0[role]] !== this.defTex[role]) return false;
+          if (o._nrRole !== role) { o._nrRole = role; o._nr = fam[(Math.random() * fam.length) | 0]; }
+          row = o._nr;
+        }
+        const col = moving ? 1 + ((((o.walkPhase || 0) * 1.528) | 0) & 3) : 0, h = this.SIZE / 2;
+        ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(this.smoothAngle(o));
+        ctx.drawImage(this.npc, col * this.CELL, row * this.CELL, this.CELL, this.CELL, -h, -h, this.SIZE, this.SIZE);
+        ctx.restore(); return true;
+      },
+      crewIdOf(charIdx) { const p = PROTAGONISTS[charIdx]; return p ? p.id : 'angel'; }
+    };
+    CharArt.init();

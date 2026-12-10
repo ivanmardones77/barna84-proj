@@ -1,0 +1,33 @@
+{
+  "id": "city84_farola_curva",
+  "label": "Farola curva",
+  "category": "props",
+  "role": "lamp",
+  "path": "assets/city2p5d/props/farola_curva.webp",
+  "width": 64,
+  "height": 122,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    61,
+    119
+  ],
+  "anchorPixels": [
+    31.5,
+    118.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1231,
+    467,
+    58,
+    116
+  ],
+  "sha256": "99590ec4c0447a82937d6c4d4b2720c4de82f568fa9c6cf1b20eeee3854fcd03",
+  "compressedBytes": 3142,
+  "decodedRGBABytes": 31232,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Candidata para prop_streetlight."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "city84_quiosco_prensa",
+  "label": "Quiosco de prensa",
+  "category": "props",
+  "role": "kiosk",
+  "path": "assets/city2p5d/props/quiosco_prensa.webp",
+  "width": 145,
+  "height": 117,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    142,
+    114
+  ],
+  "anchorPixels": [
+    72.0,
+    113.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    181,
+    466,
+    139,
+    111
+  ],
+  "sha256": "a9f581aeeda5f96e73d7b13c4691e74e8b844867d3b68fbda2d8fa4c8622825b",
+  "compressedBytes": 25530,
+  "decodedRGBABytes": 67860,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Volumen completo; no es un edificio de huella grande."
+}

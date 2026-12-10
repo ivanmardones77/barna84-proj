@@ -1,0 +1,100 @@
+# Coches 2.5D (vista nueva)
+
+Los coches pasan de sprite cenital rotado a un atlas de 8 vistas (E, SE, S, SW, W, NW, N, NE) con cámara elevada fija.
+Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sprite cenital.
+
+## Hecho
+- Pack 01: SEAT 600 crema.
+- Pack 02: SEAT 127, Renault 4L, Citroën 2CV, Talbot Solara (civiles, aparcados y en tráfico), SEAT 131 patrulla
+  (policía desde nivel 2, mezclado con el Zeta), Vespa y Mobylette (motos aparcadas; sin conductor dibujado).
+- Pack 03: taxi, furgoneta Ebro (`avia`), autobús Pegaso (`bus`), ambulancia y Santana con arte nuevo (enlazados en
+  `DIR_VEH_BY_KEY`); camión de la basura nuevo (`basura`, aparcado). Autobús y camión usan celdas 256x192, pivote (128,116).
+- Pack 04: R5 Copa, SEAT 1430 rojo, Lechera, blindado, Bultaco y Montesa con arte nuevo; limusina nueva (`limusina`, aparcada).
+- Pack 06: Dyane 6, Familiar, Panda Guardia Urbana y Zeta con arte nuevo; SEAT 1430 azul y amarillo (por sprite,
+  `DIR_VEH_BY_SPRITE`); motos con piloto (`DIR_VEH_RIDDEN`) solo cuando alguien la conduce (jugador, policía, tráfico).
+  Aparcadas: arte vacío; Vespino y Derbi siguen con el sprite antiguo hasta tener versión vacía.
+- Asentado: el dibujo se centra en la huella física proyectada (factor de perspectiva K = 0,45) y la sombra es esa huella;
+  las cajas visibles de cada vista se miden del atlas al cargarlo. Margen de 6º al cambiar de vista para que no parpadee.
+- `#legacycars` en la dirección vuelve a los sprites cenitales para comparar.
+- Motor: `js/03b-vehiculos-dir.js` (registro `DIR_VEH_PACKS` + `DirVeh.draw`). En `js/05-game.js` el bloque
+  "Vehicles + Radio Cassette" llama a `DirVeh.draw()` y, si no hay pack o no ha cargado, usa el render antiguo.
+- El SEAT 600 es un coche nuevo (`VEHICLES.seat600`): uno aparcado junto al piso franco y entra en el tráfico civil.
+- Colisiones, físicas, guardado y resto de assets: sin cambios.
+
+## Añadir un coche nuevo desde un pack
+1. Copiar el atlas a `assets/vehicles/<id>_8dir.webp` y su manifest a `assets/vehicles/<id>_8dir.json`.
+2. Añadir una entrada en `DIR_VEH_PACKS` con frameWidth, frameHeight, columns, count, pivotPx y la escala.
+3. Poner `dirPack: '<id>'` en el vehículo de `VEHICLES` (uno existente, p. ej. `taxi`, o uno nuevo).
+4. Probar en local: girar 360°, aparcado, conduciendo y bajo un edificio.
+
+## Qué pedir a GPT en cada pack (para que encaje igual que el 600)
+- Misma cámara y misma inclinación que el SEAT 600 aprobado; mismo estilo pixel art sucio y oxidado.
+- 8 vistas cada 45°, orden E, SE, S, SW, W, NW, N, NE; atlas 4x2 de 160x144 px, fondo transparente.
+- Coche centrado con el punto de contacto con el suelo en (80, 88) de cada celda.
+- Escala relativa real (un SEAT 131 más largo que el 600, una furgoneta más alta).
+- Policía: luces del techo en una capa aparte o en un atlas extra "encendidas".
+
+## Personajes (arte GPT v8.4, integrado en el motor propio)
+- `js/03c-personajes.js`: protagonistas (retrato, quieto, marcha de 8 fases por distancia) y peatones (atlas de 17 identidades).
+- No se usa el código de GPT v8.4: el motor sigue siendo el propio. `#legacyart` vuelve a los personajes anteriores.
+- Los retratos NB3 y las importaciones de arte del jugador siguen teniendo prioridad.
+
+## Ciudad 2.5D (pack 05) - prueba en una calle
+- Activar con `#ciudad25d` (p. ej. http://localhost:8080/#ciudad25d). Sin él, el mapa no cambia.
+- Calle de prueba: fila central (Farmacia de Guardia, Caja de Ahorros, Bar El Chato, Farmacia Paralelo) y su acera sur.
+- `js/03d-ciudad25d.js`: cada manzana = dos fincas al fondo + fachada de su tipo en la puerta (farmacia, CAIXA, BAR...).
+  Lo que cae dentro de la manzana se pinta antes que coches y peatones; lo que asoma por arriba, después (tapa lo de detrás).
+- Colisiones, puertas, etiquetas y misiones sin cambios. Arte en `assets/city2p5d/` con sus manifests.
+- Pendiente antes de extenderlo: probar en móvil (FPS), decidir fachadas para billares, mercado, piso franco y decorados.
+- Pack 07 (también con `#ciudad25d`): edificios completos en manzanas concretas, escalados al ancho de la manzana:
+  Estación de Francia, Bloques La Mina, Local Los Chungos (Bellvitge), Nave del Contrabando (Poblenou) y Aduana del Port.
+  Edificios nuevos (columna este, x 2240, decorado sin interior), siempre en 2.5D aunque no esté activado el modo:
+  Casa de la Cúpula (fila Besòs), Teatre Apolo (Paral·lel), Finca del Eixample, Mercat de la Boqueria (Raval) y Carrer del Call.
+
+## Pack 08 (con #ciudad25d)
+- Suelos por barrio, horneados en los bloques de suelo del motor (sin coste por fotograma): Besòs panot de flor, Centro
+  baldosa hexagonal, Bellvitge panot + asfalto gastado, Raval losa de piedra + calzada de adoquín, Port hormigón.
+  Descampados en tierra; los dos con gasolinera pasan a asfalto con plazas de párking.
+- Bordillos del pack en toda la ciudad + cara vertical del bordillo hacia la cámara.
+- Marcas del pack (paso de cebra, stop, línea discontinua, flechas de sentido único y de giro, cuadrícula amarilla en C/ Aragó)
+  en lugar de las dibujadas por código.
+- Comercios: Billares, Recreativos y Comisaría en sus edificios; gasolinera sobre las dos estaciones; Discoteca y Bar del Port
+  como edificios nuevos en la columna este (siempre 2.5D).
+- Mobiliario 2.5D en todo el mapa con el modo: farolas, cabinas de encargo, contenedores, bancos y quioscos.
+- Corrección general: las calles 26, 31 y 36 no tenían nombre (el HUD mostraba "undefined").
+
+## Interiores (pack 09, con #ciudad25d)
+- `js/03e-interiores.js`: suelos (6), pared del fondo por tipo de local (4) y muebles vistos de frente (16).
+- El mueble se apoya en el frente de su huella y crece hacia arriba; la huella sigue siendo colisión y zona de acción.
+  Si alguien pasa por detrás de un mueble, el mueble se vuelve a pintar delante.
+- Gramola = radio solo en el Bar El Chato; mueble arcade solo en las máquinas de marcianos.
+- Siguen con su dibujo de siempre (el pack no trae esas vistas): muebles verticales en planta, tragaperras, dianas,
+  pantalla de cine, plantas y radio fuera del bar.
+- Pack 10 (detalles): tragaperras y diana sustituyen a sus máquinas; radiocasete (Piso Franco, pensión); planta (banco,
+  pensión); escritorio (mesa sin acción de la comisaría). Nuevos sin acción y con colisión: pinball y futbolín
+  (recreativos), futbolín (bar), banco y carro de herramientas, gato y neumáticos (Piso Franco · garaje).
+  Encima de muebles: televisor (barra del bar, mesa del piso franco), teléfono (mostrador de pensión y comisaría).
+  Pared/techo: relojes, fluorescentes y lámparas sobre las mesas de billar.
+- Pack 11 (cultura 1984), en `assets/culture11/`: expositores, estantería de VHS, perchero, mesa de libros, máquina de
+  tabaco y proyector como muebles sin acción (Trastienda, Compra y Venta, Mercat, Pensión, Bar, Cine); carteles y chapas
+  en la pared del fondo (Cine, Bar, Cabaret, Piso Franco, Mercat, Recreativos); VHS, vinilo y casete sobre muebles.
+  Comprobado: todas las acciones de todas las salas siguen alcanzables y la salida libre.
+
+## Montaña de Collserola (pack 12)
+- `assets/env/tile_pinos.webp` y `assets/env/env_pino.webp` sustituidos (siempre). Originales en `_backup/pre-montana/`.
+- Con `#ciudad25d`: mapa ya mezclado `assets/env/montana_collserola_baked.webp` (768x1920 para x -1536..0) en vez de
+  la textura repetida; curvas de nivel y carreteras se dibujan igual encima. Las tres variantes (claro, matorral, ladera)
+  son los materiales de ese mapa y quedan en `assets/env/`.
+
+## Rendimiento (carga y memoria)
+- `js/00-carga.js`: las imágenes de SPR, ENV, MGI, V5I, V6I y V7I se descargan la primera vez que se piden; la pantalla
+  de carga solo espera a las ya pedidas y el resto se baja en segundo plano (3 cada 250 ms, desde 4 s después de empezar).
+- Suelo: máximo 14 bloques horneados en memoria (~18 MB); se liberan los que llevan más tiempo sin verse.
+- Arte de los packs de GPT recomprimido a WebP con pérdida (calidad 94, transparencia sin pérdida): 12,1 MB -> 5,0 MB.
+  Originales sin comprimir en `_backup/arte_original/`.
+- Mapa de Collserola: solo se descarga cuando hay un trozo grande de montaña en pantalla (no durante la carga).
+- Medido: menú 2,7 MB -> 0,44 MB; hasta jugar 5,5 MB -> 2,6 MB (normal) y 7,7 MB -> 3,1 MB (#ciudad25d).
+- Bosque (con #ciudad25d): pinos -> árboles 2.5D del pack 05 (copa ancha, frondoso, ciprés) ordenados por profundidad; rocas -> peñascos dibujados con volumen; palmeras -> palmera 2.5D. Colisiones sin cambios.
+- Playa (con #ciudad25d): chiringuitos = bar con terraza 2.5D del pack 08 (nombre, puerta y acción igual); paseo marítimo con losa de piedra; sombrillas 2.5D dibujadas por código con el color de cada una, toalla y sombra; barca de pesca con volumen.
+- Tranvía del paseo (con #ciudad25d): 2.5D dibujado por código, techo con pantógrafo y cara frontal (BARCELONETA) o trasera (TMB) según el sentido; paradas con poste y placa en pie.
+- Pack 13C (con #ciudad25d): Ángel, Merche, Toni y Paco en 2.5D, 8 direcciones sin rotar el cuerpo; reposo, andar, correr (por encima de 100 px/s) y golpe (sigue al enfriamiento del ataque). Celda 96x128 dibujada a 0,5. Se carga solo el personaje en uso. assets/characters25. El arma va en la mano, detrás del cuerpo mirando al norte. Los peatones siguen con el arte anterior (el pack no trae NPC).

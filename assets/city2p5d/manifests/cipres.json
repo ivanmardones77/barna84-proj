@@ -1,0 +1,33 @@
+{
+  "id": "city84_cipres",
+  "label": "Cipres",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/cipres.webp",
+  "width": 39,
+  "height": 108,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    36,
+    105
+  ],
+  "anchorPixels": [
+    19.0,
+    104.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1004,
+    589,
+    33,
+    102
+  ],
+  "sha256": "5b1cd057c897157ee231b6375793e8aa49dfc57c73ba6ae12b776f6c3ace8721",
+  "compressedBytes": 6500,
+  "decodedRGBABytes": 16848,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla en el pie del tronco."
+}

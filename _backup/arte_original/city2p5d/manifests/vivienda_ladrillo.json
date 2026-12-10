@@ -1,0 +1,33 @@
+{
+  "id": "city84_vivienda_ladrillo",
+  "label": "Vivienda de ladrillo",
+  "category": "buildings",
+  "role": "residential",
+  "path": "assets/city2p5d/buildings/vivienda_ladrillo.webp",
+  "width": 249,
+  "height": 293,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    246,
+    290
+  ],
+  "anchorPixels": [
+    124.0,
+    289.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    1277,
+    8,
+    248,
+    287
+  ],
+  "sha256": "296ef8dfbb349250ae9cdb4ee573b843cd87a66059b0540c4a3454c6dbdd21ee",
+  "compressedBytes": 121746,
+  "decodedRGBABytes": 291828,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ladrillo visto y toldos de barrio."
+}

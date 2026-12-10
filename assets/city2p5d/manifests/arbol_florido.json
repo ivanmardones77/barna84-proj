@@ -1,0 +1,33 @@
+{
+  "id": "city84_arbol_florido",
+  "label": "Arbol florido",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/arbol_florido.webp",
+  "width": 137,
+  "height": 115,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    134,
+    112
+  ],
+  "anchorPixels": [
+    68.0,
+    111.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    578,
+    584,
+    131,
+    109
+  ],
+  "sha256": "1a11d47ad06abae6753e9b67034cfee31e241241b0456b212dd3e9f9b3e50392",
+  "compressedBytes": 21046,
+  "decodedRGBABytes": 63020,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Variante ornamental."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "city84_m07_boqueria",
+  "label": "Mercat de la Boqueria",
+  "category": "landmarks",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/landmarks/m07_boqueria.webp",
+  "width": 207,
+  "height": 162,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    203,
+    158
+  ],
+  "anchorPixels": [
+    103.0,
+    157
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    485,
+    189,
+    691,
+    350
+  ],
+  "sourcePolygon": [
+    [
+      487,
+      210
+    ],
+    [
+      582,
+      190
+    ],
+    [
+      681,
+      222
+    ],
+    [
+      690,
+      336
+    ],
+    [
+      679,
+      348
+    ],
+    [
+      488,
+      348
+    ]
+  ],
+  "sha256": "fc55f07ee24fbf7ebf061af613490c45c86ff9b6afe7e53bec241fe873175632",
+  "compressedBytes": 49990,
+  "decodedRGBABytes": 134136,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Mercado inspirado en la entrada historica; no es una replica arquitectonica. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

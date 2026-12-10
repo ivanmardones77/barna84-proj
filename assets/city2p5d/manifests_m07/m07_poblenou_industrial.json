@@ -1,0 +1,63 @@
+{
+  "id": "city84_m07_poblenou_industrial",
+  "label": "Poblenou industrial",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_poblenou_industrial.webp",
+  "width": 197,
+  "height": 158,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    193,
+    154
+  ],
+  "anchorPixels": [
+    98.0,
+    153
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    498,
+    398,
+    692,
+    548
+  ],
+  "sourcePolygon": [
+    [
+      499,
+      450
+    ],
+    [
+      576,
+      398
+    ],
+    [
+      590,
+      398
+    ],
+    [
+      684,
+      442
+    ],
+    [
+      691,
+      540
+    ],
+    [
+      682,
+      548
+    ],
+    [
+      499,
+      548
+    ]
+  ],
+  "sha256": "0c913b9e6ab90df8b6ca55525331646e91395518e22d94bacc3fb6ef803bc133",
+  "compressedBytes": 37176,
+  "decodedRGBABytes": 124504,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Fabrica textil de ladrillo, chimenea y cubierta; arquitectura industrial generica. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

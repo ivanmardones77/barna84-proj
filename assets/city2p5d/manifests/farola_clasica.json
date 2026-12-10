@@ -1,0 +1,33 @@
+{
+  "id": "city84_farola_clasica",
+  "label": "Farola clasica",
+  "category": "props",
+  "role": "lamp",
+  "path": "assets/city2p5d/props/farola_clasica.webp",
+  "width": 31,
+  "height": 125,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    28,
+    122
+  ],
+  "anchorPixels": [
+    15.0,
+    121.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1182,
+    464,
+    25,
+    119
+  ],
+  "sha256": "e11609ef0ba14a3f0a46c625c70664ce9c280d3eeb81c884a7058aa7890f7e49",
+  "compressedBytes": 3172,
+  "decodedRGBABytes": 15500,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Candidata para prop_streetlight."
+}

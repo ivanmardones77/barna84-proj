@@ -1,0 +1,33 @@
+{
+  "id": "city84_farola_triple",
+  "label": "Farola triple",
+  "category": "props",
+  "role": "lamp",
+  "path": "assets/city2p5d/props/farola_triple.webp",
+  "width": 50,
+  "height": 120,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    47,
+    117
+  ],
+  "anchorPixels": [
+    24.5,
+    116.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1103,
+    469,
+    45,
+    114
+  ],
+  "sha256": "fef6400769ba9320dd69d087a81d429ae26463890301593a2c3729d542bebfda",
+  "compressedBytes": 4480,
+  "decodedRGBABytes": 24000,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla inferior; sin efecto dinamico de luz."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "city84_panaderia",
+  "label": "Panaderia",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/panaderia.webp",
+  "width": 130,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    127,
+    103
+  ],
+  "anchorPixels": [
+    64.5,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    803,
+    232,
+    128,
+    100
+  ],
+  "sha256": "ee84e46bfdbceadba7d8c814ee3b0e67ab2b4b6daf6b812212b1278773043f2b",
+  "compressedBytes": 24716,
+  "decodedRGBABytes": 55120,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

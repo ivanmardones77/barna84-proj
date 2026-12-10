@@ -1,0 +1,36 @@
+{
+  "id": "city84_mercat",
+  "label": "Mercado cubierto",
+  "category": "buildings",
+  "role": "market",
+  "path": "assets/city2p5d/buildings/mercat.webp",
+  "width": 316,
+  "height": 190,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    313,
+    187
+  ],
+  "anchorPixels": [
+    157.5,
+    186.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "mercat_sud",
+    "encants"
+  ],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    289,
+    486,
+    310,
+    184
+  ],
+  "sha256": "558bc7f4fd2fa8ff312545ec56922e1eb6001921378a96a0467c73735452a35b",
+  "compressedBytes": 84204,
+  "decodedRGBABytes": 240160,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Mercado generico, no reproduccion historica exacta."
+}

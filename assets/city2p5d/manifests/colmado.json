@@ -1,0 +1,33 @@
+{
+  "id": "city84_colmado",
+  "label": "Colmado",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/colmado.webp",
+  "width": 142,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    139,
+    103
+  ],
+  "anchorPixels": [
+    70.5,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    656,
+    232,
+    138,
+    100
+  ],
+  "sha256": "b6f6992f8e9836d176ee4379873e26d3a030f3d5f39f203708fdf066a607d654",
+  "compressedBytes": 25226,
+  "decodedRGBABytes": 60208,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

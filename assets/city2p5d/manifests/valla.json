@@ -1,0 +1,33 @@
+{
+  "id": "city84_valla",
+  "label": "Valla metalica",
+  "category": "props",
+  "role": "barrier",
+  "path": "assets/city2p5d/props/valla.webp",
+  "width": 101,
+  "height": 50,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    98,
+    47
+  ],
+  "anchorPixels": [
+    50.0,
+    46.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1269,
+    536,
+    95,
+    44
+  ],
+  "sha256": "2b22f01193bcfe3eb1d286d239266335f6fd968a63aebc9fa87763f08a792c6e",
+  "compressedBytes": 5920,
+  "decodedRGBABytes": 20200,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Mantener colisiones decididas por el motor."
+}

@@ -1,0 +1,1414 @@
+{
+  "schema": "barna84.city-art-pack.v1",
+  "pack": "05",
+  "status": "art_only_not_integrated",
+  "sourceProject": "BARNA84_proyecto_v8.0_base.zip",
+  "sourceProjectSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "camera": "raised fixed-camera illustration, front facades generally towards screen bottom; source sheets have varying yaw/elevation, not a calibrated projection",
+  "physics": "existing footprints, doors, world coordinates, saves and collision rules remain unchanged",
+  "assets": [
+    {
+      "id": "city84_vivienda_clasica",
+      "label": "Vivienda de piedra",
+      "category": "buildings",
+      "role": "residential",
+      "path": "assets/city2p5d/buildings/vivienda_clasica.webp",
+      "width": 257,
+      "height": 304,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        254,
+        301
+      ],
+      "anchorPixels": [
+        128.0,
+        300.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        282,
+        8,
+        251,
+        298
+      ],
+      "sha256": "99ec63c06a57c7ac31c676d643a0b777b0116bfcc3b3e50ca69da60d548cf1ad",
+      "compressedBytes": 127244,
+      "decodedRGBABytes": 312512,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Edificio alto de barrio antiguo; incluye pequena vegetacion junto a la base."
+    },
+    {
+      "id": "city84_vivienda_balcones",
+      "label": "Vivienda con balcones",
+      "category": "buildings",
+      "role": "residential",
+      "path": "assets/city2p5d/buildings/vivienda_balcones.webp",
+      "width": 233,
+      "height": 288,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        230,
+        285
+      ],
+      "anchorPixels": [
+        116.0,
+        284.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        543,
+        11,
+        231,
+        282
+      ],
+      "sha256": "91939ac26fe4623d5fd36ff6a247bb52a01a6e6386dd553a049213cac9d588ac",
+      "compressedBytes": 115418,
+      "decodedRGBABytes": 268416,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Balcones y senyera; variante de casco antiguo."
+    },
+    {
+      "id": "city84_vivienda_esquina",
+      "label": "Finca de esquina",
+      "category": "buildings",
+      "role": "residential",
+      "path": "assets/city2p5d/buildings/vivienda_esquina.webp",
+      "width": 243,
+      "height": 294,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        240,
+        291
+      ],
+      "anchorPixels": [
+        121.0,
+        290.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        780,
+        7,
+        240,
+        288
+      ],
+      "sha256": "aedc3536a3165bc418eea575429963a76d43b90e9f5553a5d29117d55705e962",
+      "compressedBytes": 115390,
+      "decodedRGBABytes": 285768,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Esquina con balcones curvos. Huella requiere calibracion."
+    },
+    {
+      "id": "city84_vivienda_tribunas",
+      "label": "Finca con tribunas",
+      "category": "buildings",
+      "role": "residential",
+      "path": "assets/city2p5d/buildings/vivienda_tribunas.webp",
+      "width": 237,
+      "height": 296,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        234,
+        293
+      ],
+      "anchorPixels": [
+        118.0,
+        292.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        1034,
+        16,
+        231,
+        290
+      ],
+      "sha256": "245afd6b2347c51e8c2f588498e77fcff5438a24268745b9e434b9933474b664",
+      "compressedBytes": 110954,
+      "decodedRGBABytes": 280608,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Fachada redondeada y tribunas acristaladas; no es replica de una finca concreta."
+    },
+    {
+      "id": "city84_vivienda_ladrillo",
+      "label": "Vivienda de ladrillo",
+      "category": "buildings",
+      "role": "residential",
+      "path": "assets/city2p5d/buildings/vivienda_ladrillo.webp",
+      "width": 249,
+      "height": 293,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        246,
+        290
+      ],
+      "anchorPixels": [
+        124.0,
+        289.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        1277,
+        8,
+        248,
+        287
+      ],
+      "sha256": "296ef8dfbb349250ae9cdb4ee573b843cd87a66059b0540c4a3454c6dbdd21ee",
+      "compressedBytes": 121746,
+      "decodedRGBABytes": 291828,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ladrillo visto y toldos de barrio."
+    },
+    {
+      "id": "city84_mercat",
+      "label": "Mercado cubierto",
+      "category": "buildings",
+      "role": "market",
+      "path": "assets/city2p5d/buildings/mercat.webp",
+      "width": 316,
+      "height": 190,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        313,
+        187
+      ],
+      "anchorPixels": [
+        157.5,
+        186.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "mercat_sud",
+        "encants"
+      ],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        289,
+        486,
+        310,
+        184
+      ],
+      "sha256": "558bc7f4fd2fa8ff312545ec56922e1eb6001921378a96a0467c73735452a35b",
+      "compressedBytes": 84204,
+      "decodedRGBABytes": 240160,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Mercado generico, no reproduccion historica exacta."
+    },
+    {
+      "id": "city84_fabrica_textil",
+      "label": "Fabrica de ladrillo",
+      "category": "buildings",
+      "role": "industrial",
+      "path": "assets/city2p5d/buildings/fabrica_textil.webp",
+      "width": 318,
+      "height": 189,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        315,
+        186
+      ],
+      "anchorPixels": [
+        158.5,
+        185.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "nave_contrabando"
+      ],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        597,
+        487,
+        322,
+        183
+      ],
+      "sha256": "fea61a63f37e197712443a7f0200d4b933ad86827008d1156bc6d51c520201b0",
+      "compressedBytes": 81768,
+      "decodedRGBABytes": 240408,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Chimenea incluida; conservar huella industrial independiente de la altura."
+    },
+    {
+      "id": "city84_escola",
+      "label": "Escuela de barrio",
+      "category": "buildings",
+      "role": "civic",
+      "path": "assets/city2p5d/buildings/escola.webp",
+      "width": 283,
+      "height": 164,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        280,
+        161
+      ],
+      "anchorPixels": [
+        141.0,
+        160.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        920,
+        511,
+        280,
+        158
+      ],
+      "sha256": "0e6988ac557a8d2de22c96a7916bbc9800e9956543e0f3482fa86ceaab3f015f",
+      "compressedBytes": 76404,
+      "decodedRGBABytes": 185648,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Decorado nuevo, sin mecanica asociada."
+    },
+    {
+      "id": "city84_iglesia",
+      "label": "Iglesia de barrio",
+      "category": "buildings",
+      "role": "landmark",
+      "path": "assets/city2p5d/buildings/iglesia.webp",
+      "width": 331,
+      "height": 198,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        328,
+        195
+      ],
+      "anchorPixels": [
+        165.0,
+        194.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        1202,
+        486,
+        326,
+        192
+      ],
+      "sha256": "d4f11b2bc942b153039c2e5354a335727f5543b0332add7f20b7e9c57e4e447c",
+      "compressedBytes": 95550,
+      "decodedRGBABytes": 262152,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Con arboles integrados; no usar la silueta visual como colision."
+    },
+    {
+      "id": "city84_bar",
+      "label": "Bar de barrio",
+      "category": "storefronts",
+      "role": "bar",
+      "path": "assets/city2p5d/storefronts/bar.webp",
+      "width": 152,
+      "height": 175,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        149,
+        172
+      ],
+      "anchorPixels": [
+        75.5,
+        171.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "bar_chato"
+      ],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        286,
+        309,
+        146,
+        172
+      ],
+      "sha256": "8357b405ce996aa2a7e8f3108ee76104ece77f08e65121d7cb8ff917f20ca8ca",
+      "compressedBytes": 45566,
+      "decodedRGBABytes": 106400,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Rotulo BAR generico; conservar nombre de mision del motor."
+    },
+    {
+      "id": "city84_caixa",
+      "label": "Caja de ahorros",
+      "category": "storefronts",
+      "role": "bank",
+      "path": "assets/city2p5d/storefronts/caixa.webp",
+      "width": 147,
+      "height": 175,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        144,
+        172
+      ],
+      "anchorPixels": [
+        73.0,
+        171.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "banco_central",
+        "banco_sur"
+      ],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        1219,
+        304,
+        141,
+        177
+      ],
+      "sha256": "ff5df06fe9e46401ecbfc902ff5bc47654837a9917cbea80a53067cc884aa656",
+      "compressedBytes": 42834,
+      "decodedRGBABytes": 102900,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Fachada CAIXA generica; no reemplazar techo directamente."
+    },
+    {
+      "id": "city84_tabacs",
+      "label": "Estanco TABACS",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/tabacs.webp",
+      "width": 131,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        128,
+        103
+      ],
+      "anchorPixels": [
+        65.0,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        374,
+        232,
+        125,
+        100
+      ],
+      "sha256": "0d4a9c6674b2232e8169317efb46e94277a033d5fed3077204257ad4098a64eb",
+      "compressedBytes": 24764,
+      "decodedRGBABytes": 55544,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_farmacia",
+      "label": "Farmacia",
+      "category": "storefronts",
+      "role": "pharmacy",
+      "path": "assets/city2p5d/storefronts/farmacia.webp",
+      "width": 145,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        142,
+        103
+      ],
+      "anchorPixels": [
+        72.0,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "farmacia_1",
+        "farmacia_2",
+        "farmacia_sur",
+        "farmacia_raval"
+      ],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        511,
+        232,
+        141,
+        100
+      ],
+      "sha256": "0c9eda2a43f3c35203685a3196d15b032cefa1ed3e8a781a58324787d88682fa",
+      "compressedBytes": 28458,
+      "decodedRGBABytes": 61480,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Mantener acceso e interaccion originales."
+    },
+    {
+      "id": "city84_colmado",
+      "label": "Colmado",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/colmado.webp",
+      "width": 142,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        139,
+        103
+      ],
+      "anchorPixels": [
+        70.5,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        656,
+        232,
+        138,
+        100
+      ],
+      "sha256": "b6f6992f8e9836d176ee4379873e26d3a030f3d5f39f203708fdf066a607d654",
+      "compressedBytes": 25226,
+      "decodedRGBABytes": 60208,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_panaderia",
+      "label": "Panaderia",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/panaderia.webp",
+      "width": 130,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        127,
+        103
+      ],
+      "anchorPixels": [
+        64.5,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        803,
+        232,
+        128,
+        100
+      ],
+      "sha256": "ee84e46bfdbceadba7d8c814ee3b0e67ab2b4b6daf6b812212b1278773043f2b",
+      "compressedBytes": 24716,
+      "decodedRGBABytes": 55120,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_carniceria",
+      "label": "Carniceria",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/carniceria.webp",
+      "width": 136,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        133,
+        103
+      ],
+      "anchorPixels": [
+        67.5,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        944,
+        232,
+        130,
+        100
+      ],
+      "sha256": "8494bb55384e0ab89450fc2ea9a9ab3330c7f7ac66b145d057c8abea11f524ac",
+      "compressedBytes": 26042,
+      "decodedRGBABytes": 57664,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_taller",
+      "label": "Taller mecanico",
+      "category": "storefronts",
+      "role": "workshop",
+      "path": "assets/city2p5d/storefronts/taller.webp",
+      "width": 158,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        155,
+        103
+      ],
+      "anchorPixels": [
+        78.5,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [
+        "desguace"
+      ],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1087,
+        232,
+        153,
+        100
+      ],
+      "sha256": "5759abac748c3ae17d60a4db92848f445f68a78ef8076b15ab1bbd40eba0837f",
+      "compressedBytes": 27388,
+      "decodedRGBABytes": 66992,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual; un coche decorativo aparece dentro."
+    },
+    {
+      "id": "city84_recambios",
+      "label": "Tienda de recambios",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/recambios.webp",
+      "width": 133,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        130,
+        103
+      ],
+      "anchorPixels": [
+        66.0,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1247,
+        232,
+        127,
+        100
+      ],
+      "sha256": "3f7cf3723bb39ec9e777c7f875968e72aa1a664b716f7ce6ee9fddc4dc270b11",
+      "compressedBytes": 23490,
+      "decodedRGBABytes": 56392,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_videoclub",
+      "label": "Video club",
+      "category": "storefronts",
+      "role": "shop",
+      "path": "assets/city2p5d/storefronts/videoclub.webp",
+      "width": 150,
+      "height": 106,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        147,
+        103
+      ],
+      "anchorPixels": [
+        74.5,
+        102.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1382,
+        232,
+        144,
+        100
+      ],
+      "sha256": "5516ef689525c0118a7cdbfd19a0d6342fe6b6c4d6e8ecef24e25bd43bae02a1",
+      "compressedBytes": 27752,
+      "decodedRGBABytes": 63600,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Modulo visual de fachada."
+    },
+    {
+      "id": "city84_quiosco_prensa",
+      "label": "Quiosco de prensa",
+      "category": "props",
+      "role": "kiosk",
+      "path": "assets/city2p5d/props/quiosco_prensa.webp",
+      "width": 145,
+      "height": 117,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        142,
+        114
+      ],
+      "anchorPixels": [
+        72.0,
+        113.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        181,
+        466,
+        139,
+        111
+      ],
+      "sha256": "a9f581aeeda5f96e73d7b13c4691e74e8b844867d3b68fbda2d8fa4c8622825b",
+      "compressedBytes": 25530,
+      "decodedRGBABytes": 67860,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Volumen completo; no es un edificio de huella grande."
+    },
+    {
+      "id": "city84_cabina",
+      "label": "Cabina telefonica",
+      "category": "props",
+      "role": "telephone",
+      "path": "assets/city2p5d/props/cabina.webp",
+      "width": 71,
+      "height": 111,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        68,
+        108
+      ],
+      "anchorPixels": [
+        35.0,
+        107.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        460,
+        473,
+        65,
+        105
+      ],
+      "sha256": "f3f6f4ea1ddcda2c4b51231cbf3d9a57f3e4fb05d4aab89ab17df66f8cfef75e",
+      "compressedBytes": 13076,
+      "decodedRGBABytes": 31524,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Candidata para prop_booth; no cambia activadores."
+    },
+    {
+      "id": "city84_buzon",
+      "label": "Buzon amarillo",
+      "category": "props",
+      "role": "mailbox",
+      "path": "assets/city2p5d/props/buzon.webp",
+      "width": 57,
+      "height": 92,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        54,
+        89
+      ],
+      "anchorPixels": [
+        28.0,
+        88.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        545,
+        490,
+        53,
+        86
+      ],
+      "sha256": "d4e9fe4cccee53fc0c921ae816cdd7675a61b2ea742c1625c7a40679a820aa4e",
+      "compressedBytes": 6904,
+      "decodedRGBABytes": 20976,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Nuevo decorado."
+    },
+    {
+      "id": "city84_marquesina",
+      "label": "Marquesina de autobus",
+      "category": "props",
+      "role": "bus_stop",
+      "path": "assets/city2p5d/props/marquesina.webp",
+      "width": 138,
+      "height": 99,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        135,
+        96
+      ],
+      "anchorPixels": [
+        68.5,
+        95.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        615,
+        485,
+        132,
+        93
+      ],
+      "sha256": "e7f83722b2b7aa398d0c0202f48e21e01d0102aebd7279a09937d5feea64409a",
+      "compressedBytes": 19418,
+      "decodedRGBABytes": 54648,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Con banco integrado."
+    },
+    {
+      "id": "city84_metro",
+      "label": "Acceso al metro",
+      "category": "props",
+      "role": "metro",
+      "path": "assets/city2p5d/props/metro.webp",
+      "width": 163,
+      "height": 108,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        160,
+        105
+      ],
+      "anchorPixels": [
+        81.0,
+        104.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        755,
+        478,
+        159,
+        102
+      ],
+      "sha256": "10221ecb09564fc5fb0cef86d5233a12e8cc83d9c3e442b523b66f0a90b664a5",
+      "compressedBytes": 21520,
+      "decodedRGBABytes": 70416,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Decorado; no habilita viajes ni escaleras."
+    },
+    {
+      "id": "city84_senal_parking",
+      "label": "Senal de parking",
+      "category": "props",
+      "role": "sign",
+      "path": "assets/city2p5d/props/senal_parking.webp",
+      "width": 38,
+      "height": 101,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        35,
+        98
+      ],
+      "anchorPixels": [
+        18.5,
+        97.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        925,
+        477,
+        32,
+        95
+      ],
+      "sha256": "8f9f1d6adc73fcc4d5b330a80ff25fb468ce7481f92aa859245474e3526530b6",
+      "compressedBytes": 2890,
+      "decodedRGBABytes": 15352,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla inferior."
+    },
+    {
+      "id": "city84_senal_prohibido",
+      "label": "Senal de prohibido",
+      "category": "props",
+      "role": "sign",
+      "path": "assets/city2p5d/props/senal_prohibido.webp",
+      "width": 42,
+      "height": 107,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        39,
+        104
+      ],
+      "anchorPixels": [
+        20.5,
+        103.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        979,
+        477,
+        36,
+        101
+      ],
+      "sha256": "c57dbb580ca456a2f1fc0fa8e57dab036b3707cfcff281908cb88fae3306e3a9",
+      "compressedBytes": 3180,
+      "decodedRGBABytes": 17976,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla inferior."
+    },
+    {
+      "id": "city84_semaforo",
+      "label": "Semaforo",
+      "category": "props",
+      "role": "traffic_light",
+      "path": "assets/city2p5d/props/semaforo.webp",
+      "width": 36,
+      "height": 113,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        33,
+        110
+      ],
+      "anchorPixels": [
+        17.5,
+        109.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1037,
+        474,
+        30,
+        107
+      ],
+      "sha256": "205847f019663231cb2bf5352241c7fb1858d311f025f86c00ac61a39739189a",
+      "compressedBytes": 5134,
+      "decodedRGBABytes": 16272,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Sprite estatico; no implementa estados luminosos."
+    },
+    {
+      "id": "city84_farola_triple",
+      "label": "Farola triple",
+      "category": "props",
+      "role": "lamp",
+      "path": "assets/city2p5d/props/farola_triple.webp",
+      "width": 50,
+      "height": 120,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        47,
+        117
+      ],
+      "anchorPixels": [
+        24.5,
+        116.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1103,
+        469,
+        45,
+        114
+      ],
+      "sha256": "fef6400769ba9320dd69d087a81d429ae26463890301593a2c3729d542bebfda",
+      "compressedBytes": 4480,
+      "decodedRGBABytes": 24000,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla inferior; sin efecto dinamico de luz."
+    },
+    {
+      "id": "city84_farola_clasica",
+      "label": "Farola clasica",
+      "category": "props",
+      "role": "lamp",
+      "path": "assets/city2p5d/props/farola_clasica.webp",
+      "width": 31,
+      "height": 125,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        28,
+        122
+      ],
+      "anchorPixels": [
+        15.0,
+        121.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1182,
+        464,
+        25,
+        119
+      ],
+      "sha256": "e11609ef0ba14a3f0a46c625c70664ce9c280d3eeb81c884a7058aa7890f7e49",
+      "compressedBytes": 3172,
+      "decodedRGBABytes": 15500,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Candidata para prop_streetlight."
+    },
+    {
+      "id": "city84_farola_curva",
+      "label": "Farola curva",
+      "category": "props",
+      "role": "lamp",
+      "path": "assets/city2p5d/props/farola_curva.webp",
+      "width": 64,
+      "height": 122,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        61,
+        119
+      ],
+      "anchorPixels": [
+        31.5,
+        118.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1231,
+        467,
+        58,
+        116
+      ],
+      "sha256": "99590ec4c0447a82937d6c4d4b2720c4de82f568fa9c6cf1b20eeee3854fcd03",
+      "compressedBytes": 3142,
+      "decodedRGBABytes": 31232,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Candidata para prop_streetlight."
+    },
+    {
+      "id": "city84_valla",
+      "label": "Valla metalica",
+      "category": "props",
+      "role": "barrier",
+      "path": "assets/city2p5d/props/valla.webp",
+      "width": 101,
+      "height": 50,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        98,
+        47
+      ],
+      "anchorPixels": [
+        50.0,
+        46.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1269,
+        536,
+        95,
+        44
+      ],
+      "sha256": "2b22f01193bcfe3eb1d286d239266335f6fd968a63aebc9fa87763f08a792c6e",
+      "compressedBytes": 5920,
+      "decodedRGBABytes": 20200,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Mantener colisiones decididas por el motor."
+    },
+    {
+      "id": "city84_papelera",
+      "label": "Papelera",
+      "category": "props",
+      "role": "bin",
+      "path": "assets/city2p5d/props/papelera.webp",
+      "width": 40,
+      "height": 59,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        37,
+        56
+      ],
+      "anchorPixels": [
+        19.5,
+        55.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1378,
+        527,
+        35,
+        53
+      ],
+      "sha256": "cbfdd1ce639bd3ced92dca7bb347ab7edbf0dd8b80cafa4a1f20af677d37eec8",
+      "compressedBytes": 3412,
+      "decodedRGBABytes": 9440,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Nuevo decorado."
+    },
+    {
+      "id": "city84_contenedor",
+      "label": "Contenedor verde",
+      "category": "props",
+      "role": "bin",
+      "path": "assets/city2p5d/props/contenedor.webp",
+      "width": 95,
+      "height": 74,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        92,
+        71
+      ],
+      "anchorPixels": [
+        47.0,
+        70.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1431,
+        513,
+        89,
+        68
+      ],
+      "sha256": "aea9482ab606827aa05ef2e18816eb88be485b80d3823a307e977a3a4a9d86c8",
+      "compressedBytes": 10196,
+      "decodedRGBABytes": 28120,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Candidato para env_contenedor."
+    },
+    {
+      "id": "city84_banco_madera",
+      "label": "Banco de madera",
+      "category": "props",
+      "role": "bench",
+      "path": "assets/city2p5d/props/banco_madera.webp",
+      "width": 86,
+      "height": 60,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        83,
+        57
+      ],
+      "anchorPixels": [
+        42.5,
+        56.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        879,
+        745,
+        80,
+        54
+      ],
+      "sha256": "996ff33f33a587278e6a1f842bd70c9f1062cfdf36455a35a6e6789686b82693",
+      "compressedBytes": 6196,
+      "decodedRGBABytes": 20640,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Candidato para env_banco."
+    },
+    {
+      "id": "city84_banco_piedra",
+      "label": "Banco de piedra",
+      "category": "props",
+      "role": "bench",
+      "path": "assets/city2p5d/props/banco_piedra.webp",
+      "width": 59,
+      "height": 37,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        56,
+        34
+      ],
+      "anchorPixels": [
+        29.0,
+        33.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_a.png",
+      "sourceRectXYWH": [
+        961,
+        762,
+        53,
+        31
+      ],
+      "sha256": "bcdcee4ac8f2873e1f21e2a48ef1e6b4ca52f87f58ffdd51ce24b8ab6766972a",
+      "compressedBytes": 3186,
+      "decodedRGBABytes": 8732,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Nuevo decorado."
+    },
+    {
+      "id": "city84_arbol_frondoso",
+      "label": "Arbol frondoso",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/arbol_frondoso.webp",
+      "width": 119,
+      "height": 114,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        116,
+        111
+      ],
+      "anchorPixels": [
+        59.0,
+        110.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        178,
+        585,
+        113,
+        108
+      ],
+      "sha256": "f121a1d40eb7dda8eedf3eaaa99b2f767258b4cc8d78e661dcc1ccce73131b56",
+      "compressedBytes": 17926,
+      "decodedRGBABytes": 54264,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Incluye alcorque en la base."
+    },
+    {
+      "id": "city84_arbol_copa",
+      "label": "Arbol de copa ancha",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/arbol_copa.webp",
+      "width": 133,
+      "height": 110,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        130,
+        107
+      ],
+      "anchorPixels": [
+        66.0,
+        106.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        438,
+        587,
+        127,
+        104
+      ],
+      "sha256": "622f239d04a53d54b1b4674bb63dc445d2740d4288612535c1bc5cdf0a8e5392",
+      "compressedBytes": 18668,
+      "decodedRGBABytes": 58520,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla en el pie del tronco."
+    },
+    {
+      "id": "city84_arbol_florido",
+      "label": "Arbol florido",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/arbol_florido.webp",
+      "width": 137,
+      "height": 115,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        134,
+        112
+      ],
+      "anchorPixels": [
+        68.0,
+        111.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        578,
+        584,
+        131,
+        109
+      ],
+      "sha256": "1a11d47ad06abae6753e9b67034cfee31e241241b0456b212dd3e9f9b3e50392",
+      "compressedBytes": 21046,
+      "decodedRGBABytes": 63020,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Variante ornamental."
+    },
+    {
+      "id": "city84_naranjo",
+      "label": "Naranjo",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/naranjo.webp",
+      "width": 131,
+      "height": 111,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        128,
+        108
+      ],
+      "anchorPixels": [
+        65.0,
+        107.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        725,
+        586,
+        125,
+        105
+      ],
+      "sha256": "2d0752b32bec56143a71ca61bd329e8d7ec60f7deccfb7fb5733df861ac2e64c",
+      "compressedBytes": 20062,
+      "decodedRGBABytes": 58164,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Variante ornamental."
+    },
+    {
+      "id": "city84_palmera",
+      "label": "Palmera",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/palmera.webp",
+      "width": 115,
+      "height": 115,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        112,
+        112
+      ],
+      "anchorPixels": [
+        57.0,
+        111.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        869,
+        582,
+        109,
+        109
+      ],
+      "sha256": "5d3339c13b30fd9a36c610875207cf6e8f6fcd015bd5c5b85f0f80fc23d61148",
+      "compressedBytes": 15352,
+      "decodedRGBABytes": 52900,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla en el pie del tronco."
+    },
+    {
+      "id": "city84_cipres",
+      "label": "Cipres",
+      "category": "vegetation",
+      "role": "tree",
+      "path": "assets/city2p5d/vegetation/cipres.webp",
+      "width": 39,
+      "height": 108,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        36,
+        105
+      ],
+      "anchorPixels": [
+        19.0,
+        104.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1004,
+        589,
+        33,
+        102
+      ],
+      "sha256": "5b1cd057c897157ee231b6375793e8aa49dfc57c73ba6ae12b776f6c3ace8721",
+      "compressedBytes": 6500,
+      "decodedRGBABytes": 16848,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Ancla en el pie del tronco."
+    },
+    {
+      "id": "city84_jardinera",
+      "label": "Jardinera de piedra",
+      "category": "vegetation",
+      "role": "planter",
+      "path": "assets/city2p5d/vegetation/jardinera.webp",
+      "width": 130,
+      "height": 80,
+      "visibleBoundsLTRB": [
+        3,
+        3,
+        127,
+        77
+      ],
+      "anchorPixels": [
+        64.5,
+        76.0
+      ],
+      "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+      "suggestedBuildingIds": [],
+      "source": "city_catalogue_b.png",
+      "sourceRectXYWH": [
+        1165,
+        606,
+        124,
+        74
+      ],
+      "sha256": "263536e348dd443d80e5240655b86d0f72ae8f5c30fd2dddbe7762603c19360d",
+      "compressedBytes": 18682,
+      "decodedRGBABytes": 41600,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Pieza decorativa."
+    }
+  ]
+}

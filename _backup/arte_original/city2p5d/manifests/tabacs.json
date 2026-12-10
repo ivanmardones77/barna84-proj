@@ -1,0 +1,33 @@
+{
+  "id": "city84_tabacs",
+  "label": "Estanco TABACS",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/tabacs.webp",
+  "width": 131,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    128,
+    103
+  ],
+  "anchorPixels": [
+    65.0,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    374,
+    232,
+    125,
+    100
+  ],
+  "sha256": "0d4a9c6674b2232e8169317efb46e94277a033d5fed3077204257ad4098a64eb",
+  "compressedBytes": 24764,
+  "decodedRGBABytes": 55544,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

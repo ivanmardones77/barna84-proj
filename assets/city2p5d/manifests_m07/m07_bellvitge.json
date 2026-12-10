@@ -1,0 +1,71 @@
+{
+  "id": "city84_m07_bellvitge",
+  "label": "Bloques de Bellvitge",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_bellvitge.webp",
+  "width": 213,
+  "height": 156,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    209,
+    152
+  ],
+  "anchorPixels": [
+    106.0,
+    151
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    689,
+    401,
+    894,
+    549
+  ],
+  "sourcePolygon": [
+    [
+      689,
+      426
+    ],
+    [
+      724,
+      402
+    ],
+    [
+      754,
+      401
+    ],
+    [
+      789,
+      414
+    ],
+    [
+      829,
+      406
+    ],
+    [
+      874,
+      410
+    ],
+    [
+      893,
+      532
+    ],
+    [
+      893,
+      548
+    ],
+    [
+      689,
+      548
+    ]
+  ],
+  "sha256": "d55398e6b69fef5cce6e9f6bc0c00a24af8ff0fc6be64bd6d01403604ffefa1f",
+  "compressedBytes": 52736,
+  "decodedRGBABytes": 132912,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Conjunto residencial inspirado en la tipologia del barrio. No identifica una finca real. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

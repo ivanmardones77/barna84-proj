@@ -1,0 +1,33 @@
+{
+  "id": "city84_palmera",
+  "label": "Palmera",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/palmera.webp",
+  "width": 115,
+  "height": 115,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    112,
+    112
+  ],
+  "anchorPixels": [
+    57.0,
+    111.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    869,
+    582,
+    109,
+    109
+  ],
+  "sha256": "5d3339c13b30fd9a36c610875207cf6e8f6fcd015bd5c5b85f0f80fc23d61148",
+  "compressedBytes": 15352,
+  "decodedRGBABytes": 52900,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla en el pie del tronco."
+}

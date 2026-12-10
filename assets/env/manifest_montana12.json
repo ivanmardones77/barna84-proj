@@ -1,0 +1,142 @@
+{
+  "pack": "BARNA84_MOUNTAIN_ARTPACK_12",
+  "type": "art-only",
+  "source_base": "BARNA84_proyecto_v8.0_base.zip",
+  "base_sha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "original_file": "barna84-proj/assets/env/tile_pinos.webp",
+  "original_sha256": "362dd6614761b18713d2a0e1f2faae2d1bad2205e95c3da87f0b0f0f83733bf6",
+  "original_bytes": 29996,
+  "replacement": "replace/assets/env/tile_pinos.webp",
+  "renderer": "js/05-game.js renderTerrain; existing 256x256 createPattern",
+  "changes_to_engine": false,
+  "generated_master": "source/mountain_master.png",
+  "assets": [
+    {
+      "id": "tile_pinos",
+      "file": "replace/assets/env/tile_pinos.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "repeat": true,
+      "world_tile_units": [
+        256,
+        256
+      ],
+      "description": "Pinar mediterráneo",
+      "provenance": "Generated master crop, color grading, periodic-plus-smooth decomposition and narrow edge matching",
+      "crop_px": [
+        80,
+        50,
+        1000,
+        970
+      ],
+      "rgba_decoded_bytes": 262144,
+      "bytes": 115632
+    },
+    {
+      "id": "tile_montana_claro",
+      "file": "optional/assets/env/tile_montana_claro.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "repeat": true,
+      "world_tile_units": [
+        256,
+        256
+      ],
+      "description": "Tierra seca",
+      "provenance": "Generated master crop, color grading, periodic-plus-smooth decomposition and narrow edge matching",
+      "crop_px": [
+        354,
+        0,
+        1254,
+        900
+      ],
+      "rgba_decoded_bytes": 262144,
+      "bytes": 110042
+    },
+    {
+      "id": "tile_montana_matorral",
+      "file": "optional/assets/env/tile_montana_matorral.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "repeat": true,
+      "world_tile_units": [
+        256,
+        256
+      ],
+      "description": "Matorral / suelo de sombra",
+      "provenance": "Generated master crop, color grading, periodic-plus-smooth decomposition and narrow edge matching",
+      "crop_px": [
+        0,
+        354,
+        900,
+        1254
+      ],
+      "rgba_decoded_bytes": 262144,
+      "bytes": 116252
+    },
+    {
+      "id": "tile_montana_ladera",
+      "file": "optional/assets/env/tile_montana_ladera.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "repeat": true,
+      "world_tile_units": [
+        256,
+        256
+      ],
+      "description": "Ladera pedregosa (variante cromática)",
+      "provenance": "Generated master crop, color grading, periodic-plus-smooth decomposition and narrow edge matching",
+      "crop_px": [
+        334,
+        334,
+        1254,
+        1254
+      ],
+      "rgba_decoded_bytes": 262144,
+      "bytes": 110136
+    },
+    {
+      "id": "montana_collserola_baked",
+      "file": "optional/assets/env/montana_collserola_baked.webp",
+      "size_px": [
+        768,
+        1920
+      ],
+      "repeat": false,
+      "world_rect": {
+        "x": -1536,
+        "y": 0,
+        "w": 1536,
+        "h": 3840
+      },
+      "world_units_per_texel": 2,
+      "description": "Optional unique ground map with smooth macro patches; no roads or objects",
+      "provenance": "Offline blend of four material tiles derived from the same master",
+      "rgba_decoded_bytes": 5898240,
+      "bytes": 658940
+    },
+    {
+      "id": "env_pino_limpio",
+      "file": "optional/assets/env/env_pino_limpio.webp",
+      "size_px": [
+        128,
+        127
+      ],
+      "repeat": false,
+      "description": "Optional correction of white matte on original pine canopy",
+      "provenance": "Original pine, alpha cleanup and color decontamination",
+      "target_if_approved": "assets/env/env_pino.webp",
+      "rgba_decoded_bytes": 65024,
+      "bytes": 21340
+    }
+  ],
+  "note": "Tile variants derive from one generated image; baked map is a proposal, not active in game."
+}

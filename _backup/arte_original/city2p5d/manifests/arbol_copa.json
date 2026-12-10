@@ -1,0 +1,33 @@
+{
+  "id": "city84_arbol_copa",
+  "label": "Arbol de copa ancha",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/arbol_copa.webp",
+  "width": 133,
+  "height": 110,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    130,
+    107
+  ],
+  "anchorPixels": [
+    66.0,
+    106.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    438,
+    587,
+    127,
+    104
+  ],
+  "sha256": "622f239d04a53d54b1b4674bb63dc445d2740d4288612535c1bc5cdf0a8e5392",
+  "compressedBytes": 18668,
+  "decodedRGBABytes": 58520,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla en el pie del tronco."
+}

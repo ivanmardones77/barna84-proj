@@ -1,0 +1,38 @@
+{
+  "id": "city84_farmacia",
+  "label": "Farmacia",
+  "category": "storefronts",
+  "role": "pharmacy",
+  "path": "assets/city2p5d/storefronts/farmacia.webp",
+  "width": 145,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    142,
+    103
+  ],
+  "anchorPixels": [
+    72.0,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "farmacia_1",
+    "farmacia_2",
+    "farmacia_sur",
+    "farmacia_raval"
+  ],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    511,
+    232,
+    141,
+    100
+  ],
+  "sha256": "0c9eda2a43f3c35203685a3196d15b032cefa1ed3e8a781a58324787d88682fa",
+  "compressedBytes": 28458,
+  "decodedRGBABytes": 61480,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Mantener acceso e interaccion originales."
+}

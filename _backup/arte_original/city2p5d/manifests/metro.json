@@ -1,0 +1,33 @@
+{
+  "id": "city84_metro",
+  "label": "Acceso al metro",
+  "category": "props",
+  "role": "metro",
+  "path": "assets/city2p5d/props/metro.webp",
+  "width": 163,
+  "height": 108,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    160,
+    105
+  ],
+  "anchorPixels": [
+    81.0,
+    104.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    755,
+    478,
+    159,
+    102
+  ],
+  "sha256": "10221ecb09564fc5fb0cef86d5233a12e8cc83d9c3e442b523b66f0a90b664a5",
+  "compressedBytes": 21520,
+  "decodedRGBABytes": 70416,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Decorado; no habilita viajes ni escaleras."
+}

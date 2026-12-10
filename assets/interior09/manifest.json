@@ -1,0 +1,819 @@
+{
+  "pack": "BARNA84_INTERIOR_09",
+  "version": "1.0-candidate",
+  "art_only": true,
+  "reference": "BARNA84_proyecto_v8.0_base.zip",
+  "projection": "front_elevated_2.5D_fixed",
+  "items": [
+    {
+      "id": "barra",
+      "category": "furniture",
+      "label": "Barra con botellero y taburetes",
+      "file": "assets/furniture/barra.webp",
+      "size_px": [
+        409,
+        262
+      ],
+      "bytes": 156390,
+      "sha256": "ccfd1eab696c972088cfd114b7f3cd887e6d6a4c01719a2ec599df2dc316c5be",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        55,
+        36,
+        452,
+        286
+      ],
+      "anchor_px": [
+        204.5,
+        255
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "barra",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 24024,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "mesa",
+      "category": "furniture",
+      "label": "Mesa y cuatro sillas",
+      "file": "assets/furniture/mesa.webp",
+      "size_px": [
+        230,
+        215
+      ],
+      "bytes": 62584,
+      "sha256": "9cdbb505b6fccde36053a4ab98aae2c2a7de4fc2965c5f4f827804a8564cfb97",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        514,
+        68,
+        732,
+        271
+      ],
+      "anchor_px": [
+        115.0,
+        208
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "mesa",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 21035,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "billar",
+      "category": "furniture",
+      "label": "Mesa de billar",
+      "file": "assets/furniture/billar.webp",
+      "size_px": [
+        334,
+        206
+      ],
+      "bytes": 82638,
+      "sha256": "8f906e072abdf29125bf200c081fbc6da8741774562f3aac7d8003331959cf00",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        813,
+        77,
+        1135,
+        271
+      ],
+      "anchor_px": [
+        167.0,
+        199
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "billar",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 21732,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "maq",
+      "category": "furniture",
+      "label": "Mueble arcade de época",
+      "file": "assets/furniture/maq.webp",
+      "size_px": [
+        169,
+        262
+      ],
+      "bytes": 61214,
+      "sha256": "4e878078969cfb9b34e55d19d5f0d10f5a0e4108e1714e20064ee82128f0fb1c",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        1242,
+        34,
+        1399,
+        284
+      ],
+      "anchor_px": [
+        84.5,
+        255
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "maq",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 10428,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "cama",
+      "category": "furniture",
+      "label": "Cama de hierro",
+      "file": "assets/furniture/cama.webp",
+      "size_px": [
+        312,
+        203
+      ],
+      "bytes": 69038,
+      "sha256": "5e21d17876a2d6ebd7e6e1354da1650f6c2cef849d11a41df5f4c8e4107574b5",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        69,
+        341,
+        369,
+        532
+      ],
+      "anchor_px": [
+        156.0,
+        196
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "cama",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 26727,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "arm",
+      "category": "furniture",
+      "label": "Armario de madera",
+      "file": "assets/furniture/arm.webp",
+      "size_px": [
+        213,
+        237
+      ],
+      "bytes": 67178,
+      "sha256": "4069ad10510097eb2553a01e6216ebba3c4915ba0acbdd81da223167769f9aef",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        469,
+        309,
+        670,
+        534
+      ],
+      "anchor_px": [
+        106.5,
+        230
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "arm",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 8206,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "mostr",
+      "category": "furniture",
+      "label": "Mostrador con caja",
+      "file": "assets/furniture/mostr.webp",
+      "size_px": [
+        337,
+        197
+      ],
+      "bytes": 84114,
+      "sha256": "1d7736227f1161d67807f3e65da9aa18b69de2d5b72ae1b614ca53b4340f3504",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        770,
+        331,
+        1095,
+        516
+      ],
+      "anchor_px": [
+        168.5,
+        190
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "mostr",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 17411,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "estante",
+      "category": "furniture",
+      "label": "Estantería de tienda",
+      "file": "assets/furniture/estante.webp",
+      "size_px": [
+        317,
+        213
+      ],
+      "bytes": 105846,
+      "sha256": "be984ca81d6d8de7d334092ad2bb6fa1f8a3d6281d575b512e05be46b01e7e43",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        1180,
+        319,
+        1485,
+        520
+      ],
+      "anchor_px": [
+        158.5,
+        206
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "estante",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 9656,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "caja",
+      "category": "furniture",
+      "label": "Caja fuerte",
+      "file": "assets/furniture/caja.webp",
+      "size_px": [
+        173,
+        214
+      ],
+      "bytes": 51792,
+      "sha256": "2296186edd912340fbf65c9e54158c9ffab87e4523fb95fc9bfcae44a4329ea7",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        122,
+        574,
+        283,
+        776
+      ],
+      "anchor_px": [
+        86.5,
+        207
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "caja",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 6353,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "sofa",
+      "category": "furniture",
+      "label": "Sofá de cuero",
+      "file": "assets/furniture/sofa.webp",
+      "size_px": [
+        362,
+        181
+      ],
+      "bytes": 93266,
+      "sha256": "053ed8c7007b67d4d13527b4cfa551b6ab31437b3e06b55c8d35cacdc3d61afb",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        394,
+        598,
+        744,
+        767
+      ],
+      "anchor_px": [
+        181.0,
+        174
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "sofa",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 13107,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "gramola",
+      "category": "furniture",
+      "label": "Gramola de discos",
+      "file": "assets/furniture/gramola.webp",
+      "size_px": [
+        188,
+        247
+      ],
+      "bytes": 71024,
+      "sha256": "094b15e5788a0975f380a091b6af7e02c856254659ef0c02383e8f6396390d59",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        836,
+        548,
+        1012,
+        783
+      ],
+      "anchor_px": [
+        94.0,
+        240
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "radio:corrupt_bar",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 10030,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "escen",
+      "category": "furniture",
+      "label": "Escenario con cortinas",
+      "file": "assets/furniture/escen.webp",
+      "size_px": [
+        376,
+        232
+      ],
+      "bytes": 122472,
+      "sha256": "5c72692f714dca9e5391a11c88759e3f9510b6ef6c872a0cea7fb353f3a08c8e",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        1119,
+        562,
+        1483,
+        782
+      ],
+      "anchor_px": [
+        188.0,
+        225
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "escen",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 19316,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "butacas",
+      "category": "furniture",
+      "label": "Fila de cuatro butacas",
+      "file": "assets/furniture/butacas.webp",
+      "size_px": [
+        338,
+        151
+      ],
+      "bytes": 66006,
+      "sha256": "a76e74d0d37c8266130a186a1d11b3c23f5c5cf310271d42e8023dfa9c7da651",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        58,
+        839,
+        384,
+        978
+      ],
+      "anchor_px": [
+        169.0,
+        144
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "butacas",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 13465,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "celda",
+      "category": "furniture",
+      "label": "Reja frontal de calabozo",
+      "file": "assets/furniture/celda.webp",
+      "size_px": [
+        270,
+        192
+      ],
+      "bytes": 54972,
+      "sha256": "0242a400558716f1cd698aae78dea6d22adf41b1361d75dfcdbe0a8766543319",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        443,
+        813,
+        701,
+        993
+      ],
+      "anchor_px": [
+        135.0,
+        185
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "celda",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 22178,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "puesto",
+      "category": "furniture",
+      "label": "Puesto de fruta y verdura",
+      "file": "assets/furniture/puesto.webp",
+      "size_px": [
+        338,
+        178
+      ],
+      "bytes": 99870,
+      "sha256": "1add5484579730aa610baa213d72ca3f3a8b893d3a38d60f17283b52d7c8f604",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        767,
+        820,
+        1093,
+        986
+      ],
+      "anchor_px": [
+        169.0,
+        171
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "puesto",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 9592,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "vitrina",
+      "category": "furniture",
+      "label": "Vitrina refrigerada",
+      "file": "assets/furniture/vitrina.webp",
+      "size_px": [
+        324,
+        176
+      ],
+      "bytes": 85080,
+      "sha256": "7b9ce8ab0d05c40ae96e585ff195fc79ec0899f527f24094f2caf92ccdaeafd7",
+      "source": "source/furniture_original.png",
+      "crop_xyxy": [
+        1155,
+        820,
+        1467,
+        984
+      ],
+      "anchor_px": [
+        162.0,
+        169
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "base_game_key": "vitrina",
+      "orientation": "fixed_front_elevated",
+      "world_footprint": null,
+      "collision": "preserve_definition_not_image_dimensions",
+      "transparent_pixels": 10440,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "madera",
+      "category": "floors",
+      "label": "Tablones de madera barnizada",
+      "file": "assets/floors/madera.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 27384,
+      "sha256": "dec9032ffa8780dacfed5a514a57e666d3ce34ac262847a38891a6a6e0678fd7",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_madera",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 3.746,
+        "interior_mean_abs": 2.271,
+        "ratio": 1.65
+      },
+      "seam_y": {
+        "edge_mean_abs": 2.605,
+        "interior_mean_abs": 4.139,
+        "ratio": 0.629
+      }
+    },
+    {
+      "id": "damero",
+      "category": "floors",
+      "label": "Baldosa de damero envejecida",
+      "file": "assets/floors/damero.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 26568,
+      "sha256": "ecc540c2590d75c212369098dfc9bfe9acb4226ff30f94156dd6f69f196d15a3",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_damero",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 77.57,
+        "interior_mean_abs": 3.107,
+        "ratio": 24.963
+      },
+      "seam_y": {
+        "edge_mean_abs": 76.719,
+        "interior_mean_abs": 3.109,
+        "ratio": 24.677
+      }
+    },
+    {
+      "id": "verde",
+      "category": "floors",
+      "label": "Moqueta verde de billares",
+      "file": "assets/floors/verde.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 32660,
+      "sha256": "639eccbb61bd879845892537b86377018491bb10684c664fdd5a098be773c023",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_verde",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 3.559,
+        "interior_mean_abs": 3.603,
+        "ratio": 0.988
+      },
+      "seam_y": {
+        "edge_mean_abs": 3.648,
+        "interior_mean_abs": 3.584,
+        "ratio": 1.018
+      }
+    },
+    {
+      "id": "moqueta",
+      "category": "floors",
+      "label": "Moqueta granate de recreativos y cine",
+      "file": "assets/floors/moqueta.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 33854,
+      "sha256": "2d9a7f19776a75b6c65fb991433451f2444b231772fdbfca466c92e8494aedc0",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_moqueta",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 4.125,
+        "interior_mean_abs": 3.961,
+        "ratio": 1.041
+      },
+      "seam_y": {
+        "edge_mean_abs": 3.898,
+        "interior_mean_abs": 3.97,
+        "ratio": 0.982
+      }
+    },
+    {
+      "id": "cemento",
+      "category": "floors",
+      "label": "Hormigón de trastienda",
+      "file": "assets/floors/cemento.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 29040,
+      "sha256": "6ec4d70c101df69ae2552ec39661af7bbcb22fddc121b58be7e357b6fcb5b49a",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_cemento",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 3.5,
+        "interior_mean_abs": 2.964,
+        "ratio": 1.181
+      },
+      "seam_y": {
+        "edge_mean_abs": 5.223,
+        "interior_mean_abs": 2.972,
+        "ratio": 1.757
+      }
+    },
+    {
+      "id": "marmol",
+      "category": "floors",
+      "label": "Mármol crema de oficina",
+      "file": "assets/floors/marmol.webp",
+      "size_px": [
+        256,
+        256
+      ],
+      "bytes": 27974,
+      "sha256": "0250f24c42a49710cefec71a875416ec12a411e5eea0fe9c05a087aa549ae7ef",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "xy",
+      "base_game_key": "suelo_marmol",
+      "world_repeat": [
+        107.52,
+        107.52
+      ],
+      "seam_x": {
+        "edge_mean_abs": 2.461,
+        "interior_mean_abs": 2.676,
+        "ratio": 0.92
+      },
+      "seam_y": {
+        "edge_mean_abs": 2.16,
+        "interior_mean_abs": 2.547,
+        "ratio": 0.848
+      }
+    },
+    {
+      "id": "estuco",
+      "category": "walls",
+      "label": "Estuco crema envejecido",
+      "file": "assets/walls/estuco.webp",
+      "size_px": [
+        256,
+        128
+      ],
+      "bytes": 12964,
+      "sha256": "f7f5f542e6e032af7fdbf45e55cc4835d67b3b96617dba2a4b27260eb1f2f359",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "x",
+      "seam_x": {
+        "edge_mean_abs": 2.141,
+        "interior_mean_abs": 2.353,
+        "ratio": 0.91
+      },
+      "world_repeat_x": 107.52,
+      "wall_height_world": null
+    },
+    {
+      "id": "azul_zocalo",
+      "category": "walls",
+      "label": "Pared crema con zócalo azul grisáceo",
+      "file": "assets/walls/azul_zocalo.webp",
+      "size_px": [
+        256,
+        128
+      ],
+      "bytes": 11232,
+      "sha256": "2d164c388b4fecf26abaf070945e2ce9c61293efe3798a5184b9ef4c066b9579",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "x",
+      "seam_x": {
+        "edge_mean_abs": 1.391,
+        "interior_mean_abs": 1.515,
+        "ratio": 0.918
+      },
+      "world_repeat_x": 107.52,
+      "wall_height_world": null
+    },
+    {
+      "id": "ladrillo",
+      "category": "walls",
+      "label": "Ladrillo visto de almacén",
+      "file": "assets/walls/ladrillo.webp",
+      "size_px": [
+        256,
+        128
+      ],
+      "bytes": 13856,
+      "sha256": "185960ade9d243709dd801c09e3755b1e423025eef57a825c281d7b94a1abacd",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "x",
+      "seam_x": {
+        "edge_mean_abs": 2.414,
+        "interior_mean_abs": 3.701,
+        "ratio": 0.652
+      },
+      "world_repeat_x": 107.52,
+      "wall_height_world": null
+    },
+    {
+      "id": "madera_panel",
+      "category": "walls",
+      "label": "Panel de madera oscura",
+      "file": "assets/walls/madera_panel.webp",
+      "size_px": [
+        256,
+        128
+      ],
+      "bytes": 11696,
+      "sha256": "b291131d73aff0f23b5089e65f6f8e1804746c74aa1a2bc7482d29b89d178509",
+      "source": "procedural_periodic_seed_198409",
+      "repeat": "x",
+      "seam_x": {
+        "edge_mean_abs": 1.789,
+        "interior_mean_abs": 2.946,
+        "ratio": 0.607
+      },
+      "world_repeat_x": 107.52,
+      "wall_height_world": null
+    }
+  ],
+  "rooms": [
+    {
+      "id": "corrupt_bar",
+      "name": "BAR EL CHATO",
+      "image": "previews/corrupt_bar.webp",
+      "footprint_image": "previews/corrupt_bar_huellas.webp",
+      "pending": []
+    },
+    {
+      "id": "billar",
+      "name": "BILLARES EL RECREO",
+      "image": "previews/billar.webp",
+      "footprint_image": "previews/billar_huellas.webp",
+      "pending": []
+    },
+    {
+      "id": "arcade",
+      "name": "RECREATIVOS NEVADA",
+      "image": "previews/arcade.webp",
+      "footprint_image": "previews/arcade_huellas.webp",
+      "pending": []
+    },
+    {
+      "id": "cabaret",
+      "name": "CABARET LA GATA NEGRA",
+      "image": "previews/cabaret.webp",
+      "footprint_image": "previews/cabaret_huellas.webp",
+      "pending": [
+        "barra (vertical)"
+      ]
+    },
+    {
+      "id": "safehouse",
+      "name": "PISO FRANCO",
+      "image": "previews/safehouse.webp",
+      "footprint_image": "previews/safehouse_huellas.webp",
+      "pending": [
+        "radio"
+      ]
+    },
+    {
+      "id": "comisaria",
+      "name": "COMISARÍA",
+      "image": "previews/comisaria.webp",
+      "footprint_image": "previews/comisaria_huellas.webp",
+      "pending": []
+    },
+    {
+      "id": "cine",
+      "name": "CINE AVENIDA",
+      "image": "previews/cine.webp",
+      "footprint_image": "previews/cine_huellas.webp",
+      "pending": [
+        "pantalla"
+      ]
+    },
+    {
+      "id": "mercado",
+      "name": "MERCAT DEL SUD",
+      "image": "previews/mercado.webp",
+      "footprint_image": "previews/mercado_huellas.webp",
+      "pending": []
+    }
+  ],
+  "pending": [
+    "distinct slots, darts and foosball assets",
+    "workshop tools and hydraulic jack",
+    "cinema screen",
+    "radio and plant",
+    "alternate vertical/side views",
+    "in-game calibration and mobile FPS"
+  ]
+}

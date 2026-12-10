@@ -1,0 +1,59 @@
+{
+  "id": "city84_m07_parallel_apolo",
+  "label": "Paral·lel / Apolo",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_parallel_apolo.webp",
+  "width": 212,
+  "height": 155,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    208,
+    151
+  ],
+  "anchorPixels": [
+    105.5,
+    150
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    1090,
+    399,
+    1299,
+    549
+  ],
+  "sourcePolygon": [
+    [
+      1090,
+      440
+    ],
+    [
+      1172,
+      399
+    ],
+    [
+      1268,
+      400
+    ],
+    [
+      1295,
+      435
+    ],
+    [
+      1298,
+      546
+    ],
+    [
+      1090,
+      548
+    ]
+  ],
+  "sha256": "79bd52bf783f64c999956a680b42aa7f38e69ae1f63b0ca8020b49065490e696",
+  "compressedBytes": 50624,
+  "decodedRGBABytes": 131440,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Teatro y viviendas de inspiracion Paral·lel; el rotulo no reproduce una marquesina historica exacta. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

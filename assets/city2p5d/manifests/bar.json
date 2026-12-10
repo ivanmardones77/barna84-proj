@@ -1,0 +1,35 @@
+{
+  "id": "city84_bar",
+  "label": "Bar de barrio",
+  "category": "storefronts",
+  "role": "bar",
+  "path": "assets/city2p5d/storefronts/bar.webp",
+  "width": 152,
+  "height": 175,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    149,
+    172
+  ],
+  "anchorPixels": [
+    75.5,
+    171.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "bar_chato"
+  ],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    286,
+    309,
+    146,
+    172
+  ],
+  "sha256": "8357b405ce996aa2a7e8f3108ee76104ece77f08e65121d7cb8ff917f20ca8ca",
+  "compressedBytes": 45566,
+  "decodedRGBABytes": 106400,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Rotulo BAR generico; conservar nombre de mision del motor."
+}

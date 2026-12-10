@@ -1,0 +1,232 @@
+{
+  "id": "paco",
+  "master": "assets/characters/paco_idle.webp",
+  "master_sha256": "495db34e0c8e55c269f08f4d66f233e5380722eb620fb6f595d4dcdfe859d1a1",
+  "cell": [
+    76,
+    76
+  ],
+  "pivot": [
+    38,
+    38
+  ],
+  "direction": "head-left; feet-right; same convention as Angel",
+  "method": "derived raster, not new independent drawings",
+  "review": "visual contact sheet inspected: alternating silhouettes, no obvious detached limbs; physical contact and game playback unverified; pending user approval",
+  "calibration": {
+    "hip": 44,
+    "shoulder": 32,
+    "stride": 5,
+    "arm": 3,
+    "legL": [
+      [
+        44,
+        31
+      ],
+      [
+        74,
+        31
+      ],
+      [
+        74,
+        37
+      ],
+      [
+        44,
+        37
+      ]
+    ],
+    "legR": [
+      [
+        44,
+        38
+      ],
+      [
+        74,
+        38
+      ],
+      [
+        74,
+        44
+      ],
+      [
+        44,
+        44
+      ]
+    ],
+    "armL": [
+      [
+        32,
+        0
+      ],
+      [
+        74,
+        0
+      ],
+      [
+        74,
+        30
+      ],
+      [
+        45,
+        31
+      ],
+      [
+        39,
+        34
+      ],
+      [
+        32,
+        34
+      ]
+    ],
+    "armR": [
+      [
+        32,
+        42
+      ],
+      [
+        39,
+        41
+      ],
+      [
+        45,
+        43
+      ],
+      [
+        74,
+        45
+      ],
+      [
+        74,
+        75
+      ],
+      [
+        32,
+        75
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contact_R",
+      "file": "art_source/paco_walk_candidates/00_contact_R.png",
+      "bbox": [
+        16,
+        27,
+        64,
+        49
+      ],
+      "sha256": "3b5239e522964e9ab88982e0367a52db267832ad431a7e7e4ae81462c0a7c06f",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 1,
+      "phase": "down_R",
+      "file": "art_source/paco_walk_candidates/01_down_R.png",
+      "bbox": [
+        16,
+        27,
+        62,
+        49
+      ],
+      "sha256": "668e4abeb3d46215a0d71e6d490a64ae458ae0686d5c7a31aea3b0eacd97a9b6",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 2,
+      "phase": "passing_R",
+      "file": "art_source/paco_walk_candidates/02_passing_R.png",
+      "bbox": [
+        16,
+        27,
+        59,
+        49
+      ],
+      "sha256": "ada3864e0cd1049c3b0355dd26ce5e2862b7eacb2e712a60839a0693c6664882",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 3,
+      "phase": "up_R",
+      "file": "art_source/paco_walk_candidates/03_up_R.png",
+      "bbox": [
+        16,
+        27,
+        62,
+        49
+      ],
+      "sha256": "9df73ef04a36f5608d96ba88b8ab3af366b339bac01f523e6f45587a75be33d5",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 4,
+      "phase": "contact_L",
+      "file": "art_source/paco_walk_candidates/04_contact_L.png",
+      "bbox": [
+        16,
+        27,
+        64,
+        49
+      ],
+      "sha256": "82ce808399cbb7dd81a78b99f8ca39e2530cd18bf0763496ed10af24c5c49951",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 5,
+      "phase": "down_L",
+      "file": "art_source/paco_walk_candidates/05_down_L.png",
+      "bbox": [
+        16,
+        27,
+        62,
+        49
+      ],
+      "sha256": "27cf44f44b65971f56cf9277f7492a15ef92c569bfaafafe024a2ae9a20b3dff",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 6,
+      "phase": "passing_L",
+      "file": "art_source/paco_walk_candidates/06_passing_L.png",
+      "bbox": [
+        16,
+        27,
+        59,
+        49
+      ],
+      "sha256": "407b0009c3b1702275bf915ce87607f3d6bddced0533ba04e0e7b12a9b22319d",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 7,
+      "phase": "up_L",
+      "file": "art_source/paco_walk_candidates/07_up_L.png",
+      "bbox": [
+        16,
+        27,
+        62,
+        49
+      ],
+      "sha256": "5adb1fd0768797689dfd2aee2db4ee777ba15dbafed42996c93f813f750e0e5f",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    }
+  ]
+}

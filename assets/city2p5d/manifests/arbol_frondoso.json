@@ -1,0 +1,33 @@
+{
+  "id": "city84_arbol_frondoso",
+  "label": "Arbol frondoso",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/arbol_frondoso.webp",
+  "width": 119,
+  "height": 114,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    116,
+    111
+  ],
+  "anchorPixels": [
+    59.0,
+    110.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    178,
+    585,
+    113,
+    108
+  ],
+  "sha256": "f121a1d40eb7dda8eedf3eaaa99b2f767258b4cc8d78e661dcc1ccce73131b56",
+  "compressedBytes": 17926,
+  "decodedRGBABytes": 54264,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Incluye alcorque en la base."
+}

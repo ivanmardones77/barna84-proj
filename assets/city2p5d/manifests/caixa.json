@@ -1,0 +1,36 @@
+{
+  "id": "city84_caixa",
+  "label": "Caja de ahorros",
+  "category": "storefronts",
+  "role": "bank",
+  "path": "assets/city2p5d/storefronts/caixa.webp",
+  "width": 147,
+  "height": 175,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    144,
+    172
+  ],
+  "anchorPixels": [
+    73.0,
+    171.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "banco_central",
+    "banco_sur"
+  ],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    1219,
+    304,
+    141,
+    177
+  ],
+  "sha256": "ff5df06fe9e46401ecbfc902ff5bc47654837a9917cbea80a53067cc884aa656",
+  "compressedBytes": 42834,
+  "decodedRGBABytes": 102900,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Fachada CAIXA generica; no reemplazar techo directamente."
+}

@@ -1,0 +1,710 @@
+{
+  "pack": "BARNA84_STREET_08",
+  "schema_version": 1,
+  "base_inspected": "BARNA84_proyecto_v8.0_base.zip",
+  "engine_modified": false,
+  "tile_world_units": 96,
+  "source_texture_px": 192,
+  "ground_origin": "top_left",
+  "orientation": "N=-Y, E=+X, S=+Y, W=-X",
+  "texture_sources": "8 procedural periodic originals; 6 generated shop cutouts; 16 procedural overlays",
+  "items": [
+    {
+      "id": "asfalto",
+      "category": "ground",
+      "label": "Asfalto urbano",
+      "file": "assets/ground/asfalto.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 20636,
+      "sha256": "0ab2bc82905efb21d896606f2dedac611258d6271235317a154c5d88d007f41a",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 4.839,
+        "interior_mean_abs": 4.865,
+        "ratio": 0.995
+      },
+      "seam_y": {
+        "edge_mean_abs": 4.625,
+        "interior_mean_abs": 4.882,
+        "ratio": 0.947
+      }
+    },
+    {
+      "id": "asfalto_gastado",
+      "category": "ground",
+      "label": "Asfalto reparado",
+      "file": "assets/ground/asfalto_gastado.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 23920,
+      "sha256": "f7794061ffe229216945f5153c12eef52557c24b41b3417ba8d66c5c1639d13c",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 8.167,
+        "interior_mean_abs": 6.889,
+        "ratio": 1.186
+      },
+      "seam_y": {
+        "edge_mean_abs": 6.307,
+        "interior_mean_abs": 6.818,
+        "ratio": 0.925
+      }
+    },
+    {
+      "id": "panot_flor",
+      "category": "ground",
+      "label": "Panot de flor",
+      "file": "assets/ground/panot_flor.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 20610,
+      "sha256": "e8df33b56a156ab2150d1c9887485d73b851fc5cddeab65b1e18673af892a056",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 6.651,
+        "interior_mean_abs": 5.322,
+        "ratio": 1.25
+      },
+      "seam_y": {
+        "edge_mean_abs": 4.99,
+        "interior_mean_abs": 5.436,
+        "ratio": 0.918
+      }
+    },
+    {
+      "id": "panot_hex",
+      "category": "ground",
+      "label": "Baldosa hexagonal",
+      "file": "assets/ground/panot_hex.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 20666,
+      "sha256": "4800b804d56d5d7f42278c97b3501173bc218abadf6492e6b7a20371768a6da5",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 4.052,
+        "interior_mean_abs": 5.013,
+        "ratio": 0.808
+      },
+      "seam_y": {
+        "edge_mean_abs": 6.385,
+        "interior_mean_abs": 5.006,
+        "ratio": 1.276
+      }
+    },
+    {
+      "id": "adoquin_raval",
+      "category": "ground",
+      "label": "Adoquin de barrio",
+      "file": "assets/ground/adoquin_raval.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 21782,
+      "sha256": "61337b2093b924af1166497b07ad422a7126c6c2e84ee0ef91aa70c04c7c1026",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 8.318,
+        "interior_mean_abs": 6.351,
+        "ratio": 1.31
+      },
+      "seam_y": {
+        "edge_mean_abs": 11.167,
+        "interior_mean_abs": 7.648,
+        "ratio": 1.46
+      }
+    },
+    {
+      "id": "hormigon",
+      "category": "ground",
+      "label": "Hormigon industrial",
+      "file": "assets/ground/hormigon.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 19188,
+      "sha256": "0f008cfd0b854c03f58d5ce58465c03bb7edca9391d65a56417e73d19b45d513",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 7.719,
+        "interior_mean_abs": 4.146,
+        "ratio": 1.862
+      },
+      "seam_y": {
+        "edge_mean_abs": 9.333,
+        "interior_mean_abs": 4.149,
+        "ratio": 2.25
+      }
+    },
+    {
+      "id": "losa_piedra",
+      "category": "ground",
+      "label": "Losa de piedra",
+      "file": "assets/ground/losa_piedra.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 19508,
+      "sha256": "bbdc6cef3409bacb9a16a98c27e82c2723b8d913351c5ac8babf9913ffbc7b62",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 5.99,
+        "interior_mean_abs": 4.191,
+        "ratio": 1.429
+      },
+      "seam_y": {
+        "edge_mean_abs": 11.719,
+        "interior_mean_abs": 5.319,
+        "ratio": 2.203
+      }
+    },
+    {
+      "id": "tierra",
+      "category": "ground",
+      "label": "Descampado",
+      "file": "assets/ground/tierra.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 20890,
+      "sha256": "1244e85fbdc636b805d103731871a3e30d1b09e4ecfbcb1641af9dbec0aca4a7",
+      "repeat": "xy",
+      "world_units": [
+        96,
+        96
+      ],
+      "source": "procedural_periodic_seed_1984",
+      "seam_x": {
+        "edge_mean_abs": 5.417,
+        "interior_mean_abs": 4.952,
+        "ratio": 1.094
+      },
+      "seam_y": {
+        "edge_mean_abs": 4.896,
+        "interior_mean_abs": 4.978,
+        "ratio": 0.983
+      }
+    },
+    {
+      "id": "bordillo_n",
+      "category": "curbs",
+      "label": "Bordillo N",
+      "file": "assets/curbs/bordillo_n.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1552,
+      "sha256": "19ce9836fe06410409c53585c897786188fab5e7f3399f43a3f6f719d9e8ca2e",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "n"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_e",
+      "category": "curbs",
+      "label": "Bordillo E",
+      "file": "assets/curbs/bordillo_e.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1722,
+      "sha256": "dffbfb7325cdafc05dc4043c07230065b63acc9b6f976d63ff58f88735aa720a",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "e"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_s",
+      "category": "curbs",
+      "label": "Bordillo S",
+      "file": "assets/curbs/bordillo_s.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1514,
+      "sha256": "eecf5e983a0469740c95ff42b76b7526177a3d667ab6a755fe26be1a332494f4",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "s"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_w",
+      "category": "curbs",
+      "label": "Bordillo W",
+      "file": "assets/curbs/bordillo_w.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1800,
+      "sha256": "9908aef894020144d6cbf75a35b33f5b1a4e1a8c0982e3d98ff3930e4847aadb",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "w"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_ne",
+      "category": "curbs",
+      "label": "Bordillo NE",
+      "file": "assets/curbs/bordillo_ne.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 3122,
+      "sha256": "ebeb752898f138f5ed81809e8a5dca2c85266fd11e1bfc4dd404fc63030ca1a8",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "n",
+        "e"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_se",
+      "category": "curbs",
+      "label": "Bordillo SE",
+      "file": "assets/curbs/bordillo_se.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 3088,
+      "sha256": "2871bde068ffc7ab72ff0d33241b70aa30bf3a838a693cf442d11e548ad4bf3f",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "s",
+        "e"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_sw",
+      "category": "curbs",
+      "label": "Bordillo SW",
+      "file": "assets/curbs/bordillo_sw.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 3204,
+      "sha256": "d352bd60e8d79ccfde4421555690b57d74073875b78e88464abc35edd99b820f",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "s",
+        "w"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "bordillo_nw",
+      "category": "curbs",
+      "label": "Bordillo NW",
+      "file": "assets/curbs/bordillo_nw.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 3198,
+      "sha256": "9dd7987e66936652a6bf3caac3182eba401a34efccfba16205504cb443ebd604",
+      "world_units": [
+        96,
+        96
+      ],
+      "edges": [
+        "n",
+        "w"
+      ],
+      "width_world": 6,
+      "anchor": "tile_top_left"
+    },
+    {
+      "id": "linea_discontinua",
+      "category": "markings",
+      "label": "Linea discontinua",
+      "file": "assets/markings/linea_discontinua.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 856,
+      "sha256": "7a2ae83ed509c6bbfa83c2aa67c4a848582f86d7be032db545ed284dcb41cc4f",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "linea_continua",
+      "category": "markings",
+      "label": "Linea continua",
+      "file": "assets/markings/linea_continua.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1696,
+      "sha256": "9b6307d3062a2046b3b09a5be461a85b25192692140393f5688d445e4bfc1043",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "paso_cebra",
+      "category": "markings",
+      "label": "Paso de cebra",
+      "file": "assets/markings/paso_cebra.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 12428,
+      "sha256": "91a56af8f7dca55018c0342049ecc9931b4ee7cfc92cdb8dde5638bcf84095ce",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "linea_stop",
+      "category": "markings",
+      "label": "Linea de detencion",
+      "file": "assets/markings/linea_stop.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 1762,
+      "sha256": "e95cebf161fc6e92f84ad14be2850d6fc5092e5b6d917cb9ec8fdbc3239e7be3",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "flecha_recta",
+      "category": "markings",
+      "label": "Flecha recta",
+      "file": "assets/markings/flecha_recta.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 3602,
+      "sha256": "894034dc8b8db9e2b321bdc1fb080994c9887250676d99e905209bdfe703f8d9",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "flecha_giro",
+      "category": "markings",
+      "label": "Flecha derecha",
+      "file": "assets/markings/flecha_giro.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 4098,
+      "sha256": "3f932c25a9444078e1a7fb3b8e9892fd4936d9125d5a9ddf797365c779c8e3b2",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "cuadricula_amarilla",
+      "category": "markings",
+      "label": "Cuadricula amarilla",
+      "file": "assets/markings/cuadricula_amarilla.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 13206,
+      "sha256": "4c3ab738747caf0bac6c43b3726865dab9908cd78f62415e0584e86acadaa4c6",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "plaza_aparcamiento",
+      "category": "markings",
+      "label": "Plaza de aparcamiento",
+      "file": "assets/markings/plaza_aparcamiento.webp",
+      "size_px": [
+        192,
+        192
+      ],
+      "bytes": 2542,
+      "sha256": "bbf3575a45cd5fe064028c2214d9892ca30a810b996e52006880338853d268b3",
+      "world_units": [
+        96,
+        96
+      ],
+      "anchor": "tile_top_left",
+      "bake_into_chunk": true
+    },
+    {
+      "id": "bar_terraza",
+      "category": "shops",
+      "label": "Bar con terraza",
+      "file": "assets/shops/bar_terraza.webp",
+      "size_px": [
+        389,
+        420
+      ],
+      "bytes": 223784,
+      "sha256": "a86509a99990a185e4b725d5980007996e88952e6b846046e2f41e0ec8b0375d",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        71,
+        72,
+        444,
+        476
+      ],
+      "anchor_px": [
+        194.5,
+        410
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    },
+    {
+      "id": "recreativos",
+      "category": "shops",
+      "label": "Recreativos",
+      "file": "assets/shops/recreativos.webp",
+      "size_px": [
+        392,
+        382
+      ],
+      "bytes": 202896,
+      "sha256": "39a98438cf61a839690d5c95e65bb384304e05f309b42e147db1d56c0043443b",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        563,
+        90,
+        939,
+        456
+      ],
+      "anchor_px": [
+        196.0,
+        372
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    },
+    {
+      "id": "billares",
+      "category": "shops",
+      "label": "Billares",
+      "file": "assets/shops/billares.webp",
+      "size_px": [
+        403,
+        388
+      ],
+      "bytes": 198620,
+      "sha256": "8070e5f691d9d6dc1c18a57a06c4005503f38f919e7cdadf4379c24a12b26c4b",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        1068,
+        87,
+        1455,
+        459
+      ],
+      "anchor_px": [
+        201.5,
+        378
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    },
+    {
+      "id": "discoteca",
+      "category": "shops",
+      "label": "Discoteca",
+      "file": "assets/shops/discoteca.webp",
+      "size_px": [
+        394,
+        394
+      ],
+      "bytes": 198742,
+      "sha256": "aa172e4ad0bfb7de3f6511a475d8ac832047940fc261e6e086d4758f91347f65",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        68,
+        569,
+        446,
+        947
+      ],
+      "anchor_px": [
+        197.0,
+        384
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    },
+    {
+      "id": "gasolinera",
+      "category": "shops",
+      "label": "Gasolinera",
+      "file": "assets/shops/gasolinera.webp",
+      "size_px": [
+        470,
+        338
+      ],
+      "bytes": 175266,
+      "sha256": "c1cb689993c08c83889d32524066a0d6d39bc7e9504270a9bb7e9f7db7e8879e",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        513,
+        607,
+        967,
+        929
+      ],
+      "anchor_px": [
+        235.0,
+        328
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    },
+    {
+      "id": "comisaria",
+      "category": "shops",
+      "label": "Comisaria",
+      "file": "assets/shops/comisaria.webp",
+      "size_px": [
+        409,
+        400
+      ],
+      "bytes": 218764,
+      "sha256": "656071a242441a4653349b31c173b6250254835a52246c97f0bbb57cf9ff030e",
+      "source": "source/comercios_original.png",
+      "crop_xyxy": [
+        1053,
+        561,
+        1446,
+        945
+      ],
+      "anchor_px": [
+        204.5,
+        390
+      ],
+      "anchor_type": "provisional_ground_front_center",
+      "world_units": null,
+      "collision": "unchanged_calibrate_visual_only"
+    }
+  ],
+  "integration_status": "art candidates, not integrated in current game"
+}

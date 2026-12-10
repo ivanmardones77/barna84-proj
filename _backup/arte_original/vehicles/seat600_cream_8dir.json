@@ -1,0 +1,491 @@
+{
+  "schema": "barna84.vehicle-directional-art.v1",
+  "status": "prototype_pending_art_and_runtime_review",
+  "id": "seat600_cream_2p5d",
+  "model": "SEAT 600",
+  "source": "source/seat600_generated_sheet.png",
+  "atlas": "assets/vehicles/seat600_cream_8dir.webp",
+  "referenceSha256": "92922b0b26e012ca87ad33aab240dc3fdbc990715f404cd69f79de8bbbb9aba5",
+  "sheetSha256": "a3800489b4d57404ab9ba780433d12d20a460747c5ac1e42edc74b60872bf9b4",
+  "atlasSha256": "913ff1a4e86f4e48f4cd9c716f045b0ed095bcd4de120f90164f3d9555e13103",
+  "frameWidth": 160,
+  "frameHeight": 144,
+  "columns": 4,
+  "rows": 2,
+  "count": 8,
+  "pivotPx": [
+    80,
+    88
+  ],
+  "pivotMethod": "estimated common ground-center offset; not geometry-calibrated",
+  "angleConvention": "0 points right; positive clockwise on Canvas; radians in game",
+  "stepDeg": 45,
+  "artScaleFromSource": 0.45,
+  "suggestedWorldUnitsPerPixel": 0.36,
+  "suggestedDrawWidth": 57.6,
+  "suggestedDrawHeight": 51.84,
+  "worldScaleStatus": "initial visual test only; do not modify physical bounds",
+  "camera": "elevated fixed viewpoint, approximate; generated not orthographically calibrated",
+  "frames": [
+    {
+      "index": 0,
+      "angleDeg": 0,
+      "direction": "E",
+      "sourceCell": 0,
+      "rect": [
+        0,
+        0,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        18,
+        37,
+        143,
+        110
+      ]
+    },
+    {
+      "index": 1,
+      "angleDeg": 45,
+      "direction": "SE",
+      "sourceCell": 2,
+      "rect": [
+        160,
+        0,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        26,
+        26,
+        133,
+        121
+      ]
+    },
+    {
+      "index": 2,
+      "angleDeg": 90,
+      "direction": "S",
+      "sourceCell": 4,
+      "rect": [
+        320,
+        0,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        46,
+        25,
+        113,
+        123
+      ]
+    },
+    {
+      "index": 3,
+      "angleDeg": 135,
+      "direction": "SW",
+      "sourceCell": 5,
+      "rect": [
+        480,
+        0,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        30,
+        27,
+        130,
+        121
+      ]
+    },
+    {
+      "index": 4,
+      "angleDeg": 180,
+      "direction": "W",
+      "sourceCell": 8,
+      "rect": [
+        0,
+        144,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        17,
+        38,
+        143,
+        110
+      ]
+    },
+    {
+      "index": 5,
+      "angleDeg": 225,
+      "direction": "NW",
+      "sourceCell": 10,
+      "rect": [
+        160,
+        144,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        32,
+        30,
+        129,
+        117
+      ]
+    },
+    {
+      "index": 6,
+      "angleDeg": 270,
+      "direction": "N",
+      "sourceCell": 12,
+      "rect": [
+        320,
+        144,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        48,
+        29,
+        113,
+        119
+      ]
+    },
+    {
+      "index": 7,
+      "angleDeg": 315,
+      "direction": "NE",
+      "sourceCell": 13,
+      "rect": [
+        480,
+        144,
+        160,
+        144
+      ],
+      "visibleBounds": [
+        28,
+        31,
+        133,
+        117
+      ]
+    }
+  ],
+  "candidate16": {
+    "path": "source/seat600_16dir_candidates.png",
+    "status": "not ready: duplicate side views and irregular angular spacing",
+    "cells": [
+      {
+        "sourceCell": 0,
+        "sourceBounds": [
+          17,
+          89,
+          295,
+          251
+        ],
+        "frameBounds": [
+          18,
+          37,
+          143,
+          110
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 1,
+        "sourceBounds": [
+          27,
+          76,
+          297,
+          268
+        ],
+        "frameBounds": [
+          19,
+          31,
+          141,
+          117
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 2,
+        "sourceBounds": [
+          43,
+          61,
+          281,
+          272
+        ],
+        "frameBounds": [
+          26,
+          26,
+          133,
+          121
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 3,
+        "sourceBounds": [
+          73,
+          55,
+          247,
+          276
+        ],
+        "frameBounds": [
+          41,
+          24,
+          119,
+          123
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 4,
+        "sourceBounds": [
+          83,
+          54,
+          231,
+          271
+        ],
+        "frameBounds": [
+          46,
+          25,
+          113,
+          123
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 5,
+        "sourceBounds": [
+          41,
+          56,
+          264,
+          265
+        ],
+        "frameBounds": [
+          30,
+          27,
+          130,
+          121
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 6,
+        "sourceBounds": [
+          24,
+          61,
+          287,
+          263
+        ],
+        "frameBounds": [
+          21,
+          28,
+          139,
+          119
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 7,
+        "sourceBounds": [
+          20,
+          74,
+          292,
+          241
+        ],
+        "frameBounds": [
+          19,
+          36,
+          141,
+          111
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 8,
+        "sourceBounds": [
+          21,
+          80,
+          300,
+          241
+        ],
+        "frameBounds": [
+          17,
+          38,
+          143,
+          110
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 9,
+        "sourceBounds": [
+          30,
+          68,
+          293,
+          254
+        ],
+        "frameBounds": [
+          21,
+          32,
+          139,
+          116
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 10,
+        "sourceBounds": [
+          56,
+          62,
+          272,
+          256
+        ],
+        "frameBounds": [
+          32,
+          30,
+          129,
+          117
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 11,
+        "sourceBounds": [
+          72,
+          49,
+          235,
+          264
+        ],
+        "frameBounds": [
+          44,
+          25,
+          117,
+          122
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 12,
+        "sourceBounds": [
+          83,
+          64,
+          227,
+          264
+        ],
+        "frameBounds": [
+          48,
+          29,
+          113,
+          119
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 13,
+        "sourceBounds": [
+          36,
+          64,
+          270,
+          256
+        ],
+        "frameBounds": [
+          28,
+          31,
+          133,
+          117
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 14,
+        "sourceBounds": [
+          18,
+          64,
+          278,
+          252
+        ],
+        "frameBounds": [
+          22,
+          31,
+          139,
+          116
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      },
+      {
+        "sourceCell": 15,
+        "sourceBounds": [
+          19,
+          78,
+          294,
+          240
+        ],
+        "frameBounds": [
+          18,
+          37,
+          142,
+          110
+        ],
+        "pivot": [
+          80,
+          88
+        ]
+      }
+    ]
+  },
+  "runtimeChanges": [],
+  "preserves": [
+    "Claude engine",
+    "collision and physics",
+    "all existing art and save keys"
+  ]
+}

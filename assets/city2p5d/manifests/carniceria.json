@@ -1,0 +1,33 @@
+{
+  "id": "city84_carniceria",
+  "label": "Carniceria",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/carniceria.webp",
+  "width": 136,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    133,
+    103
+  ],
+  "anchorPixels": [
+    67.5,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    944,
+    232,
+    130,
+    100
+  ],
+  "sha256": "8494bb55384e0ab89450fc2ea9a9ab3330c7f7ac66b145d057c8abea11f524ac",
+  "compressedBytes": 26042,
+  "decodedRGBABytes": 57664,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

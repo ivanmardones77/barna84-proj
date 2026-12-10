@@ -1,0 +1,33 @@
+{
+  "id": "city84_banco_piedra",
+  "label": "Banco de piedra",
+  "category": "props",
+  "role": "bench",
+  "path": "assets/city2p5d/props/banco_piedra.webp",
+  "width": 59,
+  "height": 37,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    56,
+    34
+  ],
+  "anchorPixels": [
+    29.0,
+    33.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    961,
+    762,
+    53,
+    31
+  ],
+  "sha256": "bcdcee4ac8f2873e1f21e2a48ef1e6b4ca52f87f58ffdd51ce24b8ab6766972a",
+  "compressedBytes": 3186,
+  "decodedRGBABytes": 8732,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Nuevo decorado."
+}

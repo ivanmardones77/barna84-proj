@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BARNA '84: La Era Quinqui</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<body>
+
+  <div id="crtOverlay"></div>
+
+  <!-- 1. TITLE & CHARACTER SELECT SCREEN -->
+  <div id="titleScreen">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;">
+      <span style="background:#d97706; color:#09080a; font-weight:700; font-size:11px; padding:3px 10px; border-radius:3px; letter-spacing:1.5px;">
+        BARCELONA · OTOÑO DE 1984 · ANDROID &amp; PC · v2.0
+      </span>
+      <button class="btn-84 btn-blue" style="padding:4px 12px; font-size:12px;" onclick="openNB3Modal()">
+        🍌 NB3 ART (5 HOJAS + PACK .JSON)
+      </button>
+    </div>
+    <h1 class="title-logo">BARNA '84: LA ERA QUINQUI</h1>
+    <div style="font-size:12px; color:#d6cfc2; letter-spacing:2px; text-align:center;">
+      P1 SELECT · ELIGE TU PERSONAJE DE LA BANDA
+    </div>
+
+    <div class="char-grid" id="charSelectGrid"></div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+      <button id="btnContinue" class="btn-84 btn-blue" style="display:none; font-size:16px; padding:12px 24px; letter-spacing:1.2px;" onclick="launchGame(true)">
+        ⏵ CONTINUAR PARTIDA
+      </button>
+      <button class="btn-84 btn-green" style="font-size:18px; padding:12px 32px; letter-spacing:1.5px;" onclick="launchGame(false)">
+        ▶ SALIR AL BARRIO
+      </button>
+    </div>
+    <div class="mono" style="font-size:11px; color:#a8a29e; margin-top:8px; text-align:center;">
+      Móvil: Joystick + Botón Inteligente + Pedales · PC: WASD/Flechas + E (mantén) + Espacio + Q/1-4 + R radio + H claxon + M mapa + Esc pausa
+    </div>
+  </div>
+
+  <!-- 2. TOP HUD -->
+  <div id="topHud">
+    <div class="panel-84 p-auto" style="padding: 7px 9px; min-width: 270px; max-width: 54vw;">
+      <div style="display:flex; align-items:center; gap:7px; margin-bottom:4px;">
+        <div id="hudPortraitWrap" style="width:36px; height:36px; border-radius:4px; border:2px solid #ffb703; background:#1c1917; overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+          <img id="hudPortraitImg" src="" alt="" style="width:100%; height:100%; object-fit:cover; object-position:top; display:none;" />
+          <span id="hudPortraitFallback" style="font-size:18px;">🕶️</span>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+            <span id="hudCharName" style="font-weight:700; font-size:12px; color:#ffb703; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ÁNGEL</span>
+            <div style="display:flex; gap:3px; flex-shrink:0;">
+              <button id="btnTimeCycle" class="btn-84 btn-amber" style="padding:2px 6px; font-size:10px;" onclick="Game.cycleTimeOfDay()" title="Cambiar hora">☀️ DÍA</button>
+              <button class="btn-84 btn-blue" style="padding:2px 6px; font-size:10px;" onclick="openNB3Modal()" title="NB3 Art y Pack .JSON">🍌 NB3</button>
+              <button id="btnTouchToggle" class="btn-84" style="padding:2px 6px; font-size:10px;" onclick="toggleTouchHud()" title="Controles táctiles">📱</button>
+              <button class="btn-84" style="padding:2px 6px; font-size:10px;" onclick="toggleFullScreen()" title="Pantalla Completa">⛶</button>
+              <button id="btnAudio" class="btn-84" style="padding:2px 6px; font-size:10px;" onclick="AudioEngine.toggle()">🔊</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:4px; margin-bottom:4px;">
+        <button class="btn-84" style="padding:2px 6px; font-size:10px;" onclick="openPauseModal()">⏸ PAUSA</button>
+        <button id="btnWeather" class="btn-84 btn-blue" style="padding:2px 6px; font-size:10px;" onclick="Game.toggleWeather()">🌧 OFF</button>
+        <button id="btnLux" class="btn-84 btn-amber" style="padding:2px 6px; font-size:10px;" onclick="Lux.cycle()" title="Calidad de la iluminación">💡 ALTA</button>
+        <button id="btnCine" class="btn-84 btn-blue" style="padding:2px 6px; font-size:10px;" onclick="Cine.cycle()" title="Cámara lenta y filtro VHS">📼 CINE</button>
+        <button id="btnAlbum" class="btn-84 btn-green" style="padding:2px 6px; font-size:10px;" onclick="V6.openAlbum()" title="Álbum: fama, cromos, banda y barrios">📒 ÁLBUM</button>
+        <button class="btn-84 btn-green" style="padding:2px 6px; font-size:10px;" onclick="Game.saveGame(false)">💾</button>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:4px;">
+        <div style="flex:1;">
+          <div class="mono" style="display:flex; justify-content:space-between; font-size:10px; color:#86efac;">
+            <span>SALUD</span><span id="hudHpVal">115</span>
+          </div>
+          <div style="height:6px; background:#1c1917; border:1px solid #3f3a36; border-radius:2px; overflow:hidden;">
+            <div id="hudHpBar" style="height:100%; width:100%; background:#22c55e;"></div>
+          </div>
+        </div>
+        <div style="width:66px;">
+          <div class="mono" style="display:flex; justify-content:space-between; font-size:10px; color:#93c5fd;">
+            <span>CHUPA</span><span id="hudArmorVal">50</span>
+          </div>
+          <div style="height:6px; background:#1c1917; border:1px solid #3f3a36; border-radius:2px; overflow:hidden;">
+            <div id="hudArmorBar" style="height:100%; width:50%; background:#3b82f6;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:4px; align-items:center;">
+        <div class="lcd-amber mono" style="padding:2px 6px; font-size:11px; flex:1;">
+          <img id="hudCashIcon" alt="" style="height:13px;vertical-align:middle;margin-right:4px"><strong id="hudPelas">450</strong> PTA
+        </div>
+        <div class="lcd-green mono" style="padding:2px 6px; font-size:11px;">
+          <span id="hudWeaponLabel">CADENA</span>
+        </div>
+        <div class="lcd-amber mono" style="padding:2px 6px; font-size:11px;">NV <span id="hudLevel">1</span></div>
+        <div id="hudCarMini" class="lcd-amber mono" style="display:none; padding:2px 6px; font-size:11px;">
+          <span id="hudSpeedVal">000</span>KM [<span id="hudGearVal">N</span>] · <span id="hudCarHp">100</span>% · ⛽<span id="hudFuel">100</span>%
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER DISTRICT, HEAT & CAMPAIGN TRACKER -->
+    <div class="panel-84" style="padding: 6px 10px; text-align:center; max-width: 34vw;">
+      <div id="hudDistrictName" style="font-size:11px; font-weight:700; color:#4ade80; line-height:1.1;">
+        EL BESÒS · ZONA AMIGA
+      </div>
+      <div id="hudStreet" class="mono" style="font-size:10px; color:#94a3b8; line-height:1.15; margin-top:1px;"></div>
+      <div id="hudBadges" style="font-size:14px; letter-spacing:2px; margin-top:2px;">🛡️🛡️🛡️🛡️🛡️</div>
+      <div id="hudMissionBanner" class="mono" style="font-size:10px; color:#fde047; margin-top:2px; line-height:1.15;">
+        MISIÓN 1: BAR EL CHATO
+      </div>
+    </div>
+
+    <!-- RIGHT SPACER FOR RADAR -->
+    <div style="width: 132px; height: 132px; flex-shrink: 0;"></div>
+  </div>
+
+  <!-- LIVE POLICE RADIO DISPATCHER -->
+  <div id="policeTicker" class="mono"></div>
+
+  <!-- TOAST BANNER -->
+  <div id="toastBanner" class="panel-84"></div>
+
+  <div id="styleHud" style="position:fixed;right:12px;top:150px;z-index:40;text-align:right;pointer-events:none;font-family:'Chakra Petch',sans-serif;text-shadow:0 2px 4px #000">
+    <div id="styleTot" style="font-size:13px;font-weight:700;color:#fde68a;opacity:.85">ESTILO 0</div>
+    <div id="styleLive" style="font-size:15px;font-weight:700;color:#38bdf8"></div>
+    <div id="styleFeed" style="font-size:15px;color:#fff;opacity:0;transition:opacity .4s"></div>
+  </div>
+  <!-- TACTICAL MINIGAME BAR (HOTWIRE & HOLD-UP INTIMIDATION) -->
+  <div id="minigameHud" class="panel-84">
+    <div id="mgTitle" style="font-size:13px; font-weight:700; color:#ffb703; margin-bottom:4px;">🔌 PUENTEANDO CABLES...</div>
+    <div style="height:14px; background:#09090b; border:2px solid #57534e; border-radius:4px; overflow:hidden; position:relative;">
+      <div id="mgFill" style="height:100%; width:0%; background:linear-gradient(90deg, #eab308, #22c55e); transition:width 0.05s;"></div>
+    </div>
+    <div id="mgSub" class="mono" style="font-size:11px; color:#e7e5e4; margin-top:4px;">Mantén pulsado para arrancar</div>
+  </div>
+
+  <!-- 3. ANDROID MULTI-TOUCH CONTROLS WITH SMART CONTEXT ACTION BUTTON -->
+  <div id="touchControls">
+    <div id="joyZone">
+      <div id="joyBase">
+        <div id="joyKnob"></div>
+      </div>
+    </div>
+
+    <!-- ON-FOOT CLUSTER -->
+    <div id="touchOnFoot" class="touch-cluster">
+      <div class="t-row">
+        <button class="t-btn t-btn-small" data-tbtn="map">🗺️<br>MAPA</button>
+        <button class="t-btn t-btn-small" data-tbtn="weapon">🔫<br>ARMA</button>
+      </div>
+      <div class="t-row">
+        <button class="t-btn" style="border-color:#ef4444; background:rgba(127,29,29,0.85);" data-tbtn="attack">👊<br>PEGAR /<br>TIRO</button>
+        <button id="smartContextBtn" class="t-btn t-btn-big" style="border-color:#4ade80; background:rgba(20,83,45,0.88);" data-tbtn="smart">
+          <span id="smartBtnIcon" style="font-size:20px;">🔑</span>
+          <span id="smartBtnLabel" style="white-space:pre-line;">ACCIÓN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- DRIVING CLUSTER -->
+    <div id="touchDriving" class="touch-cluster" style="display:none;">
+      <div class="t-row">
+        <button class="t-btn t-btn-small" data-tbtn="map">🗺️<br>MAPA</button>
+        <button class="t-btn t-btn-small" data-tbtn="radio">📻<br>RADIO</button>
+        <button class="t-btn t-btn-small" style="border-color:#f87171;" data-tbtn="exit">🚪<br>SALIR</button>
+      </div>
+      <div class="t-row">
+        <button class="t-btn" style="border-color:#38bdf8;" data-tbtn="drift">💨<br>DERRAPE<br>/ SIRENA</button>
+        <button class="t-btn t-pedal" style="border-color:#ef4444; background:rgba(127,29,29,0.84);" data-tbtn="brake">🛑<br>FRENO /<br>ATRÁS</button>
+        <button class="t-btn t-pedal" style="border-color:#4ade80; background:rgba(20,83,45,0.88);" data-tbtn="gas">🔥<br>GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAL OVERLAY -->
+  <div id="modalOverlay">
+    <div id="modalBox" class="panel-84">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #4a453d; padding-bottom:8px; margin-bottom:10px;">
+        <h2 id="modalTitle" style="margin:0; font-size:15px; color:#ffb703;">TÍTULO</h2>
+        <button class="btn-84 btn-red" style="padding:4px 10px; font-size:12px;" onclick="closeModal()">CERRAR</button>
+      </div>
+      <div id="modalBody" style="font-size:13px; line-height:1.4; color:#e7e5e4; margin-bottom:10px;"></div>
+      <div id="modalActions" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas" tabindex="0"></canvas>
+
+  <div id="invBar" class="mono" style="position:fixed;left:10px;top:130px;z-index:59;font-size:11px;color:#fde68a;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap;"></div>
+  <div id="avisoStack"></div>
+  <script src="js/01-sprites.js"></script>
+  <script src="js/02-audio.js"></script>
+  <script src="js/03-config.js"></script>
+  <script src="js/03b-vehiculos-dir.js"></script>
+  <script src="js/04-input.js"></script>
+  <script src="js/05-game.js"></script>
+  <script src="js/06-ui-modales.js"></script>
+  <script src="js/07-assets.js"></script>
+  <script src="js/08-minijuegos.js"></script>
+  <script src="js/09-v5-luz-golpe-cine.js"></script>
+  <script src="js/10-v6-banda-fama-saga.js"></script>
+  <script src="js/11-v7-interiores-mundo.js"></script>
+  <script src="js/12-acciones.js"></script>
+  <script src="js/13-arranque.js"></script>
+</body>
+</html>

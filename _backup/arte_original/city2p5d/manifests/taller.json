@@ -1,0 +1,35 @@
+{
+  "id": "city84_taller",
+  "label": "Taller mecanico",
+  "category": "storefronts",
+  "role": "workshop",
+  "path": "assets/city2p5d/storefronts/taller.webp",
+  "width": 158,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    155,
+    103
+  ],
+  "anchorPixels": [
+    78.5,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "desguace"
+  ],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1087,
+    232,
+    153,
+    100
+  ],
+  "sha256": "5759abac748c3ae17d60a4db92848f445f68a78ef8076b15ab1bbd40eba0837f",
+  "compressedBytes": 27388,
+  "decodedRGBABytes": 66992,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual; un coche decorativo aparece dentro."
+}

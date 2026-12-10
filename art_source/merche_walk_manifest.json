@@ -1,0 +1,232 @@
+{
+  "id": "merche",
+  "master": "assets/characters/merche_idle.webp",
+  "master_sha256": "096f3047bb8f9e18adfb8780b04b7659b88a4fd032542f909641eab8bc05b801",
+  "cell": [
+    76,
+    76
+  ],
+  "pivot": [
+    38,
+    38
+  ],
+  "direction": "head-left; feet-right; same convention as Angel",
+  "method": "derived raster, not new independent drawings",
+  "review": "visual contact sheet inspected: alternating silhouettes, no obvious detached limbs; physical contact and game playback unverified; pending user approval",
+  "calibration": {
+    "hip": 44,
+    "shoulder": 34,
+    "stride": 4,
+    "arm": 3,
+    "legL": [
+      [
+        44,
+        30
+      ],
+      [
+        74,
+        30
+      ],
+      [
+        74,
+        37
+      ],
+      [
+        44,
+        37
+      ]
+    ],
+    "legR": [
+      [
+        44,
+        38
+      ],
+      [
+        74,
+        38
+      ],
+      [
+        74,
+        46
+      ],
+      [
+        44,
+        46
+      ]
+    ],
+    "armL": [
+      [
+        33,
+        0
+      ],
+      [
+        74,
+        0
+      ],
+      [
+        74,
+        29
+      ],
+      [
+        45,
+        32
+      ],
+      [
+        40,
+        34
+      ],
+      [
+        33,
+        33
+      ]
+    ],
+    "armR": [
+      [
+        33,
+        42
+      ],
+      [
+        40,
+        41
+      ],
+      [
+        45,
+        44
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        74,
+        75
+      ],
+      [
+        33,
+        75
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contact_R",
+      "file": "art_source/merche_walk_candidates/00_contact_R.png",
+      "bbox": [
+        17,
+        27,
+        63,
+        49
+      ],
+      "sha256": "6ca59026dabd696ae8a5eaa15870641c63c1646419b2121e455771decb6da1e0",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 1,
+      "phase": "down_R",
+      "file": "art_source/merche_walk_candidates/01_down_R.png",
+      "bbox": [
+        17,
+        27,
+        61,
+        49
+      ],
+      "sha256": "98a555ff4ce96d6d70b2d2310a2cb38f7144e54f0352881f165948489a6d8307",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 2,
+      "phase": "passing_R",
+      "file": "art_source/merche_walk_candidates/02_passing_R.png",
+      "bbox": [
+        17,
+        27,
+        59,
+        49
+      ],
+      "sha256": "50a3ccfabe28e528805a17cb5b442ed70dfb5c99ad91af5d946fa33eba2a1b32",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 3,
+      "phase": "up_R",
+      "file": "art_source/merche_walk_candidates/03_up_R.png",
+      "bbox": [
+        17,
+        27,
+        61,
+        49
+      ],
+      "sha256": "f3148a140313451c8d825765c79c197a70c03652a6710c223bdb0d9ec43089f5",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 4,
+      "phase": "contact_L",
+      "file": "art_source/merche_walk_candidates/04_contact_L.png",
+      "bbox": [
+        17,
+        27,
+        63,
+        49
+      ],
+      "sha256": "e77334b7dd6990240bc85ce304990e0d4025103d164e36a509713eb45714a867",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 5,
+      "phase": "down_L",
+      "file": "art_source/merche_walk_candidates/05_down_L.png",
+      "bbox": [
+        17,
+        27,
+        61,
+        49
+      ],
+      "sha256": "c0df223bfe441d4a034457a75e94f2d86d2391ff2b1776bab57f308260f90505",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 6,
+      "phase": "passing_L",
+      "file": "art_source/merche_walk_candidates/06_passing_L.png",
+      "bbox": [
+        17,
+        27,
+        59,
+        49
+      ],
+      "sha256": "d3ea20771c9c9c5a4c5936f797dfb23367aeda3f16698d35446651dae818f30f",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 7,
+      "phase": "up_L",
+      "file": "art_source/merche_walk_candidates/07_up_L.png",
+      "bbox": [
+        17,
+        27,
+        61,
+        49
+      ],
+      "sha256": "801750e5d69dd49b2cf023faf711d1e0667663f017df43e879fb8d83412ce6d6",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    }
+  ]
+}

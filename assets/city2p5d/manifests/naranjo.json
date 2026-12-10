@@ -1,0 +1,33 @@
+{
+  "id": "city84_naranjo",
+  "label": "Naranjo",
+  "category": "vegetation",
+  "role": "tree",
+  "path": "assets/city2p5d/vegetation/naranjo.webp",
+  "width": 131,
+  "height": 111,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    128,
+    108
+  ],
+  "anchorPixels": [
+    65.0,
+    107.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    725,
+    586,
+    125,
+    105
+  ],
+  "sha256": "2d0752b32bec56143a71ca61bd329e8d7ec60f7deccfb7fb5733df861ac2e64c",
+  "compressedBytes": 20062,
+  "decodedRGBABytes": 58164,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Variante ornamental."
+}

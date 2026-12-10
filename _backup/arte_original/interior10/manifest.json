@@ -1,0 +1,613 @@
+{
+  "pack": "BARNA84_INTERIOR_DETAILS_10",
+  "version": "1.0-candidate",
+  "art_only": true,
+  "reference": "BARNA84_proyecto_v8.0_base.zip",
+  "reference_module": "barna84-proj/js/11-v7-interiores-mundo.js",
+  "reference_module_sha256": "3b410b1fd0dbeb076ce56e03d532f33ef124da0ba76a2cb8c485ccd2275d246a",
+  "projection": "front_elevated_2.5D_fixed",
+  "items": [
+    {
+      "id": "futbolin",
+      "label": "Futbolín",
+      "category": "recreativos",
+      "file": "assets/props/futbolin.webp",
+      "size_px": [
+        340,
+        259
+      ],
+      "bytes": 106002,
+      "sha256": "307992e5428b70ae382db76f527e5bca593af0f4c593767ef062bb92c61fd278",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        38,
+        50,
+        366,
+        297
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        170.0,
+        252
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Mueble nuevo; no asociar a un minijuego sin implementarlo.",
+      "transparent_pixels": 34409,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 612,
+      "protected_source_pixels": 612
+    },
+    {
+      "id": "pinball",
+      "label": "Pinball espacial",
+      "category": "recreativos",
+      "file": "assets/props/pinball.webp",
+      "size_px": [
+        225,
+        325
+      ],
+      "bytes": 83254,
+      "sha256": "6417f69a52bc0bfaca9511d8ba36e46bac8f8a0f7e85c2f640a1fd0a53d23469",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        451,
+        11,
+        664,
+        324
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        112.5,
+        318
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Decoración o futura máquina interactiva; conservar MARCIANOS y las acciones existentes.",
+      "transparent_pixels": 32244,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "tragaperras",
+      "label": "Tragaperras de frutas",
+      "category": "recreativos",
+      "file": "assets/props/tragaperras.webp",
+      "size_px": [
+        215,
+        315
+      ],
+      "bytes": 91274,
+      "sha256": "de68d20c5107137831428bcf7d624bd6d20cfcb75d203d860d9082916728065b",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        808,
+        12,
+        1011,
+        315
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        107.5,
+        308
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": "maq",
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Solo si la acción existente es TRAGAPERRAS.",
+      "transparent_pixels": 19060,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "diana",
+      "label": "Diana de dardos",
+      "category": "recreativos",
+      "file": "assets/props/diana.webp",
+      "size_px": [
+        275,
+        246
+      ],
+      "bytes": 96222,
+      "sha256": "10436f385133036629d9153caa63935bd21d9539e4c04de3922609d2f4460307",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        1137,
+        33,
+        1400,
+        267
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        137.5,
+        123.0
+      ],
+      "anchor_type": "wall_provisional",
+      "base_game_key": "maq",
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Solo DARDOS. El sprite va en pared o soporte; no desplazar el punto de interacción ni cambiar la huella actual.",
+      "transparent_pixels": 11767,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "televisor_crt",
+      "label": "Televisor CRT de madera",
+      "category": "domestico",
+      "file": "assets/props/televisor_crt.webp",
+      "size_px": [
+        288,
+        224
+      ],
+      "bytes": 77640,
+      "sha256": "a4fc742a6668a0fa5e710f3d892c1a46974c963d867725ad57c7622558a3660a",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        56,
+        352,
+        332,
+        564
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        144.0,
+        217
+      ],
+      "anchor_type": "surface_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Colocar sobre un mueble existente; no sustituir la pantalla de cine.",
+      "transparent_pixels": 10774,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "radiocasete",
+      "label": "Radiocasete portátil",
+      "category": "domestico",
+      "file": "assets/props/radiocasete.webp",
+      "size_px": [
+        284,
+        194
+      ],
+      "bytes": 73006,
+      "sha256": "093b9017fb19bb023a792ae2f767cf91a3c1595d480f56227184efd605fca4fd",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        415,
+        364,
+        687,
+        546
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        142.0,
+        187
+      ],
+      "anchor_type": "surface_provisional",
+      "base_game_key": "radio",
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Piso franco y pensión; conservar la gramola del bar.",
+      "transparent_pixels": 12120,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "telefono_rotatorio",
+      "label": "Teléfono de disco",
+      "category": "domestico",
+      "file": "assets/props/telefono_rotatorio.webp",
+      "size_px": [
+        296,
+        190
+      ],
+      "bytes": 65260,
+      "sha256": "36ac960e6a0c97e5d5e0bf6d2baacd1d1662de96565f08b12ed0b6d2e07ae1c1",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        760,
+        366,
+        1044,
+        544
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        148.0,
+        183
+      ],
+      "anchor_type": "surface_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Decoración sobre escritorio o mostrador.",
+      "transparent_pixels": 21158,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "reloj_pared",
+      "label": "Reloj de pared",
+      "category": "domestico",
+      "file": "assets/props/reloj_pared.webp",
+      "size_px": [
+        230,
+        232
+      ],
+      "bytes": 59106,
+      "sha256": "a75976e88ed452c33ef56561599dc7dfc01c0e738f6ec670af32d266bd726974",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        1160,
+        344,
+        1378,
+        564
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        115.0,
+        116.0
+      ],
+      "anchor_type": "wall_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Decoración de pared; hora dibujada fija, no reloj funcional.",
+      "transparent_pixels": 15665,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "lampara_billar",
+      "label": "Lámpara triple de billar",
+      "category": "iluminacion",
+      "file": "assets/props/lampara_billar.webp",
+      "size_px": [
+        312,
+        173
+      ],
+      "bytes": 37468,
+      "sha256": "b08147c476cbb7bc323d5720cad2a2e7192fc0e5fff441a24781c5f80d198ce1",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        46,
+        610,
+        346,
+        771
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        156.0,
+        6
+      ],
+      "anchor_type": "ceiling_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Capa visual de techo; no añade luz dinámica.",
+      "transparent_pixels": 33619,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 480,
+      "protected_source_pixels": 480
+    },
+    {
+      "id": "fluorescente",
+      "label": "Fluorescente de taller",
+      "category": "iluminacion",
+      "file": "assets/props/fluorescente.webp",
+      "size_px": [
+        312,
+        163
+      ],
+      "bytes": 34734,
+      "sha256": "224485cdbcf789b9289e6856688e7f26e35c58ee7a71685a8ff45d740769492a",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        400,
+        599,
+        700,
+        750
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        156.0,
+        6
+      ],
+      "anchor_type": "ceiling_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Capa visual de techo; sin collider.",
+      "transparent_pixels": 29156,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "banco_herramientas",
+      "label": "Banco de herramientas",
+      "category": "taller",
+      "file": "assets/props/banco_herramientas.webp",
+      "size_px": [
+        333,
+        233
+      ],
+      "bytes": 105308,
+      "sha256": "61be4867045d6a1142629d8bee95fa286ac967967ffcf038078d463e9510261d",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        759,
+        585,
+        1080,
+        806
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        166.5,
+        226
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Futuro taller visual; no crea acciones de reparación.",
+      "transparent_pixels": 15932,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "carro_herramientas",
+      "label": "Carro de herramientas",
+      "category": "taller",
+      "file": "assets/props/carro_herramientas.webp",
+      "size_px": [
+        214,
+        220
+      ],
+      "bytes": 58604,
+      "sha256": "aae7b25c788e60024e2811cced473c462824b6cf6a10ac318da70d232cfaa0a9",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        1173,
+        601,
+        1375,
+        809
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        107.0,
+        213
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Mueble independiente.",
+      "transparent_pixels": 10667,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "gato_hidraulico",
+      "label": "Gato hidráulico",
+      "category": "taller",
+      "file": "assets/props/gato_hidraulico.webp",
+      "size_px": [
+        305,
+        255
+      ],
+      "bytes": 47958,
+      "sha256": "97979e4d196e041e6b1dc3cd1fd1d9231d363d867bf063162339a203616d7c27",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        40,
+        830,
+        333,
+        1073
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        152.5,
+        248
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Accesorio estático; no simula elevación.",
+      "transparent_pixels": 54196,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "neumaticos",
+      "label": "Pila de neumáticos",
+      "category": "taller",
+      "file": "assets/props/neumaticos.webp",
+      "size_px": [
+        195,
+        233
+      ],
+      "bytes": 62968,
+      "sha256": "33c57796107d199a1aa970bae411793dd1fc4ec2f5b7f7fb58be59d806115fa8",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        442,
+        841,
+        625,
+        1062
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        97.5,
+        226
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": null,
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Decoración de taller o almacén.",
+      "transparent_pixels": 7899,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "escritorio",
+      "label": "Escritorio con silla",
+      "category": "domestico",
+      "file": "assets/props/escritorio.webp",
+      "size_px": [
+        375,
+        272
+      ],
+      "bytes": 106052,
+      "sha256": "843f9b15748f47cc34de7bcacb9986e360fabf9bdd03a62bb759e9abc785319b",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        716,
+        818,
+        1079,
+        1078
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        187.5,
+        265
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": "mesa",
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Posible variante de la mesa sin acción en comisaria; nunca sustitución global.",
+      "transparent_pixels": 41222,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    },
+    {
+      "id": "planta_monstera",
+      "label": "Monstera en maceta",
+      "category": "domestico",
+      "file": "assets/props/planta_monstera.webp",
+      "size_px": [
+        232,
+        256
+      ],
+      "bytes": 67674,
+      "sha256": "8d8df185da21b8b2327b8286d23de604b21ba6020661c708f9fe2a987ac967b2",
+      "source": "source/props_original.png",
+      "crop_xyxy": [
+        1168,
+        828,
+        1388,
+        1072
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        116.0,
+        249
+      ],
+      "anchor_type": "ground_provisional",
+      "base_game_key": "planta",
+      "world_footprint": null,
+      "collision": "preserve_existing_physical_definition; decorative items require no new collider by default",
+      "note": "Banco y pensión; conservar su rectángulo físico.",
+      "transparent_pixels": 26680,
+      "residual_strong_chroma_outside_protected": 0,
+      "retained_strong_green_pixels": 0,
+      "protected_source_pixels": 0
+    }
+  ],
+  "context_mapping": [
+    {
+      "room": "corrupt_bar",
+      "key": "maq",
+      "label": "TRAGAPERRAS",
+      "asset": "tragaperras"
+    },
+    {
+      "room": "arcade",
+      "key": "maq",
+      "label": "TRAGAPERRAS",
+      "asset": "tragaperras"
+    },
+    {
+      "room": "cabaret",
+      "key": "maq",
+      "label": "TRAGAPERRAS",
+      "asset": "tragaperras"
+    },
+    {
+      "room": "billar",
+      "key": "maq",
+      "label": "DARDOS",
+      "asset": "diana"
+    },
+    {
+      "room": "arcade",
+      "key": "maq",
+      "label": "DARDOS",
+      "asset": "diana"
+    },
+    {
+      "room": "safehouse",
+      "key": "radio",
+      "label": "RADIO",
+      "asset": "radiocasete"
+    },
+    {
+      "room": "pension",
+      "key": "radio",
+      "label": "",
+      "asset": "radiocasete"
+    },
+    {
+      "room": "bank",
+      "key": "planta",
+      "label": "",
+      "asset": "planta_monstera"
+    },
+    {
+      "room": "pension",
+      "key": "planta",
+      "label": "",
+      "asset": "planta_monstera"
+    },
+    {
+      "room": "comisaria",
+      "key": "mesa",
+      "label": "",
+      "asset": "escritorio"
+    }
+  ],
+  "notes": [
+    "Original v8.0 inspected, current Claude branch not supplied.",
+    "All anchors provisional, no runtime integration.",
+    "No replacement of previous packs.",
+    "No new interactive behavior or collider is included."
+  ],
+  "pending": [
+    "cinema_screen",
+    "additional period posters",
+    "side/rear orientations if required",
+    "visual/runtime calibration in current Claude version"
+  ]
+}

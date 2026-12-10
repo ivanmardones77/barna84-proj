@@ -1,0 +1,33 @@
+{
+  "id": "city84_videoclub",
+  "label": "Video club",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/videoclub.webp",
+  "width": 150,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    147,
+    103
+  ],
+  "anchorPixels": [
+    74.5,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1382,
+    232,
+    144,
+    100
+  ],
+  "sha256": "5516ef689525c0118a7cdbfd19a0d6342fe6b6c4d6e8ecef24e25bd43bae02a1",
+  "compressedBytes": 27752,
+  "decodedRGBABytes": 63600,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

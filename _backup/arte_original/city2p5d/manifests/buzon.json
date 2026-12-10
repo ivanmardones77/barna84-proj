@@ -1,0 +1,33 @@
+{
+  "id": "city84_buzon",
+  "label": "Buzon amarillo",
+  "category": "props",
+  "role": "mailbox",
+  "path": "assets/city2p5d/props/buzon.webp",
+  "width": 57,
+  "height": 92,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    54,
+    89
+  ],
+  "anchorPixels": [
+    28.0,
+    88.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    545,
+    490,
+    53,
+    86
+  ],
+  "sha256": "d4e9fe4cccee53fc0c921ae816cdd7675a61b2ea742c1625c7a40679a820aa4e",
+  "compressedBytes": 6904,
+  "decodedRGBABytes": 20976,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Nuevo decorado."
+}

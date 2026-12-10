@@ -1,0 +1,33 @@
+{
+  "id": "city84_banco_madera",
+  "label": "Banco de madera",
+  "category": "props",
+  "role": "bench",
+  "path": "assets/city2p5d/props/banco_madera.webp",
+  "width": 86,
+  "height": 60,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    83,
+    57
+  ],
+  "anchorPixels": [
+    42.5,
+    56.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    879,
+    745,
+    80,
+    54
+  ],
+  "sha256": "996ff33f33a587278e6a1f842bd70c9f1062cfdf36455a35a6e6789686b82693",
+  "compressedBytes": 6196,
+  "decodedRGBABytes": 20640,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Candidato para env_banco."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "city84_senal_parking",
+  "label": "Senal de parking",
+  "category": "props",
+  "role": "sign",
+  "path": "assets/city2p5d/props/senal_parking.webp",
+  "width": 38,
+  "height": 101,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    35,
+    98
+  ],
+  "anchorPixels": [
+    18.5,
+    97.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    925,
+    477,
+    32,
+    95
+  ],
+  "sha256": "8f9f1d6adc73fcc4d5b330a80ff25fb468ce7481f92aa859245474e3526530b6",
+  "compressedBytes": 2890,
+  "decodedRGBABytes": 15352,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Ancla inferior."
+}

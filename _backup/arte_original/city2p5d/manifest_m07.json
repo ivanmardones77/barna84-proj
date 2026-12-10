@@ -1,0 +1,653 @@
+{
+  "schema": "barna84.city-art-pack.v1",
+  "pack": "07",
+  "status": "art_only_not_integrated",
+  "sourceProject": "BARNA84_proyecto_v8.0_base.zip",
+  "sourceProjectSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "camera": "raised fixed-camera illustration, variable angle; not calibrated",
+  "physics": "existing footprints, doors, world coordinates, saves and collision rules remain unchanged",
+  "pending": [
+    "sagrada_familia_1984",
+    "monumento_colon"
+  ],
+  "assets": [
+    {
+      "id": "city84_m07_boqueria",
+      "label": "Mercat de la Boqueria",
+      "category": "landmarks",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/landmarks/m07_boqueria.webp",
+      "width": 207,
+      "height": 162,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        203,
+        158
+      ],
+      "anchorPixels": [
+        103.0,
+        157
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        485,
+        189,
+        691,
+        350
+      ],
+      "sourcePolygon": [
+        [
+          487,
+          210
+        ],
+        [
+          582,
+          190
+        ],
+        [
+          681,
+          222
+        ],
+        [
+          690,
+          336
+        ],
+        [
+          679,
+          348
+        ],
+        [
+          488,
+          348
+        ]
+      ],
+      "sha256": "fc55f07ee24fbf7ebf061af613490c45c86ff9b6afe7e53bec241fe873175632",
+      "compressedBytes": 49990,
+      "decodedRGBABytes": 134136,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Mercado inspirado en la entrada historica; no es una replica arquitectonica. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_estacio_franca",
+      "label": "Estacio de Franca",
+      "category": "landmarks",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/landmarks/m07_estacio_franca.webp",
+      "width": 209,
+      "height": 176,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        205,
+        172
+      ],
+      "anchorPixels": [
+        104.0,
+        171
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        685,
+        180,
+        896,
+        350
+      ],
+      "sourcePolygon": [
+        [
+          685,
+          220
+        ],
+        [
+          758,
+          180
+        ],
+        [
+          791,
+          180
+        ],
+        [
+          893,
+          239
+        ],
+        [
+          896,
+          339
+        ],
+        [
+          875,
+          349
+        ],
+        [
+          694,
+          349
+        ]
+      ],
+      "sha256": "36c296ebcde6297496c9cb29418f450d6be6691bcdf2ceb8f5eb84a1afd14cc9",
+      "compressedBytes": 56262,
+      "decodedRGBABytes": 147136,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Estacion de inspiracion historica; cubierta y fachada interpretadas. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_finca_modernista_cupula",
+      "label": "Finca modernista con cupula",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_finca_modernista_cupula.webp",
+      "width": 189,
+      "height": 183,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        185,
+        179
+      ],
+      "anchorPixels": [
+        94.0,
+        178
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        895,
+        174,
+        1082,
+        349
+      ],
+      "sourcePolygon": [
+        [
+          895,
+          215
+        ],
+        [
+          970,
+          174
+        ],
+        [
+          997,
+          174
+        ],
+        [
+          1076,
+          213
+        ],
+        [
+          1081,
+          336
+        ],
+        [
+          1067,
+          349
+        ],
+        [
+          898,
+          349
+        ]
+      ],
+      "sha256": "7576cd7ff1d62f5ad985dfac481662fde1fe1354ec0bc3d938f105360ea4b7b0",
+      "compressedBytes": 53050,
+      "decodedRGBABytes": 138348,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Edificio modernista imaginado: la cupula no corresponde al Palau real. No asignar al monumento. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_equipamiento_historico",
+      "label": "Equipamiento historico",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_equipamiento_historico.webp",
+      "width": 221,
+      "height": 179,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        217,
+        175
+      ],
+      "anchorPixels": [
+        110.0,
+        174
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        1082,
+        178,
+        1299,
+        350
+      ],
+      "sourcePolygon": [
+        [
+          1082,
+          225
+        ],
+        [
+          1178,
+          178
+        ],
+        [
+          1203,
+          178
+        ],
+        [
+          1297,
+          223
+        ],
+        [
+          1298,
+          344
+        ],
+        [
+          1082,
+          349
+        ]
+      ],
+      "sha256": "21e0b4f588c0e2514cebaf4de187380bf7065fb8b5a4ec7b624461c6a84e1f35",
+      "compressedBytes": 52052,
+      "decodedRGBABytes": 158236,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Equipamiento historico imaginado, no reproduccion de la Universitat de Barcelona. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_eixample",
+      "label": "Finca del Eixample",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_eixample.webp",
+      "width": 203,
+      "height": 158,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        199,
+        154
+      ],
+      "anchorPixels": [
+        101.0,
+        153
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        111,
+        398,
+        311,
+        548
+      ],
+      "sourcePolygon": [
+        [
+          111,
+          444
+        ],
+        [
+          153,
+          410
+        ],
+        [
+          215,
+          398
+        ],
+        [
+          307,
+          410
+        ],
+        [
+          311,
+          536
+        ],
+        [
+          293,
+          548
+        ],
+        [
+          111,
+          548
+        ]
+      ],
+      "sha256": "c78c5f4be7b0455bad0a389dd1dffc94b074a37fa4cb31d7a8d7aafb452b5cce",
+      "compressedBytes": 51930,
+      "decodedRGBABytes": 128296,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Finca modernista de esquina, con vegetacion y base ilustrada. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_ciutat_vella",
+      "label": "Ciutat Vella",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_ciutat_vella.webp",
+      "width": 193,
+      "height": 151,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        189,
+        147
+      ],
+      "anchorPixels": [
+        96.0,
+        146
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        311,
+        399,
+        496,
+        549
+      ],
+      "sourcePolygon": [
+        [
+          311,
+          426
+        ],
+        [
+          367,
+          399
+        ],
+        [
+          431,
+          410
+        ],
+        [
+          489,
+          415
+        ],
+        [
+          495,
+          544
+        ],
+        [
+          311,
+          548
+        ]
+      ],
+      "sha256": "1c1ddeef96551cf2ead3da8d2184b75bcc81db6703a68314058603a4b5d1caf5",
+      "compressedBytes": 45206,
+      "decodedRGBABytes": 116572,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Conjunto de viviendas antiguas con paso bajo arco, decorado no navegable automaticamente. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_poblenou_industrial",
+      "label": "Poblenou industrial",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_poblenou_industrial.webp",
+      "width": 197,
+      "height": 158,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        193,
+        154
+      ],
+      "anchorPixels": [
+        98.0,
+        153
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        498,
+        398,
+        692,
+        548
+      ],
+      "sourcePolygon": [
+        [
+          499,
+          450
+        ],
+        [
+          576,
+          398
+        ],
+        [
+          590,
+          398
+        ],
+        [
+          684,
+          442
+        ],
+        [
+          691,
+          540
+        ],
+        [
+          682,
+          548
+        ],
+        [
+          499,
+          548
+        ]
+      ],
+      "sha256": "0c913b9e6ab90df8b6ca55525331646e91395518e22d94bacc3fb6ef803bc133",
+      "compressedBytes": 37176,
+      "decodedRGBABytes": 124504,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Fabrica textil de ladrillo, chimenea y cubierta; arquitectura industrial generica. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_bellvitge",
+      "label": "Bloques de Bellvitge",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_bellvitge.webp",
+      "width": 213,
+      "height": 156,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        209,
+        152
+      ],
+      "anchorPixels": [
+        106.0,
+        151
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        689,
+        401,
+        894,
+        549
+      ],
+      "sourcePolygon": [
+        [
+          689,
+          426
+        ],
+        [
+          724,
+          402
+        ],
+        [
+          754,
+          401
+        ],
+        [
+          789,
+          414
+        ],
+        [
+          829,
+          406
+        ],
+        [
+          874,
+          410
+        ],
+        [
+          893,
+          532
+        ],
+        [
+          893,
+          548
+        ],
+        [
+          689,
+          548
+        ]
+      ],
+      "sha256": "d55398e6b69fef5cce6e9f6bc0c00a24af8ff0fc6be64bd6d01403604ffefa1f",
+      "compressedBytes": 52736,
+      "decodedRGBABytes": 132912,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Conjunto residencial inspirado en la tipologia del barrio. No identifica una finca real. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_la_mina",
+      "label": "Bloque de La Mina",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_la_mina.webp",
+      "width": 191,
+      "height": 154,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        187,
+        150
+      ],
+      "anchorPixels": [
+        95.0,
+        149
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        899,
+        400,
+        1089,
+        549
+      ],
+      "sourcePolygon": [
+        [
+          899,
+          441
+        ],
+        [
+          911,
+          439
+        ],
+        [
+          927,
+          430
+        ],
+        [
+          927,
+          402
+        ],
+        [
+          934,
+          402
+        ],
+        [
+          934,
+          430
+        ],
+        [
+          1026,
+          405
+        ],
+        [
+          1070,
+          417
+        ],
+        [
+          1084,
+          529
+        ],
+        [
+          1089,
+          544
+        ],
+        [
+          899,
+          548
+        ]
+      ],
+      "sha256": "33250040a50d41d9c8fddd888501b6f65e24cf99e3eddfdd0dc53f3c59adeba1",
+      "compressedBytes": 46936,
+      "decodedRGBABytes": 117656,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Bloque largo de vivienda colectiva, interpretacion artistica. Grafiti inventado. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    },
+    {
+      "id": "city84_m07_parallel_apolo",
+      "label": "Paral·lel / Apolo",
+      "category": "neighborhoods",
+      "role": "decorative_building",
+      "path": "assets/city2p5d/neighborhoods/m07_parallel_apolo.webp",
+      "width": 212,
+      "height": 155,
+      "visibleBoundsLTRB": [
+        4,
+        4,
+        208,
+        151
+      ],
+      "anchorPixels": [
+        105.5,
+        150
+      ],
+      "anchorConvention": "estimated visible base, not physical footprint",
+      "suggestedBuildingIds": [],
+      "source": "concept_a.png",
+      "sourceRectLTRB": [
+        1090,
+        399,
+        1299,
+        549
+      ],
+      "sourcePolygon": [
+        [
+          1090,
+          440
+        ],
+        [
+          1172,
+          399
+        ],
+        [
+          1268,
+          400
+        ],
+        [
+          1295,
+          435
+        ],
+        [
+          1298,
+          546
+        ],
+        [
+          1090,
+          548
+        ]
+      ],
+      "sha256": "79bd52bf783f64c999956a680b42aa7f38e69ae1f63b0ca8020b49065490e696",
+      "compressedBytes": 50624,
+      "decodedRGBABytes": 131440,
+      "status": "candidate_pending_world_calibration",
+      "notes": "Teatro y viviendas de inspiracion Paral·lel; el rotulo no reproduce una marquesina historica exacta. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+    }
+  ]
+}

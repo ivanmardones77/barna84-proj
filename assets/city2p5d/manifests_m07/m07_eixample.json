@@ -1,0 +1,63 @@
+{
+  "id": "city84_m07_eixample",
+  "label": "Finca del Eixample",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_eixample.webp",
+  "width": 203,
+  "height": 158,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    199,
+    154
+  ],
+  "anchorPixels": [
+    101.0,
+    153
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    111,
+    398,
+    311,
+    548
+  ],
+  "sourcePolygon": [
+    [
+      111,
+      444
+    ],
+    [
+      153,
+      410
+    ],
+    [
+      215,
+      398
+    ],
+    [
+      307,
+      410
+    ],
+    [
+      311,
+      536
+    ],
+    [
+      293,
+      548
+    ],
+    [
+      111,
+      548
+    ]
+  ],
+  "sha256": "c78c5f4be7b0455bad0a389dd1dffc94b074a37fa4cb31d7a8d7aafb452b5cce",
+  "compressedBytes": 51930,
+  "decodedRGBABytes": 128296,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Finca modernista de esquina, con vegetacion y base ilustrada. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

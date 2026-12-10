@@ -1,0 +1,557 @@
+{
+  "pack": "BARNA84_CULTURE_11",
+  "version": "1.0-candidate",
+  "art_only": true,
+  "reference": "BARNA84_proyecto_v8.0_base.zip",
+  "reference_module": "barna84-proj/js/11-v7-interiores-mundo.js",
+  "reference_module_sha256": "3b410b1fd0dbeb076ce56e03d532f33ef124da0ba76a2cb8c485ccd2275d246a",
+  "projection": "fixed_elevated_2.5D_and_wall_decals",
+  "items": [
+    {
+      "id": "expositor_vinilos",
+      "label": "Expositor de vinilos",
+      "category": "expositores",
+      "file": "assets/props/expositor_vinilos.webp",
+      "size_px": [
+        322,
+        237
+      ],
+      "bytes": 116582,
+      "sha256": "71eeeedb0c602c3469932a9cd05ec405dbfdca50fa9f286d33504f7f489ed6a0",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        42,
+        45,
+        352,
+        270
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        161.0,
+        230
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "tienda",
+        "market"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Decoración de tienda de discos o compraventa. Conservar interacción existente.",
+      "transparent_pixels": 13921,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "expositor_casetes",
+      "label": "Expositor de casetes",
+      "category": "expositores",
+      "file": "assets/props/expositor_casetes.webp",
+      "size_px": [
+        253,
+        253
+      ],
+      "bytes": 98966,
+      "sha256": "beccba0c66aac5f9a1c97cc2212a9978ca591eba7628e621162373baad5b9852",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        437,
+        25,
+        678,
+        266
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        126.5,
+        246
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "tienda",
+        "market"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Variante visual de expositor; calibrar tamaño y huella.",
+      "transparent_pixels": 11357,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "estanteria_vhs",
+      "label": "Estantería de VHS",
+      "category": "expositores",
+      "file": "assets/props/estanteria_vhs.webp",
+      "size_px": [
+        262,
+        271
+      ],
+      "bytes": 110296,
+      "sha256": "96006499a0e759e69495926e360532d72d88a22bffad0de9926efd29784eb6c2",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        802,
+        17,
+        1052,
+        276
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        131.0,
+        264
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "tienda"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Biblioteca para futuro videoclub; no crea alquileres.",
+      "transparent_pixels": 10412,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "expositor_prensa",
+      "label": "Expositor de prensa",
+      "category": "expositores",
+      "file": "assets/props/expositor_prensa.webp",
+      "size_px": [
+        219,
+        277
+      ],
+      "bytes": 77646,
+      "sha256": "590c93497584d0fa86f1d2e9673bd22cc1238c055620680ab3d9dd1eac70e095",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        1159,
+        20,
+        1366,
+        285
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        109.5,
+        270
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "tienda",
+        "pension"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Prensa ilustrativa de época; no sustituye el quiosco exterior.",
+      "transparent_pixels": 22259,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "expositor_revistas",
+      "label": "Expositor giratorio de revistas",
+      "category": "expositores",
+      "file": "assets/props/expositor_revistas.webp",
+      "size_px": [
+        180,
+        279
+      ],
+      "bytes": 68976,
+      "sha256": "af843be01c142ae48be38c3f617937877e23db13c472b1b4d50a018a986d7099",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        105,
+        296,
+        273,
+        563
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        90.0,
+        272
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "tienda",
+        "market"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Objeto estático. No gira en el juego sin una animación adicional.",
+      "transparent_pixels": 18118,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "perchero_ropa",
+      "label": "Perchero de mercadillo",
+      "category": "mercadillo",
+      "file": "assets/props/perchero_ropa.webp",
+      "size_px": [
+        318,
+        242
+      ],
+      "bytes": 103552,
+      "sha256": "6460de13462645d55d57a2d45e6dd526517a89b2391d405756902919c9801e25",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        396,
+        325,
+        702,
+        555
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        159.0,
+        235
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "market",
+        "mercado"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Ropa de segunda mano; respetar los pasillos y las huellas existentes.",
+      "transparent_pixels": 26254,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "mesa_libros",
+      "label": "Mesa de libros usados",
+      "category": "mercadillo",
+      "file": "assets/props/mesa_libros.webp",
+      "size_px": [
+        337,
+        219
+      ],
+      "bytes": 86754,
+      "sha256": "d22947eff534170a67e8a38444e38a56da3d4376d6990a5bab0f41ebc4d52e15",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        750,
+        337,
+        1075,
+        544
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        168.5,
+        212
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "market",
+        "mercado"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Puesto nuevo propuesto; no sustituye los puestos de comida.",
+      "transparent_pixels": 30554,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "maquina_tabaco",
+      "label": "Máquina de tabaco de época",
+      "category": "mercadillo",
+      "file": "assets/props/maquina_tabaco.webp",
+      "size_px": [
+        209,
+        262
+      ],
+      "bytes": 81648,
+      "sha256": "6c32c0f048b6ef7bce57e3de13f31eaac12b507715aca119d70d88aacde2616d",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        1169,
+        308,
+        1366,
+        558
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        104.5,
+        255
+      ],
+      "anchor_type": "ground_provisional",
+      "suggested_existing_rooms": [
+        "corrupt_bar",
+        "cabaret"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Decoración de época solamente; no añade venta ni interacción.",
+      "transparent_pixels": 8642,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "cartel_cine",
+      "label": "Cartel de cine de acción",
+      "category": "carteles",
+      "file": "assets/props/cartel_cine.webp",
+      "size_px": [
+        223,
+        250
+      ],
+      "bytes": 97742,
+      "sha256": "ffce98c85146dd9d69877a6e71d5320b3b4d6a5277b8093c5ecfb50849404c0b",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        94,
+        585,
+        305,
+        823
+      ],
+      "orientation": "front_wall_decal",
+      "anchor_px": [
+        111.5,
+        125.0
+      ],
+      "anchor_type": "wall_provisional",
+      "suggested_existing_rooms": [
+        "cine"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Ilustración de película ficticia; sin colisión.",
+      "transparent_pixels": 5742,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "cartel_rock",
+      "label": "Cartel de concierto de rock",
+      "category": "carteles",
+      "file": "assets/props/cartel_rock.webp",
+      "size_px": [
+        220,
+        250
+      ],
+      "bytes": 90890,
+      "sha256": "e7c311e69fdee0eadf02206865d53cf687542a51e0914f52f018c1180e354b6f",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        447,
+        585,
+        655,
+        823
+      ],
+      "orientation": "front_wall_decal",
+      "anchor_px": [
+        110.0,
+        125.0
+      ],
+      "anchor_type": "wall_provisional",
+      "suggested_existing_rooms": [
+        "cabaret",
+        "corrupt_bar",
+        "safehouse"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Cartel ilustrativo; sin fecha ni artista atribuidos.",
+      "transparent_pixels": 6539,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "chapa_refresco",
+      "label": "Chapa publicitaria de refresco",
+      "category": "carteles",
+      "file": "assets/props/chapa_refresco.webp",
+      "size_px": [
+        263,
+        210
+      ],
+      "bytes": 93676,
+      "sha256": "11abc36ca4bcff7a4e713f03f6b5cd55ef27e7ff7fd14c5b9f5e2b4aa75fb462",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        779,
+        604,
+        1030,
+        802
+      ],
+      "orientation": "front_wall_decal",
+      "anchor_px": [
+        131.5,
+        105.0
+      ],
+      "anchor_type": "wall_provisional",
+      "suggested_existing_rooms": [
+        "corrupt_bar",
+        "mercado"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Publicidad estilizada, sin interacción.",
+      "transparent_pixels": 6111,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "carteles_arrancados",
+      "label": "Pared con carteles rasgados",
+      "category": "carteles",
+      "file": "assets/props/carteles_arrancados.webp",
+      "size_px": [
+        285,
+        204
+      ],
+      "bytes": 100664,
+      "sha256": "cfe8a74f8e01c89c5af0f86a8b0d09119a47f7735bb307708c024e12c2712829",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        1128,
+        608,
+        1401,
+        800
+      ],
+      "orientation": "front_wall_decal",
+      "anchor_px": [
+        142.5,
+        102.0
+      ],
+      "anchor_type": "wall_provisional",
+      "suggested_existing_rooms": [],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Decal decorativo sobre fachada; sin colisión ni huella nueva.",
+      "transparent_pixels": 6278,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "cinta_vhs",
+      "label": "VHS con caja ilustrada",
+      "category": "coleccionables",
+      "file": "assets/props/cinta_vhs.webp",
+      "size_px": [
+        310,
+        216
+      ],
+      "bytes": 79612,
+      "sha256": "8058d541c548d8d3d577971f2c4719ba3897122f59694cd2f5f235e313b557d5",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        42,
+        860,
+        340,
+        1064
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        155.0,
+        209
+      ],
+      "anchor_type": "surface_provisional",
+      "suggested_existing_rooms": [
+        "safehouse",
+        "market"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Dos piezas dibujadas juntas como un único sprite; sin inventario nuevo.",
+      "transparent_pixels": 25709,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "cinta_casete",
+      "label": "Casete de audio",
+      "category": "coleccionables",
+      "file": "assets/props/cinta_casete.webp",
+      "size_px": [
+        241,
+        164
+      ],
+      "bytes": 58740,
+      "sha256": "62511ed74fdfefa28db55800c9c4c3c7c65e7e75dee54fbe1422fc3a462f6391",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        437,
+        889,
+        666,
+        1041
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        120.5,
+        157
+      ],
+      "anchor_type": "surface_provisional",
+      "suggested_existing_rooms": [
+        "safehouse",
+        "pension"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Objeto pequeño sobre mueble; sin función de reproducción añadida.",
+      "transparent_pixels": 5355,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "disco_vinilo",
+      "label": "Vinilo y funda",
+      "category": "coleccionables",
+      "file": "assets/props/disco_vinilo.webp",
+      "size_px": [
+        297,
+        208
+      ],
+      "bytes": 83190,
+      "sha256": "511aaa1259371095d75aa416ac1202728b605b86140e04552c585da345b577d6",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        755,
+        860,
+        1040,
+        1056
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        148.5,
+        201
+      ],
+      "anchor_type": "surface_provisional",
+      "suggested_existing_rooms": [
+        "safehouse",
+        "market"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Objeto decorativo/coleccionable candidato; no añade recompensa.",
+      "transparent_pixels": 14733,
+      "residual_strong_chroma": 0
+    },
+    {
+      "id": "proyector_cine",
+      "label": "Proyector de cine",
+      "category": "coleccionables",
+      "file": "assets/props/proyector_cine.webp",
+      "size_px": [
+        251,
+        245
+      ],
+      "bytes": 76752,
+      "sha256": "e9bbe511d3f57f41cabc23da83bc74b36d9dd5c77b765a3b1e82521f8355a410",
+      "source": "source/cultura_original.png",
+      "crop_xyxy": [
+        1130,
+        833,
+        1369,
+        1066
+      ],
+      "orientation": "fixed_front_elevated",
+      "anchor_px": [
+        125.5,
+        238
+      ],
+      "anchor_type": "surface_provisional",
+      "suggested_existing_rooms": [
+        "cine"
+      ],
+      "world_footprint": null,
+      "collision": "No automatic collider. Preserve existing physical definitions; new footprints require explicit design.",
+      "note": "Objeto decorativo de cabina; no sustituye pantalla ni acción VER LA PELÍCULA.",
+      "transparent_pixels": 23515,
+      "residual_strong_chroma": 0
+    }
+  ],
+  "notes": [
+    "Original v8.0 inspected; current Claude branch not provided.",
+    "Suggested room IDs exist in v8.0; placement, actions and colliders not implemented.",
+    "No replacement of previous packs.",
+    "No additional gameplay, inventory or dynamic lighting.",
+    "Period-inspired illustrations, not historically verified reproductions."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "art_source/crew_portraits_v831.png",
+  "source_sha256": "e63e7b401f36198c85de27fc780dc0398105880bc0b2af0cfff46623ef52bdc2",
+  "portraits": {
+    "angel": {
+      "path": "assets/characters/angel_portrait.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crop": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "sha256": "5f4f032579481a7961e303d2d1e260fbafa4d4412fffa3bef48b7eaeb5d00ef1",
+      "old_bytes": 88686,
+      "new_bytes": 81870
+    },
+    "merche": {
+      "path": "assets/characters/merche_portrait.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crop": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "sha256": "3fe702db0596a5cb270357366b44c02181c3d4aff2c62610c3a45672d7d30ce9",
+      "old_bytes": 94970,
+      "new_bytes": 80460
+    },
+    "toni": {
+      "path": "assets/characters/toni_portrait.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crop": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "sha256": "3fd0099214252b7468dc8fe4dc26d373a9e99e84f6e8ff6c99f8853859ba4099",
+      "old_bytes": 88490,
+      "new_bytes": 74326
+    },
+    "paco": {
+      "path": "assets/characters/paco_portrait.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "crop": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "sha256": "3a73b2cba8e9915940e82ce3a8a9bf44e8dd6a75e64ccbec031879cc30ae97bb",
+      "old_bytes": 86328,
+      "new_bytes": 72870
+    }
+  }
+}

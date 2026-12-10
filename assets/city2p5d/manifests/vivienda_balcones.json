@@ -1,0 +1,33 @@
+{
+  "id": "city84_vivienda_balcones",
+  "label": "Vivienda con balcones",
+  "category": "buildings",
+  "role": "residential",
+  "path": "assets/city2p5d/buildings/vivienda_balcones.webp",
+  "width": 233,
+  "height": 288,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    230,
+    285
+  ],
+  "anchorPixels": [
+    116.0,
+    284.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    543,
+    11,
+    231,
+    282
+  ],
+  "sha256": "91939ac26fe4623d5fd36ff6a247bb52a01a6e6386dd553a049213cac9d588ac",
+  "compressedBytes": 115418,
+  "decodedRGBABytes": 268416,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Balcones y senyera; variante de casco antiguo."
+}

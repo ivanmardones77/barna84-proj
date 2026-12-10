@@ -1,0 +1,33 @@
+{
+  "id": "city84_vivienda_esquina",
+  "label": "Finca de esquina",
+  "category": "buildings",
+  "role": "residential",
+  "path": "assets/city2p5d/buildings/vivienda_esquina.webp",
+  "width": 243,
+  "height": 294,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    240,
+    291
+  ],
+  "anchorPixels": [
+    121.0,
+    290.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    780,
+    7,
+    240,
+    288
+  ],
+  "sha256": "aedc3536a3165bc418eea575429963a76d43b90e9f5553a5d29117d55705e962",
+  "compressedBytes": 115390,
+  "decodedRGBABytes": 285768,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Esquina con balcones curvos. Huella requiere calibracion."
+}

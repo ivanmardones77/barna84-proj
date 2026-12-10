@@ -1,0 +1,232 @@
+{
+  "id": "toni",
+  "master": "assets/characters/toni_idle.webp",
+  "master_sha256": "e4bdfb98f900aa6878c2ada09f2a6f5b6b803461ec9fca9578a7556318173de4",
+  "cell": [
+    76,
+    76
+  ],
+  "pivot": [
+    38,
+    38
+  ],
+  "direction": "head-left; feet-right; same convention as Angel",
+  "method": "derived raster, not new independent drawings",
+  "review": "visual contact sheet inspected: alternating silhouettes, no obvious detached limbs; physical contact and game playback unverified; pending user approval",
+  "calibration": {
+    "hip": 43,
+    "shoulder": 29,
+    "stride": 5,
+    "arm": 4,
+    "legL": [
+      [
+        43,
+        28
+      ],
+      [
+        74,
+        28
+      ],
+      [
+        74,
+        37
+      ],
+      [
+        43,
+        37
+      ]
+    ],
+    "legR": [
+      [
+        43,
+        38
+      ],
+      [
+        74,
+        38
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        43,
+        47
+      ]
+    ],
+    "armL": [
+      [
+        27,
+        0
+      ],
+      [
+        74,
+        0
+      ],
+      [
+        74,
+        27
+      ],
+      [
+        44,
+        29
+      ],
+      [
+        36,
+        32
+      ],
+      [
+        27,
+        29
+      ]
+    ],
+    "armR": [
+      [
+        27,
+        46
+      ],
+      [
+        36,
+        44
+      ],
+      [
+        44,
+        47
+      ],
+      [
+        74,
+        49
+      ],
+      [
+        74,
+        75
+      ],
+      [
+        27,
+        75
+      ]
+    ]
+  },
+  "frames": [
+    {
+      "index": 0,
+      "phase": "contact_R",
+      "file": "art_source/toni_walk_candidates/00_contact_R.png",
+      "bbox": [
+        15,
+        22,
+        65,
+        53
+      ],
+      "sha256": "e92126f2843caf7aac33dc33229d46aa8f0b8277aaea69a4530acca27e9fd02b",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 1,
+      "phase": "down_R",
+      "file": "art_source/toni_walk_candidates/01_down_R.png",
+      "bbox": [
+        15,
+        22,
+        63,
+        53
+      ],
+      "sha256": "5015645f043b214bfddfa8993643fcee94b28f91a6dcf84c391a6b3c22e77f76",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 2,
+      "phase": "passing_R",
+      "file": "art_source/toni_walk_candidates/02_passing_R.png",
+      "bbox": [
+        15,
+        22,
+        60,
+        53
+      ],
+      "sha256": "88c262b39acacaef42c1fe05b28f7ac99f766417aaf705473fd855e91368cebe",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 3,
+      "phase": "up_R",
+      "file": "art_source/toni_walk_candidates/03_up_R.png",
+      "bbox": [
+        15,
+        22,
+        63,
+        53
+      ],
+      "sha256": "a4f12fd10156846b7e62ba2390f555d3f94dee1864ed667f97f186f7f5d22a96",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 4,
+      "phase": "contact_L",
+      "file": "art_source/toni_walk_candidates/04_contact_L.png",
+      "bbox": [
+        15,
+        22,
+        65,
+        53
+      ],
+      "sha256": "0ec8c10637c5b860a5cddcb9868808411dc7f07102bb5591191a59d6564d9154",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 5,
+      "phase": "down_L",
+      "file": "art_source/toni_walk_candidates/05_down_L.png",
+      "bbox": [
+        15,
+        22,
+        63,
+        53
+      ],
+      "sha256": "339138f57372bc0674fa689e6f47e763d87cad0b383891a1fa30ff2618b86ae5",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 6,
+      "phase": "passing_L",
+      "file": "art_source/toni_walk_candidates/06_passing_L.png",
+      "bbox": [
+        15,
+        22,
+        60,
+        53
+      ],
+      "sha256": "aed2215d653307331c21032998f940e86beff7f6fd955010bec6ac587cfb7beb",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    },
+    {
+      "index": 7,
+      "phase": "up_L",
+      "file": "art_source/toni_walk_candidates/07_up_L.png",
+      "bbox": [
+        15,
+        22,
+        63,
+        53
+      ],
+      "sha256": "245dfe943255a345a5e33a422fc0b76794da0d03e8e99a807290867a2abced86",
+      "status": "candidate",
+      "method": "derived raster",
+      "physical_contact": "unverified from cenital projection"
+    }
+  ]
+}

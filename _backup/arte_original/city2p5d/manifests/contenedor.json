@@ -1,0 +1,33 @@
+{
+  "id": "city84_contenedor",
+  "label": "Contenedor verde",
+  "category": "props",
+  "role": "bin",
+  "path": "assets/city2p5d/props/contenedor.webp",
+  "width": 95,
+  "height": 74,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    92,
+    71
+  ],
+  "anchorPixels": [
+    47.0,
+    70.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1431,
+    513,
+    89,
+    68
+  ],
+  "sha256": "aea9482ab606827aa05ef2e18816eb88be485b80d3823a307e977a3a4a9d86c8",
+  "compressedBytes": 10196,
+  "decodedRGBABytes": 28120,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Candidato para env_contenedor."
+}

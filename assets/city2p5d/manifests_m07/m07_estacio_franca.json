@@ -1,0 +1,63 @@
+{
+  "id": "city84_m07_estacio_franca",
+  "label": "Estacio de Franca",
+  "category": "landmarks",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/landmarks/m07_estacio_franca.webp",
+  "width": 209,
+  "height": 176,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    205,
+    172
+  ],
+  "anchorPixels": [
+    104.0,
+    171
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    685,
+    180,
+    896,
+    350
+  ],
+  "sourcePolygon": [
+    [
+      685,
+      220
+    ],
+    [
+      758,
+      180
+    ],
+    [
+      791,
+      180
+    ],
+    [
+      893,
+      239
+    ],
+    [
+      896,
+      339
+    ],
+    [
+      875,
+      349
+    ],
+    [
+      694,
+      349
+    ]
+  ],
+  "sha256": "36c296ebcde6297496c9cb29418f450d6be6691bcdf2ceb8f5eb84a1afd14cc9",
+  "compressedBytes": 56262,
+  "decodedRGBABytes": 147136,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Estacion de inspiracion historica; cubierta y fachada interpretadas. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

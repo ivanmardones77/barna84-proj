@@ -1,0 +1,35 @@
+{
+  "id": "city84_fabrica_textil",
+  "label": "Fabrica de ladrillo",
+  "category": "buildings",
+  "role": "industrial",
+  "path": "assets/city2p5d/buildings/fabrica_textil.webp",
+  "width": 318,
+  "height": 189,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    315,
+    186
+  ],
+  "anchorPixels": [
+    158.5,
+    185.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [
+    "nave_contrabando"
+  ],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    597,
+    487,
+    322,
+    183
+  ],
+  "sha256": "fea61a63f37e197712443a7f0200d4b933ad86827008d1156bc6d51c520201b0",
+  "compressedBytes": 81768,
+  "decodedRGBABytes": 240408,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Chimenea incluida; conservar huella industrial independiente de la altura."
+}

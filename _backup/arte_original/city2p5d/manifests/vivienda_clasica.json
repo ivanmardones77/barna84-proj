@@ -1,0 +1,33 @@
+{
+  "id": "city84_vivienda_clasica",
+  "label": "Vivienda de piedra",
+  "category": "buildings",
+  "role": "residential",
+  "path": "assets/city2p5d/buildings/vivienda_clasica.webp",
+  "width": 257,
+  "height": 304,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    254,
+    301
+  ],
+  "anchorPixels": [
+    128.0,
+    300.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    282,
+    8,
+    251,
+    298
+  ],
+  "sha256": "99ec63c06a57c7ac31c676d643a0b777b0116bfcc3b3e50ca69da60d548cf1ad",
+  "compressedBytes": 127244,
+  "decodedRGBABytes": 312512,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Edificio alto de barrio antiguo; incluye pequena vegetacion junto a la base."
+}

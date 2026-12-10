@@ -1,0 +1,33 @@
+{
+  "id": "city84_marquesina",
+  "label": "Marquesina de autobus",
+  "category": "props",
+  "role": "bus_stop",
+  "path": "assets/city2p5d/props/marquesina.webp",
+  "width": 138,
+  "height": 99,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    135,
+    96
+  ],
+  "anchorPixels": [
+    68.5,
+    95.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    615,
+    485,
+    132,
+    93
+  ],
+  "sha256": "e7f83722b2b7aa398d0c0202f48e21e01d0102aebd7279a09937d5feea64409a",
+  "compressedBytes": 19418,
+  "decodedRGBABytes": 54648,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Con banco integrado."
+}

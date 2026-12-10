@@ -1,0 +1,33 @@
+{
+  "id": "city84_recambios",
+  "label": "Tienda de recambios",
+  "category": "storefronts",
+  "role": "shop",
+  "path": "assets/city2p5d/storefronts/recambios.webp",
+  "width": 133,
+  "height": 106,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    130,
+    103
+  ],
+  "anchorPixels": [
+    66.0,
+    102.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1247,
+    232,
+    127,
+    100
+  ],
+  "sha256": "3f7cf3723bb39ec9e777c7f875968e72aa1a664b716f7ce6ee9fddc4dc270b11",
+  "compressedBytes": 23490,
+  "decodedRGBABytes": 56392,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Modulo visual de fachada."
+}

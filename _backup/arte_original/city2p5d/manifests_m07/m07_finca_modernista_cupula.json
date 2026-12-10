@@ -1,0 +1,63 @@
+{
+  "id": "city84_m07_finca_modernista_cupula",
+  "label": "Finca modernista con cupula",
+  "category": "neighborhoods",
+  "role": "decorative_building",
+  "path": "assets/city2p5d/neighborhoods/m07_finca_modernista_cupula.webp",
+  "width": 189,
+  "height": 183,
+  "visibleBoundsLTRB": [
+    4,
+    4,
+    185,
+    179
+  ],
+  "anchorPixels": [
+    94.0,
+    178
+  ],
+  "anchorConvention": "estimated visible base, not physical footprint",
+  "suggestedBuildingIds": [],
+  "source": "concept_a.png",
+  "sourceRectLTRB": [
+    895,
+    174,
+    1082,
+    349
+  ],
+  "sourcePolygon": [
+    [
+      895,
+      215
+    ],
+    [
+      970,
+      174
+    ],
+    [
+      997,
+      174
+    ],
+    [
+      1076,
+      213
+    ],
+    [
+      1081,
+      336
+    ],
+    [
+      1067,
+      349
+    ],
+    [
+      898,
+      349
+    ]
+  ],
+  "sha256": "7576cd7ff1d62f5ad985dfac481662fde1fe1354ec0bc3d938f105360ea4b7b0",
+  "compressedBytes": 53050,
+  "decodedRGBABytes": 138348,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Edificio modernista imaginado: la cupula no corresponde al Palau real. No asignar al monumento. Recorte de lamina: base parcialmente truncada, revisar borde y anclaje."
+}

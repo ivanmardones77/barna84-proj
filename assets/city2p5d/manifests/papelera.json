@@ -1,0 +1,33 @@
+{
+  "id": "city84_papelera",
+  "label": "Papelera",
+  "category": "props",
+  "role": "bin",
+  "path": "assets/city2p5d/props/papelera.webp",
+  "width": 40,
+  "height": 59,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    37,
+    56
+  ],
+  "anchorPixels": [
+    19.5,
+    55.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_b.png",
+  "sourceRectXYWH": [
+    1378,
+    527,
+    35,
+    53
+  ],
+  "sha256": "cbfdd1ce639bd3ced92dca7bb347ab7edbf0dd8b80cafa4a1f20af677d37eec8",
+  "compressedBytes": 3412,
+  "decodedRGBABytes": 9440,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Nuevo decorado."
+}

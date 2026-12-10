@@ -1,0 +1,33 @@
+{
+  "id": "city84_vivienda_tribunas",
+  "label": "Finca con tribunas",
+  "category": "buildings",
+  "role": "residential",
+  "path": "assets/city2p5d/buildings/vivienda_tribunas.webp",
+  "width": 237,
+  "height": 296,
+  "visibleBoundsLTRB": [
+    3,
+    3,
+    234,
+    293
+  ],
+  "anchorPixels": [
+    118.0,
+    292.0
+  ],
+  "anchorConvention": "provisional center of visible front/ground base; x right, y down; not collision footprint",
+  "suggestedBuildingIds": [],
+  "source": "city_catalogue_a.png",
+  "sourceRectXYWH": [
+    1034,
+    16,
+    231,
+    290
+  ],
+  "sha256": "245afd6b2347c51e8c2f588498e77fcff5438a24268745b9e434b9933474b664",
+  "compressedBytes": 110954,
+  "decodedRGBABytes": 280608,
+  "status": "candidate_pending_world_calibration",
+  "notes": "Fachada redondeada y tribunas acristaladas; no es replica de una finca concreta."
+}

@@ -4,6 +4,7 @@
     lazyImages(V6I, V6I_SRC);
     V6I.vargas.lw = 64; V6I.vargas.lh = 30; V6I.patrulla.lw = 66; V6I.patrulla.lh = 42;
     const v6bill = (ctx, key, x, y, flip, bob, hh = 38) => {
+      if (!bob && (key === 'rubio' || key === 'toni' || key === 'mudo' || key === 'soplon') && CharArt.drawStory(ctx, key, x, y)) return;
       const im = V6I[key], ww = hh * im.naturalWidth / im.naturalHeight;
       ctx.save(); ctx.translate(x, y + (bob || 0)); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, hh * 0.36, ww * 0.34, 3.5, 0, 0, 7); ctx.fill();
       if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -ww / 2, -hh * 0.64, ww, hh); ctx.restore();

@@ -98,3 +98,15 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Playa (con #ciudad25d): chiringuitos = bar con terraza 2.5D del pack 08 (nombre, puerta y acción igual); paseo marítimo con losa de piedra; sombrillas 2.5D dibujadas por código con el color de cada una, toalla y sombra; barca de pesca con volumen.
 - Tranvía del paseo (con #ciudad25d): 2.5D dibujado por código, techo con pantógrafo y cara frontal (BARCELONETA) o trasera (TMB) según el sentido; paradas con poste y placa en pie.
 - Pack 13C (con #ciudad25d): Ángel, Merche, Toni y Paco en 2.5D, 8 direcciones sin rotar el cuerpo; reposo, andar, correr (por encima de 100 px/s) y golpe (sigue al enfriamiento del ataque). Celda 96x128 dibujada a 0,5. Se carga solo el personaje en uso. assets/characters25. El arma va en la mano, detrás del cuerpo mirando al norte. Los peatones siguen con el arte anterior (el pack no trae NPC).
+
+## Packs 14–20 (con #ciudad25d salvo donde se dice)
+- Pack 14: peatones 2.5D en 8 direcciones (misma fila que el atlas antiguo; la abuela sin bolso sigue con el dibujo anterior). assets/npc25d. Cada atlas se carga al ver a ese peatón.
+- Pack 15A: retratos nuevos de El Rubio, La Toñi, El Mudo, El Soplón y Vargas (siempre); retrato del mancebo en el mostrador de la farmacia. Los antiguos en _backup/pre-packs14-20/assets.
+- Pack 15B: cuerpos de historia mirando al SE para El Rubio, La Toñi, El Mudo y El Soplón cuando están quietos; Vargas de pie junto a su mesa del Bar El Chato; el mancebo junto al mostrador. assets/story25d.
+- Pack 16: pensión, empeños, desguace, lonja, nave del contrabando y aduana con su edificio.
+- Pack 17: Los Chungos, Cine Avenida, Sagrat Cor, parque de atracciones, mirador y los tres chiringuitos. Edificios nuevos (siempre en 2.5D): Sagrada Família en obras (franja norte, 1260,22) y Monument a Colom (puerto, 2305,3590).
+- Pack 07 reubicado: Bellvitge en la Farmacia Bellvitge, Poblenou en El Trastero, equipamiento histórico en el Banco Industrial. Pack 05: mercat en el Mercat del Sud. Farmacia del Raval, Piso Franco y Els Encants (videoclub) compuestos con fincas.
+- Pack 18: arena seca y húmeda, agua somera/profunda y espuma de 4 fases (sin gradientes ni trazos por fotograma), pesquero, grúas, contenedores de 6 colores, sombrillas con tumbona (rojas, amarillas y azules sin toalla), casetas, lanchas, redes y espigones.
+- Pack 19: pino piñonero, pino carrasco y encina en el monte (mismo sitio y colisión), rocas, romero, torres eléctricas, guardarraíles y muros de piedra; arcén de grava y dos caminos de tierra decorativos (al mirador y a una torre).
+- Pack 20: solar en los descampados, hormigón en el puerto, vía de las grúas con balasto (y=3790) y apartadero junto a Colón, dos vagones, chatarra junto al desguace, vallas de obra en la Sagrada Família. Franja industrial del norte (siempre en 2.5D): Fàbrica del Besòs con chimenea, Magatzem y Subestació con depósito.
+- Todo el arte nuevo se recomprimió (10,9 MB → 5,4 MB). Originales en _backup/arte_original/packs14-20. Código anterior en _backup/pre-packs14-20.

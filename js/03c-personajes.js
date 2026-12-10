@@ -49,11 +49,7 @@
         const cyc = run ? 72 : 46;
         o._st25 = moving ? ((o._st25 || 0) + dist) % cyc : 0;
         // dirección con histéresis (no tiembla en las diagonales)
-        const ang = Number.isFinite(o.angle) ? o.angle : 0, t = ((ang / (Math.PI / 4)) % 8 + 8) % 8;
-        let d = o._d25;
-        if (d === undefined) d = Math.round(t) % 8;
-        else { const df = ((t - d + 4) % 8 + 8) % 8 - 4; if (Math.abs(df) > 0.63) d = Math.round(t) % 8; }
-        o._d25 = d;
+        const ang = Number.isFinite(o.angle) ? o.angle : 0, d = this.dir8(o);
         // golpe: el clip de combate sigue al enfriamiento del ataque (solo visual)
         const cd = o.attackCd || 0; if (cd > (o._cdp25 || 0) + 0.01) o._cd025 = cd; o._cdp25 = cd;
         let im = a.idle, col = 0;
@@ -93,9 +89,43 @@
           row = o._nr;
         }
         const col = moving ? 1 + ((((o.walkPhase || 0) * 1.528) | 0) & 3) : 0, h = this.SIZE / 2;
+        if (row < 16 && this.drawNPC25(ctx, o, row, col)) return true;
         ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(this.smoothAngle(o));
         ctx.drawImage(this.npc, col * this.CELL, row * this.CELL, this.CELL, this.CELL, -h, -h, this.SIZE, this.SIZE);
         ctx.restore(); return true;
+      },
+      // ===== Pack 14: peatones 2.5D (misma fila que el atlas antiguo), solo con #ciudad25d =====
+      // Atlas 320x768: 5 columnas (0 quieto, 1-4 paso) x 8 direcciones; celda 64x96, pie (32,84). Cada atlas se pide al verlo por primera vez.
+      NPC25: ['abuela', 'obrero', 'joven', 'vecino', 'nacional_1', 'nacional_2', 'urbana_1', 'urbana_2', 'rival_rojo', 'rival_negro', 'rival_cuadros', 'rival_vaquero', 'mecanico', 'vecina', 'comerciante', 'quinqui_joven'],
+      npc25: [],
+      dir8(o) {
+        const ang = Number.isFinite(o.angle) ? o.angle : 0, t = ((ang / (Math.PI / 4)) % 8 + 8) % 8;
+        let d = o._d25;
+        if (d === undefined) d = Math.round(t) % 8;
+        else { const df = ((t - d + 4) % 8 + 8) % 8 - 4; if (Math.abs(df) > 0.63) d = Math.round(t) % 8; }
+        return (o._d25 = d);
+      },
+      drawNPC25(ctx, o, row, col) {
+        if (typeof City25 === 'undefined' || !City25.on) return false;
+        let im = this.npc25[row];
+        if (!im) im = this.npc25[row] = this.load(`assets/npc25d/${this.NPC25[row]}_8dir.webp`);
+        if (!this.ok(im)) return false;
+        const S = 0.52, d = this.dir8(o);
+        ctx.drawImage(im, col * 64, d * 96, 64, 96, o.x - 32 * S, o.y + 5 - 84 * S, 64 * S, 96 * S);
+        return true;
+      },
+      // ===== Pack 15B: personajes de historia, una pose quieta mirando al sureste (64x96, pie 32,84) =====
+      // Solo quietos y con #ciudad25d; si se mueven o miran a otro lado se usa el dibujo anterior.
+      story: {},
+      drawStory(ctx, key, x, y) {
+        if (typeof City25 === 'undefined' || !City25.on) return false;
+        let im = this.story[key];
+        if (!im) im = this.story[key] = this.load(`assets/story25d/story_${key}_idle_SE.webp`);
+        if (!this.ok(im)) return false;
+        const S = 0.52;
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 5, 10, 4, 0, 0, 7); ctx.fill();
+        ctx.drawImage(im, x - 32 * S, y + 5 - 84 * S, 64 * S, 96 * S);
+        return true;
       },
       crewIdOf(charIdx) { const p = PROTAGONISTS[charIdx]; return p ? p.id : 'angel'; }
     };

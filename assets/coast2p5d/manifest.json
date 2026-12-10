@@ -1,0 +1,663 @@
+{
+  "schema": "barna84.coast-art-pack.v1",
+  "pack": "18",
+  "status": "art_only_not_integrated",
+  "sourceProject": "BARNA84_proyecto_v8.0_base.zip",
+  "sourceProjectSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "sourceModules": [
+    "barna84-proj/js/03-config.js",
+    "barna84-proj/js/05-game.js",
+    "barna84-proj/js/11-v7-interiores-mundo.js"
+  ],
+  "camera": "fixed elevated 2.5D; approximate",
+  "physicalGeometry": "Keep existing shoreX, terrainMul, world bounds, collision, doors and current Claude version.",
+  "assets": [
+    {
+      "id": "p18_pesquero",
+      "label": "Pesquero de madera",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_pesquero.webp",
+      "width": 396,
+      "height": 366,
+      "compressedBytes": 170502,
+      "decodedRGBABytes": 579744,
+      "sha256": "96f07cec718d702a59968acaf10e21a16d6e8b86bfd6fc1c6aa004bd9c64b425",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        198.0,
+        331.68
+      ],
+      "anchorConvention": "waterline_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        30,
+        53,
+        422,
+        414
+      ],
+      "baseV80Reference": "renderExterior boat at x=3930 y=900; current bobbing offset",
+      "notes": "Existing stylized boat at (3930,900) in renderExterior. One static orientation; not a steerable boat.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        390,
+        360
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_lancha",
+      "label": "Lancha de recreo",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_lancha.webp",
+      "width": 332,
+      "height": 169,
+      "compressedBytes": 74492,
+      "decodedRGBABytes": 224432,
+      "sha256": "acf577782929618e2d195c284a4837fd2f2c0655e53a00613142aeba6871cb44",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        147.3
+      ],
+      "anchorConvention": "waterline_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        486,
+        212,
+        850,
+        391
+      ],
+      "baseV80Reference": null,
+      "notes": "New decorative candidate; no navigation or collisions.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        163
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_grua",
+      "label": "Grúa de celosía",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_grua.webp",
+      "width": 333,
+      "height": 396,
+      "compressedBytes": 141078,
+      "decodedRGBABytes": 527472,
+      "sha256": "895d0a5c2dfbbf41f47365ecbd2f33ced069b4a24ab58ebddf72031cf2a01360",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        214.65,
+        382.32
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        936,
+        25,
+        1271,
+        426
+      ],
+      "baseV80Reference": "assets/v7/grua.webp; positions (1190,3755),(2010,3755),(560,3755)",
+      "notes": "Candidate replacement for V7I.grua. Existing crane positions remain unchanged.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        327,
+        390
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_rojo",
+      "label": "Contenedor rojo oxidado",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_rojo.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 115284,
+      "decodedRGBABytes": 324032,
+      "sha256": "85ed9b239904a6e58ef5d5969d68fda2e426d4d69dd18733f9d6806535a216b0",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        1372,
+        158,
+        1735,
+        421
+      ],
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Candidate for existing cont0..5 overlay family. Preserve original physical rectangles.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_redes",
+      "label": "Redes y cajas de pesca",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_redes.webp",
+      "width": 332,
+      "height": 215,
+      "compressedBytes": 120850,
+      "decodedRGBABytes": 285520,
+      "sha256": "7f2076c5c46b5dbc35d0d35c2e229fc55e0e14f4bee618d13a6ebff1fd730716",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        208
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        25,
+        557,
+        408,
+        800
+      ],
+      "baseV80Reference": null,
+      "notes": "New decorative candidate, near fish market or dock.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        209
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_caseta",
+      "label": "Caseta de playa",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_caseta.webp",
+      "width": 266,
+      "height": 332,
+      "compressedBytes": 119104,
+      "decodedRGBABytes": 353248,
+      "sha256": "8b74cc58928f0aa70cbb98e0f3ae74f46d9c8e063bb83dbe276cf193a0e4e643",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        133.0,
+        325
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        529,
+        480,
+        810,
+        834
+      ],
+      "baseV80Reference": null,
+      "notes": "New decorative candidate; does not create an interior.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        260,
+        326
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_sombrilla_roja",
+      "label": "Sombrilla y tumbona roja",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_sombrilla_roja.webp",
+      "width": 313,
+      "height": 332,
+      "compressedBytes": 97088,
+      "decodedRGBABytes": 415664,
+      "sha256": "827558f457088a49d389b22071d6242f10b5bd42316a2b63061949a7593b460d",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        171.55,
+        325
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        911,
+        487,
+        1252,
+        849
+      ],
+      "baseV80Reference": "env_parasol / umbrellas; optional new visual, not drop-in",
+      "notes": "Composite prop with chair; not a direct drop-in for env_parasol.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        307,
+        326
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_espigon",
+      "label": "Rocas de espigón",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_espigon.webp",
+      "width": 332,
+      "height": 214,
+      "compressedBytes": 99422,
+      "decodedRGBABytes": 284192,
+      "sha256": "f1b7b7db92568610bf4b30e046576a6b873d87f76b07db6afe419a74a931436d",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        207
+      ],
+      "anchorConvention": "ground_center",
+      "source": "source/port_beach_master.png",
+      "sourceCropLTRB": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        1339,
+        552,
+        1759,
+        817
+      ],
+      "baseV80Reference": null,
+      "notes": "Decorative rock cluster. No change to shoreline collision or navigability.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        208
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_azul",
+      "label": "Contenedor azul",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_azul.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 107686,
+      "decodedRGBABytes": 324032,
+      "sha256": "dfbec4e7b1a8b24e50356968a69dc7613c13668486ff4d5d42ee1c22c8d7f17a",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_contenedor_rojo",
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_verde",
+      "label": "Contenedor verde",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_verde.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 109914,
+      "decodedRGBABytes": 324032,
+      "sha256": "e324a29234ba1d5b5fd034cb30da867435bac5ee9f7a98d3e97fbb423662419e",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_contenedor_rojo",
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_ocre",
+      "label": "Contenedor ocre",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_ocre.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 102302,
+      "decodedRGBABytes": 324032,
+      "sha256": "3b729dc02bac112c34e28a35a2aa676fcc99decf146a4af62cbd541661b25e6c",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_contenedor_rojo",
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_violeta",
+      "label": "Contenedor violeta",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_violeta.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 107412,
+      "decodedRGBABytes": 324032,
+      "sha256": "427cb3a952139189670e11baa39f08b8aa864b265a65724231c14248f6f4bbe3",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_contenedor_rojo",
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_contenedor_turquesa",
+      "label": "Contenedor turquesa",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_contenedor_turquesa.webp",
+      "width": 332,
+      "height": 244,
+      "compressedBytes": 104432,
+      "decodedRGBABytes": 324032,
+      "sha256": "2fcaf6c084cd6fab72ac7ae35cc22e706772b55c3cb0168fb2dceaae2c07f384",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        166.0,
+        237
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_contenedor_rojo",
+      "baseV80Reference": "assets/v7/cont0..5.webp; building IDs cont_*",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        238
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_sombrilla_azul",
+      "label": "Sombrilla y tumbona azul",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_sombrilla_azul.webp",
+      "width": 313,
+      "height": 332,
+      "compressedBytes": 95664,
+      "decodedRGBABytes": 415664,
+      "sha256": "14b834d248ebe10e100f6b3d6f441d9af71d23352fdb4e72fee8e67dfca7fe0c",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        171.55,
+        325
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_sombrilla_roja",
+      "baseV80Reference": "env_parasol / umbrellas; optional new visual, not drop-in",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        307,
+        326
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_sombrilla_amarilla",
+      "label": "Sombrilla y tumbona amarilla",
+      "category": "props",
+      "path": "assets/coast2p5d/props/p18_sombrilla_amarilla.webp",
+      "width": 313,
+      "height": 332,
+      "compressedBytes": 94180,
+      "decodedRGBABytes": 415664,
+      "sha256": "20dc8477a1814a0093eba1e8e6d88b7aae8b0ce9ef42f8bf406fbe29d4ce00ca",
+      "status": "candidate_pending_in_game_calibration",
+      "anchorPixels": [
+        171.55,
+        325
+      ],
+      "anchorConvention": "ground_center",
+      "source": "derived_palette_variant_of_p18_sombrilla_roja",
+      "baseV80Reference": "env_parasol / umbrellas; optional new visual, not drop-in",
+      "notes": "Recoloración local selectiva; misma geometría y transparencia. No es un dibujo independiente.",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        307,
+        326
+      ],
+      "transparentMarginPx": 6
+    },
+    {
+      "id": "p18_arena_seca",
+      "label": "Arena seca",
+      "category": "materials",
+      "path": "assets/coast2p5d/materials/p18_arena_seca.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 31062,
+      "decodedRGBABytes": 262144,
+      "sha256": "29cadcffb34273d42358764620fd02b7cc78a8c51e69efbdf81716c4c0084d45",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "procedural_wrapped_seed_1984",
+      "repeat": "xy",
+      "colorSpace": "sRGB",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "baseV80Reference": "assets/env/tile_arena.webp",
+      "seamX": {
+        "edgeMeanAbs": 5.422,
+        "interiorMeanAbs": 5.271,
+        "ratio": 1.029
+      },
+      "seamY": {
+        "edgeMeanAbs": 5.023,
+        "interiorMeanAbs": 5.293,
+        "ratio": 0.949
+      },
+      "notes": "Replacement candidate at the original 256 x 256 pattern scale, without footprints."
+    },
+    {
+      "id": "p18_arena_humeda",
+      "label": "Arena húmeda",
+      "category": "materials",
+      "path": "assets/coast2p5d/materials/p18_arena_humeda.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 24538,
+      "decodedRGBABytes": 262144,
+      "sha256": "24261d7cff6b9735c50d7749f8a4de43e8b33b7d2e639cac718d1cb7fd7ddd8f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "procedural_wrapped_seed_1984",
+      "repeat": "xy",
+      "colorSpace": "sRGB",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "baseV80Reference": null,
+      "seamX": {
+        "edgeMeanAbs": 2.805,
+        "interiorMeanAbs": 2.777,
+        "ratio": 1.01
+      },
+      "seamY": {
+        "edgeMeanAbs": 2.734,
+        "interiorMeanAbs": 2.79,
+        "ratio": 0.98
+      },
+      "notes": "Use only in an optional shore band; keep original shoreX and terrain multiplier."
+    },
+    {
+      "id": "p18_agua_somera",
+      "label": "Agua somera",
+      "category": "materials",
+      "path": "assets/coast2p5d/materials/p18_agua_somera.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 12502,
+      "decodedRGBABytes": 262144,
+      "sha256": "12dc5b3c502ef5a0365e7629c90607b8420beb0c3e3a929ffda5f0dbc20ba152",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "procedural_wrapped_seed_1984",
+      "repeat": "xy",
+      "colorSpace": "sRGB",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "baseV80Reference": null,
+      "seamX": {
+        "edgeMeanAbs": 0.75,
+        "interiorMeanAbs": 0.636,
+        "ratio": 1.18
+      },
+      "seamY": {
+        "edgeMeanAbs": 3.398,
+        "interiorMeanAbs": 3.155,
+        "ratio": 1.077
+      },
+      "notes": "Tile under the sea mask; optional shallow water band near shore."
+    },
+    {
+      "id": "p18_agua_profunda",
+      "label": "Agua profunda",
+      "category": "materials",
+      "path": "assets/coast2p5d/materials/p18_agua_profunda.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 11300,
+      "decodedRGBABytes": 262144,
+      "sha256": "c0f0f2bc68dd05aecf733ee89fb665c48944870a15ba7f27c366dc5c7bb4fdd5",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "procedural_wrapped_seed_1984",
+      "repeat": "xy",
+      "colorSpace": "sRGB",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "baseV80Reference": null,
+      "seamX": {
+        "edgeMeanAbs": 0.461,
+        "interiorMeanAbs": 0.479,
+        "ratio": 0.963
+      },
+      "seamY": {
+        "edgeMeanAbs": 2.469,
+        "interiorMeanAbs": 2.315,
+        "ratio": 1.066
+      },
+      "notes": "Tile under sea mask; no geometric change or collision change."
+    },
+    {
+      "id": "p18_espuma_4f",
+      "label": "Espuma de orilla · 4 fases",
+      "category": "overlays",
+      "path": "assets/coast2p5d/overlays/p18_espuma_4f.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 17220,
+      "decodedRGBABytes": 262144,
+      "sha256": "26da0107976525c0c27c6ccfc7da13ffdd9e5b9e6abd432fe0f27860efff99a7",
+      "source": "procedural_periodic_trigonometric",
+      "status": "candidate_pending_in_game_calibration",
+      "frameSize": [
+        64,
+        256
+      ],
+      "frameCount": 4,
+      "frameOrder": "left_to_right",
+      "repeat": "y per frame",
+      "anchorConvention": "centerline x=27, wet sand left / water right",
+      "notes": "Four optional low-rate phases for a precomputed shore layer; do not draw atlas as a single texture or change shoreX."
+    }
+  ]
+}

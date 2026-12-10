@@ -1,0 +1,10755 @@
+{
+  "schema": "barna84.npc.artpack.v1",
+  "pack": "14",
+  "status": "PROVISIONAL_NPC_25D",
+  "engineModified": false,
+  "base": "v8.4 historical reference; current Claude installation not inspected",
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "angleConvention": "0=E, clockwise Canvas radians",
+  "frameWidth": 64,
+  "frameHeight": 96,
+  "pivotPx": [
+    32,
+    84
+  ],
+  "suggestedWorldUnitsPerPixel": 0.32,
+  "columns": 5,
+  "rows": 8,
+  "states": {
+    "idle": {
+      "column": 0,
+      "count": 1
+    },
+    "walk": {
+      "column": 1,
+      "count": 4,
+      "fps": 7
+    }
+  },
+  "familyRows": {
+    "civil": [
+      1,
+      2,
+      3,
+      12,
+      13,
+      14,
+      15
+    ],
+    "police": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "rival": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "quinqui": [
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "baglessFallback": {
+    "legacyRow": 16,
+    "policy": "keep legacy bagless renderer; no synthetic removal of bag"
+  },
+  "characterCount": 16,
+  "independentGeneratedIdentities": 4,
+  "derivedIdentities": 12,
+  "totalCells": 640,
+  "characters": [
+    {
+      "row": 0,
+      "id": "abuela",
+      "name": "Abuela con bolso",
+      "role": "civil",
+      "source": "abuela",
+      "provenance": "generated_independent_8view",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": null,
+      "atlas": "assets/npc25d/abuela_8dir.webp",
+      "sha256": "5f7d0348fbb201071ac6a92adb4b91fd13e1666e03e0ebf6b5cf849f9a4e370d",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            19,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            18,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            18,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            18,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            18,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            19,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            19,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            19,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            18,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            18,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            18,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            18,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            19,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            18,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            18,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            18,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            18,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            19,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            18,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            18,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            19,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            19,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            18,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            18,
+            48,
+            85
+          ]
+        }
+      ],
+      "bytes": 117458
+    },
+    {
+      "row": 1,
+      "id": "obrero",
+      "name": "Obrero con gorra",
+      "role": "civil",
+      "source": "obrero",
+      "provenance": "generated_independent_8view",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": null,
+      "atlas": "assets/npc25d/obrero_8dir.webp",
+      "sha256": "4eacef2c086ebd79b8e56d476dd569575456c7992a3fb94e8173c25b58589e7b",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            10,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            9,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            9,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            9,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            9,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            10,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            9,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            9,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            10,
+            51,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            10,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            9,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            10,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            10,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            9,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            9,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            10,
+            51,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            9,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            10,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            9,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            9,
+            47,
+            86
+          ]
+        }
+      ],
+      "bytes": 142890
+    },
+    {
+      "row": 2,
+      "id": "joven",
+      "name": "Joven con cazadora mostaza",
+      "role": "civil",
+      "source": "joven",
+      "provenance": "generated_independent_8view",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": null,
+      "atlas": "assets/npc25d/joven_8dir.webp",
+      "sha256": "a8d07b9b4762e461f01a238cbb9646d40a9610a0d04882d7292e334e0774abf4",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            13,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            13,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            13,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            13,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            13,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            13,
+            47,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        }
+      ],
+      "bytes": 111340
+    },
+    {
+      "row": 3,
+      "id": "vecino",
+      "name": "Vecino con chaqueta beige",
+      "role": "civil",
+      "source": "vecino",
+      "provenance": "generated_independent_8view",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": null,
+      "atlas": "assets/npc25d/vecino_8dir.webp",
+      "sha256": "297194ef08ee1e32eb3038e8f3b7b3b2c125b0bf0eeaa8b772fe1856d969aecb",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            12,
+            51,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            11,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            12,
+            51,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            12,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            49,
+            86
+          ]
+        }
+      ],
+      "bytes": 130494
+    },
+    {
+      "row": 4,
+      "id": "nacional_1",
+      "name": "Policia Nacional marron A",
+      "role": "police",
+      "source": "obrero",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          107,
+          78,
+          52
+        ],
+        "lower": [
+          88,
+          63,
+          45
+        ],
+        "cap": [
+          104,
+          77,
+          52
+        ],
+        "sx": 1.0
+      },
+      "atlas": "assets/npc25d/nacional_1_8dir.webp",
+      "sha256": "5aefe768876d0233623c3cb1266589b8fabffa54080e9bd732711ab6043d604d",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            5,
+            50,
+            88
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            10,
+            5,
+            54,
+            88
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            46,
+            88
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            5,
+            50,
+            88
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            10,
+            5,
+            54,
+            88
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            6,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            50,
+            88
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            86
+          ]
+        }
+      ],
+      "bytes": 132118
+    },
+    {
+      "row": 5,
+      "id": "nacional_2",
+      "name": "Policia Nacional marron B",
+      "role": "police",
+      "source": "vecino",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          98,
+          69,
+          44
+        ],
+        "lower": [
+          75,
+          54,
+          38
+        ],
+        "cap": [
+          99,
+          71,
+          46
+        ],
+        "height": 76,
+        "sx": 0.88
+      },
+      "atlas": "assets/npc25d/nacional_2_8dir.webp",
+      "sha256": "9a6e8b47a163f5852b8114c073eb70554017524fb7d79db77631c87e50304e8e",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            47,
+            89
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            5,
+            50,
+            89
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            5,
+            54,
+            89
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            52,
+            88
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            6,
+            52,
+            88
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            53,
+            89
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            47,
+            89
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            51,
+            89
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            11,
+            5,
+            53,
+            89
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            6,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            6,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            50,
+            89
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            6,
+            48,
+            87
+          ]
+        }
+      ],
+      "bytes": 128836
+    },
+    {
+      "row": 6,
+      "id": "urbana_1",
+      "name": "Guardia Urbana azul A",
+      "role": "police",
+      "source": "obrero",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          49,
+          67,
+          103
+        ],
+        "lower": [
+          41,
+          53,
+          78
+        ],
+        "cap": [
+          42,
+          56,
+          84
+        ],
+        "height": 77,
+        "sx": 0.92
+      },
+      "atlas": "assets/npc25d/urbana_1_8dir.webp",
+      "sha256": "87130b4badb6d154ee94e4f1d6272d9de959e10acc3c3e427fece3345c4d68a4",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            4,
+            50,
+            89
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            4,
+            49,
+            89
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            11,
+            4,
+            53,
+            89
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            4,
+            50,
+            89
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            5,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            4,
+            46,
+            89
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            4,
+            49,
+            89
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            11,
+            4,
+            53,
+            89
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            88
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            5,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            4,
+            49,
+            89
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            5,
+            47,
+            87
+          ]
+        }
+      ],
+      "bytes": 141568
+    },
+    {
+      "row": 7,
+      "id": "urbana_2",
+      "name": "Guardia Urbana azul B",
+      "role": "police",
+      "source": "toni",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/toni_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          43,
+          58,
+          87
+        ],
+        "lower": [
+          39,
+          51,
+          74
+        ],
+        "cap": [
+          43,
+          57,
+          84
+        ],
+        "height": 75,
+        "sx": 0.93
+      },
+      "atlas": "assets/npc25d/urbana_2_8dir.webp",
+      "sha256": "6a486f998d9f9e85ee856421768d9e7179859ae81658ee6143d8e4f8bd27d3a8",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            6,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            7,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            7,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            7,
+            41,
+            85
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            7,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            7,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            7,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            6,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            7,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            7,
+            48,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            6,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            7,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            7,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            7,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            7,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            6,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            7,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            6,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            7,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            7,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            7,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            7,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            11,
+            6,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            7,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            7,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            7,
+            42,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            7,
+            43,
+            85
+          ]
+        }
+      ],
+      "bytes": 120306
+    },
+    {
+      "row": 8,
+      "id": "rival_rojo",
+      "name": "Rival chaqueta roja",
+      "role": "rival",
+      "source": "angel",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/angel_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          161,
+          48,
+          37
+        ],
+        "lower": [
+          55,
+          73,
+          91
+        ],
+        "height": 74,
+        "sx": 0.92,
+        "hair": [
+          48,
+          36,
+          26
+        ]
+      },
+      "atlas": "assets/npc25d/rival_rojo_8dir.webp",
+      "sha256": "c9747f62221a20faad96197cee759ccc5eb074ca6961facd5e169324dae70ccd",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            39,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            39,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            42,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            42,
+            87
+          ]
+        }
+      ],
+      "bytes": 97736
+    },
+    {
+      "row": 9,
+      "id": "rival_negro",
+      "name": "Rival chaqueta negra",
+      "role": "rival",
+      "source": "toni",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/toni_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          44,
+          44,
+          47
+        ],
+        "lower": [
+          57,
+          55,
+          53
+        ],
+        "height": 74,
+        "sx": 1.02
+      },
+      "atlas": "assets/npc25d/rival_negro_8dir.webp",
+      "sha256": "f3a238a2bf5a77562edb2097e61300009ede8f84957bfeb8a8761d536d2f2b34",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            13,
+            42,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            42,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            41,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            13,
+            42,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            13,
+            50,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            13,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            13,
+            49,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            13,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            53,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            48,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            13,
+            49,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            13,
+            49,
+            84
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            48,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            13,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            13,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            13,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            13,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            53,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            13,
+            51,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            52,
+            84
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            52,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            13,
+            51,
+            84
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            12,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            50,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            13,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            13,
+            46,
+            84
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            12,
+            13,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            13,
+            45,
+            84
+          ]
+        }
+      ],
+      "bytes": 108390
+    },
+    {
+      "row": 10,
+      "id": "rival_cuadros",
+      "name": "Rival chaqueta granate",
+      "role": "rival",
+      "source": "paco",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/paco_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          126,
+          50,
+          45
+        ],
+        "lower": [
+          64,
+          79,
+          99
+        ],
+        "height": 75,
+        "sx": 0.98
+      },
+      "atlas": "assets/npc25d/rival_cuadros_8dir.webp",
+      "sha256": "d2a48fd1e348305c8feb02a8af49c46a7a6dd162f6ab269c2446deeadd1ac0c8",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            41,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            40,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            39,
+            84
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            39,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            46,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            46,
+            85
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            84
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            43,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            41,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            39,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            84
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            84
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            45,
+            84
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            45,
+            85
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            44,
+            84
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            43,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            43,
+            84
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            41,
+            85
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            41,
+            84
+          ]
+        }
+      ],
+      "bytes": 86598
+    },
+    {
+      "row": 11,
+      "id": "rival_vaquero",
+      "name": "Rival vaquera oscura",
+      "role": "rival",
+      "source": "merche",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/merche_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          47,
+          69,
+          94
+        ],
+        "lower": [
+          56,
+          48,
+          42
+        ],
+        "height": 73,
+        "sx": 1.04
+      },
+      "atlas": "assets/npc25d/rival_vaquero_8dir.webp",
+      "sha256": "6c64307c714a92f910d288fcdf76ec5c100a76e73ca49ebd7136880f54a169ce",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            13,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            41,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            13,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            42,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            26,
+            13,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            26,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            42,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            13,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            13,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            44,
+            87
+          ]
+        }
+      ],
+      "bytes": 102232
+    },
+    {
+      "row": 12,
+      "id": "mecanico",
+      "name": "Mecanico con mono azul",
+      "role": "civil",
+      "source": "obrero",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          54,
+          78,
+          110
+        ],
+        "lower": [
+          48,
+          72,
+          98
+        ],
+        "height": 74,
+        "sx": 1.05
+      },
+      "atlas": "assets/npc25d/mecanico_8dir.webp",
+      "sha256": "358f3ee74fd1f5ca6c714ed19a755c6877f485331b859debfa2da5ae03a44c84",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            11,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            12,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            11,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            11,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            12,
+            52,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            13,
+            11,
+            52,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            12,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            11,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            11,
+            48,
+            87
+          ]
+        }
+      ],
+      "bytes": 137510
+    },
+    {
+      "row": 13,
+      "id": "vecina",
+      "name": "Vecina chaqueta verde",
+      "role": "civil",
+      "source": "joven",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          91,
+          114,
+          64
+        ],
+        "lower": [
+          57,
+          52,
+          48
+        ],
+        "height": 71,
+        "sx": 1.06
+      },
+      "atlas": "assets/npc25d/vecina_8dir.webp",
+      "sha256": "369e0d522a557f38c2f0380d1c46f07dccdeb93d126f2e3ad85d202c87261d73",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            15,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            14,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            14,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            14,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            14,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            15,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            14,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            14,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            15,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            15,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            14,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            15,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            14,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            14,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            14,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            14,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            15,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            14,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            14,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            14,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            15,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            15,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            14,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            14,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            14,
+            47,
+            87
+          ]
+        }
+      ],
+      "bytes": 108872
+    },
+    {
+      "row": 14,
+      "id": "comerciante",
+      "name": "Comerciante chaqueta tostada",
+      "role": "civil",
+      "source": "vecino",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/civiles_32_vistas_chroma.png",
+      "derivation": {
+        "upper": [
+          162,
+          111,
+          67
+        ],
+        "lower": [
+          65,
+          61,
+          55
+        ],
+        "height": 73,
+        "sx": 0.94
+      },
+      "atlas": "assets/npc25d/comerciante_8dir.webp",
+      "sha256": "659e4d239327178bba1fa740affe00cf1e845f530c3e62995aa8bcd457bd3da4",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            13,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            48,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            13,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            13,
+            50,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            12,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            16,
+            12,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            13,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            13,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            49,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            18,
+            12,
+            50,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            17,
+            12,
+            49,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            13,
+            51,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            51,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            13,
+            47,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            48,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            14,
+            12,
+            47,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            15,
+            12,
+            48,
+            87
+          ]
+        }
+      ],
+      "bytes": 122282
+    },
+    {
+      "row": 15,
+      "id": "quinqui_joven",
+      "name": "Joven del barrio",
+      "role": "quinqui",
+      "source": "angel",
+      "provenance": "derived_provisional_skin",
+      "sourcePath": "source/angel_13c_idle.webp",
+      "derivation": {
+        "upper": [
+          61,
+          87,
+          111
+        ],
+        "lower": [
+          92,
+          78,
+          56
+        ],
+        "height": 74,
+        "sx": 0.92,
+        "hair": [
+          79,
+          49,
+          32
+        ],
+        "shirt": [
+          125,
+          104,
+          75
+        ]
+      },
+      "atlas": "assets/npc25d/quinqui_joven_8dir.webp",
+      "sha256": "9f8c68f321c68318294b6ec08ec41a4b1b238fe41b9bc327e3df3a768473bf12",
+      "frames": [
+        {
+          "direction": "E",
+          "frame": 0,
+          "rect": [
+            0,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            12,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 1,
+          "rect": [
+            64,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 2,
+          "rect": [
+            128,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 3,
+          "rect": [
+            192,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "E",
+          "frame": 4,
+          "rect": [
+            256,
+            0,
+            64,
+            96
+          ],
+          "bounds": [
+            25,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 0,
+          "rect": [
+            0,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 1,
+          "rect": [
+            64,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            46,
+            86
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 2,
+          "rect": [
+            128,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            46,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 3,
+          "rect": [
+            192,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SE",
+          "frame": 4,
+          "rect": [
+            256,
+            96,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "S",
+          "frame": 4,
+          "rect": [
+            256,
+            192,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 0,
+          "rect": [
+            0,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 1,
+          "rect": [
+            64,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            43,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 2,
+          "rect": [
+            128,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 3,
+          "rect": [
+            192,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "SW",
+          "frame": 4,
+          "rect": [
+            256,
+            288,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 0,
+          "rect": [
+            0,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            12,
+            39,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 1,
+          "rect": [
+            64,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            39,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 2,
+          "rect": [
+            128,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 3,
+          "rect": [
+            192,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "W",
+          "frame": 4,
+          "rect": [
+            256,
+            384,
+            64,
+            96
+          ],
+          "bounds": [
+            24,
+            11,
+            40,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 0,
+          "rect": [
+            0,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 1,
+          "rect": [
+            64,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            22,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 2,
+          "rect": [
+            128,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            23,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 3,
+          "rect": [
+            192,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            45,
+            87
+          ]
+        },
+        {
+          "direction": "NW",
+          "frame": 4,
+          "rect": [
+            256,
+            480,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 0,
+          "rect": [
+            0,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            12,
+            44,
+            86
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 1,
+          "rect": [
+            64,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 2,
+          "rect": [
+            128,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 3,
+          "rect": [
+            192,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "N",
+          "frame": 4,
+          "rect": [
+            256,
+            576,
+            64,
+            96
+          ],
+          "bounds": [
+            21,
+            11,
+            44,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 0,
+          "rect": [
+            0,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            12,
+            43,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 1,
+          "rect": [
+            64,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 2,
+          "rect": [
+            128,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            45,
+            86
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 3,
+          "rect": [
+            192,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            19,
+            11,
+            42,
+            87
+          ]
+        },
+        {
+          "direction": "NE",
+          "frame": 4,
+          "rect": [
+            256,
+            672,
+            64,
+            96
+          ],
+          "bounds": [
+            20,
+            11,
+            42,
+            87
+          ]
+        }
+      ],
+      "bytes": 96220
+    }
+  ],
+  "limitations": [
+    "Not independent art for 12 NPC skins",
+    "Walk is low amplitude continuous raster deformation, not drawn walk cycle",
+    "No combat/run clips; preserve existing game logic and fallback",
+    "Bagless granny uses existing legacy representation until new art",
+    "Uniforms and pivots need game and historical review",
+    "No current Claude runtime or mobile FPS validation"
+  ]
+}

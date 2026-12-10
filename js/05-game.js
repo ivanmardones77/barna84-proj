@@ -1699,7 +1699,14 @@
           mk({ id: 'mercat_boqueria', type: 'decor', name: 'MERCAT DE LA BOQUERIA', tag: 'LA RAMBLA', x: 2240, y: 2135, w: 320, h: 260, wall: '#3b3022', roof: '#544532', neonColor: '#facc15' }),
           mk({ id: 'carrer_call', type: 'decor', name: 'CARRER DEL CALL', tag: 'CIUTAT VELLA', x: 2240, y: 2615, w: 320, h: 260, wall: '#3d352e', roof: '#574b41', neonColor: '#fde68a' }),
           mk({ id: 'discoteca_nova', type: 'decor', name: 'DISCOTECA', tag: 'SÁBADO NOCHE', x: 2240, y: 1690, w: 320, h: 260, wall: '#2e1530', roof: '#46204a', neonColor: '#f0abfc' }),
-          mk({ id: 'bar_port', type: 'decor', name: 'BAR DEL PORT', tag: 'TERRAZA', x: 2240, y: 3095, w: 320, h: 260, wall: '#3b3022', roof: '#544532', neonColor: '#fca5a5' })
+          mk({ id: 'bar_port', type: 'decor', name: 'BAR DEL PORT', tag: 'TERRAZA', x: 2240, y: 3095, w: 320, h: 260, wall: '#3b3022', roof: '#544532', neonColor: '#fca5a5' }),
+          // monumentos nuevos (pack 17): decorado, sin puerta ni acción
+          mk({ id: 'sagrada_familia', type: 'decor', name: 'SAGRADA FAMÍLIA', tag: 'EN OBRAS', x: 1260, y: 22, w: 360, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'monumento_colon', type: 'decor', name: 'MONUMENT A COLOM', tag: 'PORTAL DE LA PAU', x: 2305, y: 3590, w: 220, h: 140, wall: '#4a4338', roof: '#5f564a', neonColor: '#fde68a' }),
+          // franja industrial del norte (pack 20): decorado, sin puerta ni acción
+          mk({ id: 'fabrica_besos', type: 'decor', name: 'FÀBRICA DEL BESÒS', tag: 'TÈXTIL', x: 300, y: 18, w: 330, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
+          mk({ id: 'magatzem', type: 'decor', name: 'MAGATZEM', tag: 'NAU DE XAPA', x: 800, y: 18, w: 300, h: 150, wall: '#3f3f46', roof: '#52525b', neonColor: '#cbd5e1' }),
+          mk({ id: 'subestacio', type: 'decor', name: 'SUBESTACIÓ', tag: 'FECSA', x: 1740, y: 26, w: 280, h: 140, wall: '#3f3f46', roof: '#52525b', neonColor: '#fde047' })
         );
         // árboles y palmeras
         this.trees = []; this.treeGrid = {};
@@ -1813,10 +1820,11 @@
           ctx.strokeStyle = 'rgba(0,0,0,0.13)'; ctx.lineWidth = 3; ctx.stroke(this.mtContours); ctx.restore();
           const road = (pts, wd) => {
             ctx.beginPath(); pts.forEach((p, i) => { if (!i) ctx.moveTo(p[0], p[1]); else { const q = pts[i - 1]; ctx.quadraticCurveTo(q[0], q[1], (q[0] + p[0]) / 2, (q[1] + p[1]) / 2); } }); const l = pts[pts.length - 1]; ctx.lineTo(l[0], l[1]);
-            ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#5a5340'; ctx.lineWidth = wd + 12; ctx.stroke();
+            ctx.lineJoin = 'round'; ctx.lineCap = 'round'; const ag = City25.arcen(ctx); ctx.strokeStyle = ag || '#5a5340'; ctx.lineWidth = wd + (ag ? 26 : 12); ctx.stroke();
             ctx.strokeStyle = '#2c2d31'; ctx.lineWidth = wd; ctx.stroke();
             ctx.strokeStyle = 'rgba(230,230,200,0.55)'; ctx.lineWidth = 3; ctx.setLineDash([22, 18]); ctx.stroke(); ctx.setLineDash([]);
           };
+          City25.drawMtPaths(ctx);
           road(this.mtRoad, 84); road(this.mtSpur, 70);
           // transición con la ciudad
           const tg = ctx.createLinearGradient(-70, 0, 0, 0); tg.addColorStop(0, 'rgba(104,100,96,0)'); tg.addColorStop(1, 'rgba(104,100,96,0.9)');
@@ -1832,9 +1840,10 @@
           ctx.fillStyle = 'rgba(40,36,30,0.65)'; ctx.fillRect(2880, y0, 6, y1 - y0);
           // arena
           const sx0 = Math.max(2886, ax);
-          ctx.fillStyle = this.patSand; ctx.fillRect(sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0);
+          if (!City25.drawSand(ctx, sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0)) { ctx.fillStyle = this.patSand; ctx.fillRect(sx0, y0, Math.min(bx, 4000) - sx0, y1 - y0); }
           // mar
           const poly = (off) => { ctx.beginPath(); ctx.moveTo(bx + 10, y0); for (let y = y0; y <= y1 + 24; y += 24) ctx.lineTo(shoreX(Math.min(y, WORLD_H)) + off, y); ctx.lineTo(bx + 10, y1 + 24); ctx.closePath(); };
+          if (!City25.drawSea(ctx, poly, y0, y1, this.tick)) {
           ctx.save(); ctx.fillStyle = 'rgba(150,120,70,0.5)'; poly(-26 + Math.sin(this.tick * 0.8) * 8); ctx.fill(); ctx.restore();
           const sg = ctx.createLinearGradient(3680, 0, WORLD_X1, 0); sg.addColorStop(0, '#46b9c6'); sg.addColorStop(0.3, '#2a86b0'); sg.addColorStop(1, '#0d3b6e');
           ctx.fillStyle = sg; poly(0); ctx.fill();
@@ -1844,7 +1853,8 @@
           ctx.restore();
           ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 5; ctx.beginPath();
           for (let y = y0; y <= y1 + 24; y += 24) { const sxp = shoreX(Math.min(y, WORLD_H)) - 4 + Math.sin(this.tick * 1.1 + y * 0.02) * 6; y === y0 ? ctx.moveTo(sxp, y) : ctx.lineTo(sxp, y); }
-          ctx.stroke();
+          ctx.stroke(); }
+          City25.drawBeachDecor(ctx, x0, x1, y0, y1);
           // toallas y sombrillas
           (this.umbrellas || []).forEach(u => {
             if (u.x < x0 - 40 || u.x > x1 + 40 || u.y < y0 - 40 || u.y > y1 + 40) return;

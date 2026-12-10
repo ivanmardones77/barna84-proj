@@ -1,0 +1,473 @@
+{
+  "pack": "BARNA84_INDUSTRIAL_ARTPACK_20",
+  "type": "art-only",
+  "baseInspected": "BARNA84_proyecto_v8.0_base.zip",
+  "baseSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "engineModified": false,
+  "assets": [
+    {
+      "id": "p20_fabrica_sierra",
+      "label": "Fábrica de cubierta dentada",
+      "category": "buildings",
+      "path": "assets/industrial2p5d/buildings/p20_fabrica_sierra.webp",
+      "width": 396,
+      "height": 260,
+      "compressedBytes": 176914,
+      "decodedRGBABytes": 411840,
+      "sha256": "b2822114fc19839f8c255ebc6f33197731ac2345de3c0f6f54c82772b5ff5d46",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        0,
+        0,
+        550,
+        470
+      ],
+      "sourceContentBoundsLTRB": [
+        16,
+        97,
+        535,
+        432
+      ],
+      "anchorPixels": [
+        205.68,
+        241.6
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 220,
+      "notes": "Variante de fábrica ya existente en pack 05/07; sin ID de mapa nuevo.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        390,
+        254
+      ]
+    },
+    {
+      "id": "p20_almacen_chapa",
+      "label": "Almacén de chapa",
+      "category": "buildings",
+      "path": "assets/industrial2p5d/buildings/p20_almacen_chapa.webp",
+      "width": 332,
+      "height": 222,
+      "compressedBytes": 122270,
+      "decodedRGBABytes": 294816,
+      "sha256": "35602a7e9357873dd7953b30046784e6ac2a6fc4ec65acb3cfe934e713c6b3c0",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        550,
+        0,
+        1080,
+        470
+      ],
+      "sourceContentBoundsLTRB": [
+        566,
+        113,
+        1042,
+        426
+      ],
+      "anchorPixels": [
+        169.2,
+        205.5
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 140,
+      "notes": "Variante de nave; no sobrescribir la nave de contrabando del pack 16.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        216
+      ]
+    },
+    {
+      "id": "p20_chimenea",
+      "label": "Chimenea de ladrillo",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_chimenea.webp",
+      "width": 122,
+      "height": 332,
+      "compressedBytes": 50794,
+      "decodedRGBABytes": 162016,
+      "sha256": "94e7df329de154de9ad5c9d685f0feb23206ec929b2817a24154df6c8dcebcc1",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        1080,
+        0,
+        1330,
+        470
+      ],
+      "sourceContentBoundsLTRB": [
+        1128,
+        40,
+        1270,
+        454
+      ],
+      "anchorPixels": [
+        61.0,
+        313.2
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 175,
+      "notes": "Elemento vertical. Culling por bounds visuales; huella independiente.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        116,
+        326
+      ]
+    },
+    {
+      "id": "p20_deposito",
+      "label": "Depósito industrial",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_deposito.webp",
+      "width": 268,
+      "height": 266,
+      "compressedBytes": 110006,
+      "decodedRGBABytes": 285152,
+      "sha256": "8f599c941154e5c41fde410a092e3bb0c87e400a55f433e3306396d956e29292",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        1330,
+        0,
+        1774,
+        470
+      ],
+      "sourceContentBoundsLTRB": [
+        1385,
+        106,
+        1724,
+        443
+      ],
+      "anchorPixels": [
+        134.0,
+        247.3
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 95,
+      "notes": "Deposito fijo, posible decorado de zona portuaria.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        260
+      ]
+    },
+    {
+      "id": "p20_subestacion",
+      "label": "Subestación eléctrica",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_subestacion.webp",
+      "width": 332,
+      "height": 235,
+      "compressedBytes": 115446,
+      "decodedRGBABytes": 312080,
+      "sha256": "7e5f13662993567f606c043c7c15b12a1be7c9bb7c6e06a15862ad9ccaaff359",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        0,
+        470,
+        480,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        14,
+        498,
+        473,
+        818
+      ],
+      "anchorPixels": [
+        166.0,
+        215.62
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 90,
+      "notes": "Módulo fijo. Conservar huecos de la malla, no usar su silueta como colisión.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        229
+      ]
+    },
+    {
+      "id": "p20_vagon",
+      "label": "Vagón de mercancías",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_vagon.webp",
+      "width": 332,
+      "height": 193,
+      "compressedBytes": 98814,
+      "decodedRGBABytes": 256304,
+      "sha256": "6b293d976f860e8086975552b051732604dc7083d50f0881aab0189c418a50bd",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        480,
+        470,
+        930,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        493,
+        558,
+        924,
+        802
+      ],
+      "anchorPixels": [
+        166.0,
+        172.52
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 72,
+      "notes": "Orientación fija. No implica tren móvil ni ruta ferroviaria.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        326,
+        187
+      ]
+    },
+    {
+      "id": "p20_chatarra",
+      "label": "Montón de chatarra",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_chatarra.webp",
+      "width": 268,
+      "height": 144,
+      "compressedBytes": 67034,
+      "decodedRGBABytes": 154368,
+      "sha256": "d16603cff0f40a817cf66448ea6552703d5fe9020324e0a43316eb5507e2eb6d",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        930,
+        470,
+        1365,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        935,
+        571,
+        1359,
+        789
+      ],
+      "anchorPixels": [
+        134.0,
+        131.4
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 47,
+      "notes": "Decorado para desguace, sin cambiar sus interacciones.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        138
+      ]
+    },
+    {
+      "id": "p20_valla_obra",
+      "label": "Valla de obra",
+      "category": "props",
+      "path": "assets/industrial2p5d/props/p20_valla_obra.webp",
+      "width": 268,
+      "height": 165,
+      "compressedBytes": 66598,
+      "decodedRGBABytes": 176880,
+      "sha256": "a532147ce118dd7a09490e32ed5a145c1822c8ec6954efb39c604aba134c6c84",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/industrial_master.png",
+      "sourceCropLTRB": [
+        1365,
+        470,
+        1774,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        1371,
+        570,
+        1757,
+        800
+      ],
+      "anchorPixels": [
+        134.0,
+        146.76
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 55,
+      "notes": "Segmento fijo; no barrera nueva sin verificar paso.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        159
+      ]
+    },
+    {
+      "id": "p20_hormigon",
+      "label": "Hormigón envejecido",
+      "category": "materials",
+      "path": "assets/industrial2p5d/materials/p20_hormigon.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 44752,
+      "decodedRGBABytes": 262144,
+      "sha256": "c7b3b130441fcf65a1219b8e3419344847e7d4ca53c392e168254bd67095ce58",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_seed_198420",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 4.4688,
+        "interiorMeanAbs": 4.9128,
+        "ratio": 0.9096
+      },
+      "seamY": {
+        "edgeMeanAbs": 5.2005,
+        "interiorMeanAbs": 4.9093,
+        "ratio": 1.0593
+      },
+      "notes": "Patio de hormigón; candidato visual para suelo_cemento. No cambia terreno ni colisión."
+    },
+    {
+      "id": "p20_grava",
+      "label": "Grava industrial",
+      "category": "materials",
+      "path": "assets/industrial2p5d/materials/p20_grava.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 45834,
+      "decodedRGBABytes": 262144,
+      "sha256": "3febfe4f6560497cc1ad13acb23f0c869498da780f9f433979e41340e5ef18b3",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_seed_198420",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 5.0599,
+        "interiorMeanAbs": 7.3047,
+        "ratio": 0.6927
+      },
+      "seamY": {
+        "edgeMeanAbs": 8.7344,
+        "interiorMeanAbs": 7.3526,
+        "ratio": 1.1879
+      },
+      "notes": "Balasto y explanadas. Usar solo en zonas ya transitables o decorativas."
+    },
+    {
+      "id": "p20_solar",
+      "label": "Tierra de solar con escombros",
+      "category": "materials",
+      "path": "assets/industrial2p5d/materials/p20_solar.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 45514,
+      "decodedRGBABytes": 262144,
+      "sha256": "77e9ac07856d5ef647d58165e1c6b1f24dec5c53498df7dafb341ddd82c62d9b",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_seed_198420",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 5.974,
+        "interiorMeanAbs": 5.286,
+        "ratio": 1.1301
+      },
+      "seamY": {
+        "edgeMeanAbs": 5.9609,
+        "interiorMeanAbs": 5.3279,
+        "ratio": 1.1188
+      },
+      "notes": "Solar industrial. No cambia agarre ni convierte la superficie en camino."
+    },
+    {
+      "id": "p20_via_este_oeste",
+      "label": "Vía recta E–O",
+      "category": "rails",
+      "path": "assets/industrial2p5d/rails/p20_via_este_oeste.webp",
+      "width": 192,
+      "height": 192,
+      "compressedBytes": 11270,
+      "decodedRGBABytes": 147456,
+      "sha256": "aa94cf51f3e23a6026dfeb3426faf392e37c5b31c33c7bd5dc5072cfb789cd1f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_rail_module_seed_192084",
+      "repeat": "x",
+      "worldUnitsPerTile": [
+        192,
+        192
+      ],
+      "groundPlane": true,
+      "seam": {
+        "edgeMeanAbs": 0.0,
+        "interiorMeanAbs": 2.7331,
+        "ratio": 0.0
+      },
+      "notes": "Vía decorativa recta, sin red ferroviaria, tren activo ni nuevas colisiones. Prerenderizar en chunk estático.",
+      "visibleBoundsLTRB": [
+        0,
+        44,
+        192,
+        148
+      ]
+    },
+    {
+      "id": "p20_via_norte_sur",
+      "label": "Vía recta N–S",
+      "category": "rails",
+      "path": "assets/industrial2p5d/rails/p20_via_norte_sur.webp",
+      "width": 192,
+      "height": 192,
+      "compressedBytes": 11852,
+      "decodedRGBABytes": 147456,
+      "sha256": "cb405d2a7e6c1d8af93424ecc20232e144cc091f2ff1133c7bf8194f5bbe125f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_rail_module_seed_192084",
+      "repeat": "y",
+      "worldUnitsPerTile": [
+        192,
+        192
+      ],
+      "groundPlane": true,
+      "seam": {
+        "edgeMeanAbs": 0.0,
+        "interiorMeanAbs": 2.7331,
+        "ratio": 0.0
+      },
+      "notes": "Vía decorativa recta, sin red ferroviaria, tren activo ni nuevas colisiones. Prerenderizar en chunk estático.",
+      "visibleBoundsLTRB": [
+        44,
+        0,
+        148,
+        192
+      ]
+    }
+  ]
+}

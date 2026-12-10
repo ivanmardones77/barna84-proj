@@ -13,10 +13,23 @@
       // fachada de comercio por tipo de edificio
       shopByType: { pharmacy: 'storefronts/farmacia', bank: 'storefronts/caixa', corrupt_bar: 'storefronts/bar', bar: 'storefronts/bar', market: 'storefronts/colmado', safehouse: 'storefronts/taller', tienda: 'storefronts/recambios' },
       fincas: ['buildings/vivienda_clasica', 'buildings/vivienda_balcones', 'buildings/vivienda_esquina', 'buildings/vivienda_tribunas', 'buildings/vivienda_ladrillo'],
-      testIds: { farmacia_1: 1, banco_central: 1, bar_chato: 1, farmacia_2: 1 },
+      testIds: { farmacia_1: 1, banco_central: 1, bar_chato: 1, farmacia_2: 1, farmacia_raval: 1, piso_franco: 1, encants: 1 },
+      shopById: { encants: 'storefronts/videoclub' },   // Els Encants: compraventa de vídeos y casetes
       // pack 07: edificios completos para manzanas concretas (una sola pieza, escalada al ancho de la manzana)
-      landmarks: { estacion: 'landmarks/m07_estacio_franca', bloques_besos: 'neighborhoods/m07_la_mina', rival_club: 'neighborhoods/m07_bellvitge',
-                   nave_contrabando: 'neighborhoods/m07_poblenou_industrial', aduana: 'neighborhoods/m07_equipamiento_historico',
+      landmarks: { estacion: 'landmarks/m07_estacio_franca', bloques_besos: 'neighborhoods/m07_la_mina',
+                   // pack 07 reubicado: Bellvitge en su farmacia, el Poblenou en El Trastero, el equipamiento histórico en el Banco Industrial
+                   farmacia_sur: 'neighborhoods/m07_bellvitge', trastero: 'neighborhoods/m07_poblenou_industrial', banco_sur: 'neighborhoods/m07_equipamiento_historico',
+                   // pack 05: el mercado
+                   mercat_sud: 'buildings/mercat',
+                   // pack 16: edificios con su nombre pintado
+                   pension: 'buildings/m16_pension', empenos: 'buildings/m16_empenos', desguace: 'buildings/m16_desguace', lonja: 'buildings/m16_lonja',
+                   nave_contrabando: 'buildings/m16_nave_contrabando', aduana: 'buildings/m16_aduana',
+                   // pack 17: Tibidabo, litoral y monumentos
+                   rival_club: 'buildings/m17_rival_club', cine_avenida: 'buildings/m17_cine_avenida', sagrat_cor: 'buildings/m17_sagrat_cor',
+                   parc_tibidabo: 'buildings/m17_parc_tibidabo', mirador: 'buildings/m17_mirador',
+                   sagrada_familia: 'buildings/m17_sagrada_familia_1984', monumento_colon: 'buildings/m17_monumento_colon',
+                   // pack 20: franja industrial del norte (Besòs)
+                   fabrica_besos: '../industrial2p5d/buildings/p20_fabrica_sierra', magatzem: '../industrial2p5d/buildings/p20_almacen_chapa', subestacio: '../industrial2p5d/props/p20_subestacion',
                    // edificios nuevos de la columna este
                    casa_cupula: 'neighborhoods/m07_finca_modernista_cupula', teatre_apolo: 'neighborhoods/m07_parallel_apolo',
                    finca_eixample: 'neighborhoods/m07_eixample', mercat_boqueria: 'landmarks/m07_boqueria', carrer_call: 'neighborhoods/m07_ciutat_vella',
@@ -24,7 +37,7 @@
                    billares: 's8/shops/billares', recreativos: 's8/shops/recreativos', comisaria: 's8/shops/comisaria',
                    discoteca_nova: 's8/shops/discoteca', bar_port: 's8/shops/bar_terraza',
                    // chiringuitos de la Barceloneta
-                   chiri_1: 's8/shops/bar_terraza', chiri_2: 's8/shops/bar_terraza', chiri_3: 's8/shops/bar_terraza' },
+                   chiri_1: 'buildings/m17_chiri_1', chiri_2: 'buildings/m17_chiri_2', chiri_3: 'buildings/m17_chiri_3' },
       // mobiliario y árboles de la acera sur de la calle de prueba: [asset, x, y de suelo, escala]
       street: [],
       im(k) {
@@ -66,7 +79,7 @@
         this.street = S;
       },
       // edificios nuevos sin tejado antiguo: siempre en 2.5D, también sin #ciudad25d
-      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1 },
+      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1 },
       active(b) { return this.always[b.id] === 1 || (this.on && (this.testIds[b.id] === 1 || !!this.landmarks[b.id])); },
       hidesOld(b) { return this.active(b); },
       // Composición de la manzana (se calcula una vez). Una sola escala para todas las piezas, para que el píxel case.
@@ -97,7 +110,7 @@
         if (b._c25k) return b._c25k;
         if (this.landmarks[b.id]) return (b._c25k = [this.landmarks[b.id]]);
         const idx = Object.keys(this.testIds).indexOf(b.id), F = this.fincas, n = F.length;
-        return (b._c25k = [F[(idx * 2) % n], F[(idx * 2 + 1) % n], F[(idx * 2 + 2) % n], F[(idx * 2 + 3) % n], this.shopByType[b.type] || 'storefronts/colmado']);
+        return (b._c25k = [F[(idx * 2) % n], F[(idx * 2 + 1) % n], F[(idx * 2 + 2) % n], F[(idx * 2 + 3) % n], this.shopById[b.id] || this.shopByType[b.type] || 'storefronts/colmado']);
       },
       ready(b) { if (b._c25) return true; const K = this.keys(b); for (let i = 0; i < K.length; i++) if (!this.im(K[i])) return false; this.layout(b); return true; },
       // Dibuja cada pieza apoyada en su punto de suelo (x centrado, y = base), recortada por encima o por debajo de clipY
@@ -122,7 +135,7 @@
       groundSig() {
         if (!this.on) return 0;
         let ok = 1; for (let i = 0; i < this.G8.length; i++) if (!this.im('s8/' + this.G8[i])) ok = 0;
-        return ok;
+        return ok && this.railsReady() ? 2 : ok;
       },
       tex(k) {   // suelo 192 px -> loseta de 96 (una vez)
         let c = this.t8[k]; if (c) return c;
@@ -137,7 +150,8 @@
         if (!this.groundSig()) return null;
         const d = this.district(r);
         if (kind === 'road' || kind === 'cross') return this.tex(d === 3 ? 'adoquin_raval' : (d === 2 || d === 4) ? 'asfalto_gastado' : 'asfalto');
-        if (kind === 'lot') return this.tex(this.stationLot(G, c, r) ? 'asfalto' : 'tierra');
+        if (kind === 'lot') return this.stationLot(G, c, r) ? this.tex('asfalto') : (this.tex20('solar', c, r) || this.tex('tierra'));
+        if (d === 4) return this.tex20('hormigon', c, r) || this.tex('hormigon');
         return this.tex(['panot_flor', 'panot_hex', 'panot_flor', 'losa_piedra', 'hormigon'][d]);
       },
       // marcas y bordillos de un bloque de suelo ya horneado (coordenadas del bloque: ox, oy)
@@ -198,9 +212,54 @@
         RR.forEach(r => { if (OR[r] !== undefined) return; RC.forEach(c => {
           putC('markings/flecha_giro', 82, 52, 64, 108, c * K - 72, r * K + 72, 22, 38, Math.PI / 2);
           putC('markings/flecha_giro', 82, 52, 64, 108, c * K + K + 72, r * K + 24, 22, 38, -Math.PI / 2); }); });
+        this.bakeRails(g, ox, oy, size);
         g.restore();
       },
-      ownMarkings() { return this.groundSig() === 1; },
+      // ===== Pack 20: industria. Suelos de 256 unidades (se reparten en losetas de 96 sin cortar el dibujo) =====
+      im20(k) {
+        let i = this.img['_20' + k];
+        if (!i) { i = this.img['_20' + k] = new Image(); i.decoding = 'async'; i.src = 'assets/industrial2p5d/' + k + '.webp'; }
+        return i.complete && i.naturalWidth ? i : null;
+      },
+      t20: {},
+      tex20(k, c, r) {
+        if (!this.groundSig()) return null;
+        const im = this.im20('materials/p20_' + k); if (!im) return null;
+        let set = this.t20[k];
+        if (!set) {                    // 256 -> 288 (3x3 losetas de 96), una vez
+          set = this.t20[k] = []; const big = document.createElement('canvas'); big.width = big.height = 288; big.getContext('2d').drawImage(im, 0, 0, 288, 288);
+          for (let j = 0; j < 9; j++) { const t = document.createElement('canvas'); t.width = t.height = 96; t.getContext('2d').drawImage(big, (j % 3) * 96, ((j / 3) | 0) * 96, 96, 96, 0, 0, 96, 96); set.push(t); }
+        }
+        return set[(((r % 3) + 3) % 3) * 3 + (((c % 3) + 3) % 3)];
+      },
+      // vía de las grúas a lo largo del muelle (y≈3790) y un apartadero norte-sur junto a Colón; balasto de grava debajo
+      RAIL_Y: 3790, RAIL_X: 2560,
+      bakeRails(g, ox, oy, size) {
+        const ve = this.im20('rails/p20_via_este_oeste'), vn = this.im20('rails/p20_via_norte_sur'), gr = this.im20('materials/p20_grava');
+        if (!ve || !vn || !gr) return;
+        const Y = this.RAIL_Y, X = this.RAIL_X;
+        if (oy < Y + 60 && oy + size > Y - 60) {
+          g.save(); g.beginPath(); g.rect(0, Y - 40, 26 * 96 + 96, 80); g.clip(); g.fillStyle = g.createPattern(gr, 'repeat'); g.fillRect(Math.max(0, ox), Y - 40, size, 80); g.restore();
+          for (let x = Math.floor(ox / 192) * 192; x < ox + size; x += 192) g.drawImage(ve, x, Y - 96, 192, 192);
+        }
+        if (ox < X + 60 && ox + size > X - 60 && oy + size > 3552) {
+          g.save(); g.beginPath(); g.rect(X - 40, 3552, 80, Y - 40 - 3552); g.clip(); g.fillStyle = g.createPattern(gr, 'repeat'); g.fillRect(X - 40, 3552, 80, Y - 3552); 
+          for (let y = 3552 - 64; y < Y - 40; y += 192) g.drawImage(vn, X - 96, y, 192, 192);
+          g.restore();
+        }
+      },
+      railsReady() { return !!(this.im20('rails/p20_via_este_oeste') && this.im20('rails/p20_via_norte_sur') && this.im20('materials/p20_grava') && this.im20('materials/p20_solar') && this.im20('materials/p20_hormigon')); },
+      // piezas sueltas (sin colisión), con su ancla y altura visible en unidades de mundo
+      A20: { 'props/p20_chimenea': [61, 313.2, 175], 'props/p20_deposito': [134, 247.3, 95], 'props/p20_vagon': [166, 172.5, 64], 'props/p20_valla_obra': [134, 146.8, 40], 'props/p20_chatarra': [134, 131.4, 40] },
+      IND: [['props/p20_chimenea', 652, 168], ['props/p20_deposito', 2050, 160], ['props/p20_vagon', 1640, 3806], ['props/p20_vagon', 1810, 3806],
+            ['props/p20_valla_obra', 1236, 184], ['props/p20_valla_obra', 1644, 184], ['props/p20_chatarra', 300, 3392], ['props/p20_chatarra', 636, 3392]],
+      draw20(ctx, k, x, y) {
+        const im = this.im20(k); if (!im) return;
+        const a = this.A20[k], s = a[2] / (im.naturalHeight - 12), w = im.naturalWidth * s;
+        if (k.indexOf('valla') < 0) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x + 4, y, w * 0.34, Math.max(4, w * 0.08), 0, 0, 7); ctx.fill(); }
+        ctx.drawImage(im, Math.round(x - a[0] * s), Math.round(y - a[1] * s), Math.round(w), Math.round(im.naturalHeight * s));
+      },
+      ownMarkings() { return this.groundSig() >= 1; },
       // Gasolinera del pack 08 sobre la estación de servicio (la zona de repostar no cambia)
       drawStation(ctx, st) {
         if (!this.on) return false;
@@ -242,23 +301,92 @@
         }
         return (this._rocks = out);
       },
+      // ===== Pack 19: Collserola. Pinos, encinas y rocas del pack en el monte (mismo sitio y colisión), romero,
+      // torres eléctricas, guardarraíles y muros de piedra de decorado; arcén de grava y caminos de tierra en el suelo.
+      c19: {},
+      im19(k) {
+        let i = this.c19[k];
+        if (!i) { i = this.c19[k] = new Image(); i.decoding = 'async'; i.src = 'assets/collserola2p5d/' + k + '.webp'; }
+        return i.complete && i.naturalWidth ? i : null;
+      },
+      // ancla (px) y altura visible deseada (unidades de mundo) de cada pieza
+      A19: { 'vegetation/p19_pino_pinonero': [134, 234.4, 80], 'vegetation/p19_pino_carrasco': [86.8, 260, 84], 'vegetation/p19_encina': [134, 232.2, 72],
+             'vegetation/p19_romero': [102, 117.4, 24], 'props/p19_rocas': [100.1, 112.7, 28], 'props/p19_torre_electrica': [102.5, 313.2, 170],
+             'props/p19_guardarrail': [134, 88.6, 26], 'props/p19_muro_piedra': [134, 142.2, 40] },
+      draw19(ctx, k, x, y, mul) {
+        const im = this.im19(k); if (!im) return false;
+        const a = this.A19[k], s = a[2] / (im.naturalHeight - 12) * (mul || 1), w = im.naturalWidth * s;
+        if (k.indexOf('vegetation/p19_romero') < 0 && k.indexOf('guardarrail') < 0) { ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.beginPath(); ctx.ellipse(x + 4, y, w * 0.34, w * 0.1, 0, 0, 7); ctx.fill(); }
+        ctx.drawImage(im, Math.round(x - a[0] * s), Math.round(y - a[1] * s), Math.round(w), Math.round(im.naturalHeight * s));
+        return true;
+      },
+      // decorado del monte que no estaba en el mapa: se calcula una vez a partir de las carreteras (no bloquea nada)
+      _mtDecor: null,
+      mtDecor(G) {
+        if (this._mtDecor) return this._mtDecor;
+        const D = [];
+        D.push({ k: 'props/p19_torre_electrica', x: -820, y: 300 }, { k: 'props/p19_torre_electrica', x: -1240, y: 1180 }, { k: 'props/p19_torre_electrica', x: -470, y: 1560 });
+        // guardarraíl en el lado de abajo de los tramos casi horizontales; muro de piedra en el de arriba
+        [G.mtRoad, G.mtSpur].forEach((rd, ri) => {
+          for (let i = 0; i < rd.length - 1; i++) {
+            const [ax, ay] = rd[i], [bx, by] = rd[i + 1], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy);
+            if (L < 110 || Math.abs(dy) > Math.abs(dx) * 0.45) continue;
+            const mx = (ax + bx) / 2, my = (ay + by) / 2, half = ri ? 35 : 42;
+            D.push({ k: 'props/p19_guardarrail', x: mx, y: my + half + 16 });
+            if (i % 2 === 0) D.push({ k: 'props/p19_muro_piedra', x: mx + dx * 0.2, y: my - half - 6 });
+          }
+        });
+        return (this._mtDecor = D);
+      },
+      // caminos de tierra decorativos (al mirador y a una torre) y arcén de grava de la carretera
+      mtPaths: [[[-345, 1060], [-300, 1022], [-262, 994]], [[-560, 420], [-640, 372], [-740, 330], [-812, 306]]],
+      drawMtPaths(ctx) {
+        if (!this.on) return;
+        const im = this.im19('materials/p19_camino_tierra'); if (!im) return;
+        if (!this._pTierra) this._pTierra = ctx.createPattern(im, 'repeat');
+        ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        this.mtPaths.forEach(P => { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = 'rgba(60,45,30,0.35)'; ctx.lineWidth = 38; ctx.stroke(); ctx.strokeStyle = this._pTierra; ctx.lineWidth = 32; ctx.stroke(); });
+        ctx.restore();
+      },
+      arcen(ctx) {
+        if (!this.on) return null;
+        const im = this.im19('materials/p19_arcen_grava'); if (!im) return null;
+        return this._pGrava || (this._pGrava = ctx.createPattern(im, 'repeat'));
+      },
       drawForest(ctx, G) {
         if (!this.on) return false;
         const P = { copa: this.im('vegetation/arbol_copa'), frond: this.im('vegetation/arbol_frondoso'), cipres: this.im('vegetation/cipres'), palm: this.im('vegetation/palmera') };
         if (!P.copa || !P.frond || !P.cipres || !P.palm) return false;
-        if (!this._treesSorted || this._treesN !== G.trees.length) { this._treesSorted = G.trees.slice().sort((a, b) => a.y - b.y); this._treesN = G.trees.length; }
-        const T = this._treesSorted, R = this.rockSprites(), cam = G.camera, hw = G.canvas.width / 2 / cam.zoom + 90, hh = G.canvas.height / 2 / cam.zoom + 130;
+        const ok19 = !!(this.im19('vegetation/p19_pino_pinonero') && this.im19('vegetation/p19_pino_carrasco') && this.im19('vegetation/p19_encina') && this.im19('props/p19_rocas') && this.im19('vegetation/p19_romero'));
+        if (!this._treesSorted || this._treesN !== G.trees.length || this._ok19 !== ok19) {
+          const all = G.trees.slice();
+          if (ok19) this.mtDecor(G).forEach(d => all.push(Object.assign({ kind: 'deco' }, d)));
+          this.IND.forEach(([k, x, y]) => all.push({ kind: 'ind', k, x, y }));
+          // romero junto a uno de cada seis árboles del monte (visual, sin colisión)
+          if (ok19) G.trees.forEach(t => { if (t.x < 0 && t.kind !== 'rock' && ((((t.x * 73856093) ^ (t.y * 19349663)) >>> 0) % 6) === 0) all.push({ kind: 'deco', k: 'vegetation/p19_romero', x: t.x + 30, y: t.y + 20 }); });
+          this._treesSorted = all.sort((a, b) => a.y - b.y); this._treesN = G.trees.length; this._ok19 = ok19;
+        }
+        const T = this._treesSorted, R = this.rockSprites(), cam = G.camera, hw = G.canvas.width / 2 / cam.zoom + 90, hh = G.canvas.height / 2 / cam.zoom + 200;
         for (let i = 0; i < T.length; i++) {
           const t = T[i];
           if (Math.abs(t.x - cam.x) > hw || Math.abs(t.y - cam.y) > hh) continue;
+          if (t.kind === 'deco') { this.draw19(ctx, t.k, t.x, t.y); continue; }
+          if (t.kind === 'ind') { this.draw20(ctx, t.k, t.x, t.y); continue; }
           const hsh = ((t.x * 73856093) ^ (t.y * 19349663)) >>> 0;
-          if (t.kind === 'rock') { const im = R[hsh & 3], k = 0.9 * t.s; ctx.drawImage(im, Math.round(t.x - 22 * k), Math.round(t.y + 6 - 30 * k), Math.round(44 * k), Math.round(34 * k)); continue; }
+          if (t.kind === 'rock') {
+            if (ok19) { this.draw19(ctx, 'props/p19_rocas', t.x, t.y + 8, t.s * (0.85 + (hsh & 3) * 0.08)); continue; }
+            const im = R[hsh & 3], k = 0.9 * t.s; ctx.drawImage(im, Math.round(t.x - 22 * k), Math.round(t.y + 6 - 30 * k), Math.round(44 * k), Math.round(34 * k)); continue;
+          }
+          const sway = Math.sin(G.tick * 0.9 + t.x * 0.01) * 0.8;
+          if (ok19 && t.kind !== 'palm' && t.x < 0) {      // monte: pino piñonero, pino carrasco, encina (y algún ciprés)
+            const r = hsh % 100, k = r < 38 ? 'vegetation/p19_pino_pinonero' : r < 70 ? 'vegetation/p19_pino_carrasco' : r < 90 ? 'vegetation/p19_encina' : null;
+            if (k) { this.draw19(ctx, k, t.x + sway, t.y + 8, t.s); continue; }
+          }
           let im, sc;
           if (t.kind === 'palm') { im = P.palm; sc = 0.62; }
           else { const r = hsh % 100; if (r < 55) { im = P.copa; sc = 0.62; } else if (r < 80) { im = P.frond; sc = 0.6; } else { im = P.cipres; sc = 0.62; } sc *= t.s; }
           const w = im.naturalWidth * sc, h = im.naturalHeight * sc, gy = t.y + 8;
           ctx.fillStyle = 'rgba(0,0,0,0.26)'; ctx.beginPath(); ctx.ellipse(t.x + 4, gy, w * 0.36, w * 0.11, 0, 0, 7); ctx.fill();
-          const sway = Math.sin(G.tick * 0.9 + t.x * 0.01) * 0.8;
           ctx.drawImage(im, Math.round(t.x - w / 2 + sway), Math.round(gy - h), Math.round(w), Math.round(h));
         }
         return true;
@@ -282,6 +410,7 @@
       },
       drawUmbrella(ctx, u) {
         if (!this.on) return false;
+        if (this.drawSombrilla(ctx, u)) return true;
         if (u.tw) { ctx.fillStyle = u.c; ctx.beginPath(); ctx.moveTo(u.x + 10, u.y + 10); ctx.lineTo(u.x + 42, u.y + 6); ctx.lineTo(u.x + 46, u.y + 20); ctx.lineTo(u.x + 14, u.y + 24); ctx.closePath(); ctx.fill();
           ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.beginPath(); ctx.moveTo(u.x + 12, u.y + 16); ctx.lineTo(u.x + 44, u.y + 12); ctx.lineTo(u.x + 44.6, u.y + 14.5); ctx.lineTo(u.x + 12.6, u.y + 18.5); ctx.closePath(); ctx.fill(); }
         ctx.fillStyle = 'rgba(80,60,30,0.28)'; ctx.beginPath(); ctx.ellipse(u.x + 12, u.y + 16, 36, 12, 0.15, 0, 7); ctx.fill();   // sombra de la lona en la arena
@@ -290,6 +419,8 @@
       },
       drawBoat(ctx, x, y, tick) {
         if (!this.on) return false;
+        const pq = this.im18('props/p18_pesquero');
+        if (pq) { const s = 0.46; ctx.fillStyle = 'rgba(0,30,60,0.3)'; ctx.beginPath(); ctx.ellipse(x, y + 18, 84, 12, 0, 0, 7); ctx.fill(); ctx.drawImage(pq, x - 198 * s, y + 20 - 331.68 * s, pq.naturalWidth * s, pq.naturalHeight * s); return true; }
         ctx.fillStyle = 'rgba(0,30,60,0.35)'; ctx.beginPath(); ctx.ellipse(x, y + 16, 70, 10, 0, 0, 7); ctx.fill();
         ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.moveTo(x - 66, y - 4); ctx.lineTo(x + 62, y - 4); ctx.quadraticCurveTo(x + 74, y - 2, x + 68, y + 6); ctx.lineTo(x + 50, y + 14); ctx.lineTo(x - 54, y + 14); ctx.lineTo(x - 66, y - 4); ctx.fill();   // casco
         ctx.fillStyle = '#e7e5e4'; ctx.fillRect(x - 66, y - 7, 136, 4);                                                    // borda
@@ -300,6 +431,70 @@
         ctx.strokeStyle = '#78716c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 34, y - 6); ctx.lineTo(x + 34, y - 44); ctx.stroke();   // palo
         ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - 70, y + 12 + Math.sin(tick * 2) * 2); ctx.lineTo(x - 90, y + 14); ctx.stroke();
         return true;
+      },
+      // ===== Pack 18: costa (arena, agua, espuma) y decorado de puerto y playa =====
+      c18: {},
+      im18(k) {
+        let i = this.c18[k];
+        if (!i) { i = this.c18[k] = new Image(); i.decoding = 'async'; i.src = 'assets/coast2p5d/' + k + '.webp'; }
+        return i.complete && i.naturalWidth ? i : null;
+      },
+      _pat: {},
+      pat(ctx, k) { let p = this._pat[k]; if (p) return p; const im = this.im18('materials/p18_' + k); if (!im) return null; return (this._pat[k] = ctx.createPattern(im, 'repeat')); },
+      seaOK(ctx) { return this.on && !!(this.pat(ctx, 'arena_seca') && this.pat(ctx, 'arena_humeda') && this.pat(ctx, 'agua_somera') && this.pat(ctx, 'agua_profunda') && this.im18('overlays/p18_espuma_4f')); },
+      // arena seca (se repite cada 256 unidades de mundo, anclada al mundo)
+      drawSand(ctx, x, y, w, h) { if (!this.seaOK(ctx)) return false; ctx.fillStyle = this._pat.arena_seca; ctx.fillRect(x, y, w, h); return true; },
+      // orilla húmeda + agua somera que se oscurece mar adentro + espuma de 4 fases (sin gradientes ni trazos por fotograma)
+      drawSea(ctx, poly, y0, y1, tick) {
+        if (!this.seaOK(ctx)) return false;
+        ctx.fillStyle = this._pat.arena_humeda; poly(-30 + Math.sin(tick * 0.8) * 8); ctx.fill();
+        ctx.fillStyle = this._pat.agua_somera; poly(0); ctx.fill();
+        ctx.fillStyle = this._pat.agua_profunda;
+        for (let k = 1; k <= 4; k++) { ctx.globalAlpha = 0.3; poly(60 + k * 45); ctx.fill(); }
+        ctx.globalAlpha = 1;
+        const fo = this.im18('overlays/p18_espuma_4f'), f = ((tick * 3) | 0) & 3, sw = Math.sin(tick * 1.1) * 5;
+        for (let y = Math.floor(y0 / 32) * 32; y < y1 + 32; y += 32) {
+          if (y < 0 || y >= WORLD_H) continue;
+          ctx.drawImage(fo, f * 64, y % 256, 64, 32, shoreX(y + 16) - 27 + sw, y, 64, 32);
+        }
+        return true;
+      },
+      // decorado de playa fijo: [asset, x (o null = en la orilla + dx), y, escala, dx]
+      beach: [['props/p18_espigon', null, 640, 0.6, 10], ['props/p18_espigon', null, 2330, 0.6, 10],
+              ['props/p18_caseta', 3250, 880, 0.22], ['props/p18_caseta', 3390, 1830, 0.22], ['props/p18_caseta', 3330, 2440, 0.22],
+              ['props/p18_lancha', null, 1580, 0.3, -40], ['props/p18_redes', null, 1640, 0.26, -150], ['props/p18_lancha', null, 2200, 0.3, 120]],
+      drawBeachDecor(ctx, x0, x1, y0, y1) {
+        if (!this.on) return;
+        const A = { 'props/p18_espigon': [166, 207], 'props/p18_caseta': [133, 325], 'props/p18_lancha': [166, 147], 'props/p18_redes': [166, 208] };
+        for (let i = 0; i < this.beach.length; i++) {
+          const [k, bx, y, s, dx] = this.beach[i], x = bx === null ? shoreX(y) + dx : bx;
+          if (x < x0 - 200 || x > x1 + 200 || y < y0 - 40 || y > y1 + 260) continue;
+          const im = this.im18(k); if (!im) continue;
+          const a = A[k];
+          if (k !== 'props/p18_espigon') { ctx.fillStyle = 'rgba(60,40,20,0.22)'; ctx.beginPath(); ctx.ellipse(x + 6, y, im.naturalWidth * s * 0.36, 7, 0, 0, 7); ctx.fill(); }
+          ctx.drawImage(im, x - a[0] * s, y - a[1] * s, im.naturalWidth * s, im.naturalHeight * s);
+        }
+      },
+      SOMB: { '#ef4444': 'roja', '#facc15': 'amarilla', '#38bdf8': 'azul' },
+      drawSombrilla(ctx, u) {            // sombrilla con tumbona (solo las que no tienen toalla y son de esos colores)
+        if (u.tw || !this.SOMB[u.c]) return false;
+        const im = this.im18('props/p18_sombrilla_' + this.SOMB[u.c]); if (!im) return false;
+        const s = 0.24; ctx.fillStyle = 'rgba(80,60,30,0.25)'; ctx.beginPath(); ctx.ellipse(u.x + 12, u.y + 16, 34, 11, 0.15, 0, 7); ctx.fill();
+        ctx.drawImage(im, u.x - 171.5 * s, u.y + 14 - 325 * s, im.naturalWidth * s, im.naturalHeight * s); return true;
+      },
+      // contenedores del puerto (6 colores) y grúas, con su volumen
+      CONT: ['rojo', 'azul', 'verde', 'ocre', 'turquesa', 'violeta'],
+      drawContainer(ctx, b, i) {
+        if (!this.on) return false;
+        const im = this.im18('props/p18_contenedor_' + this.CONT[i % 6]); if (!im) return false;
+        const s = 0.4; ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(b.x + 4, b.y + b.h - 14, b.w + 6, 20);
+        ctx.drawImage(im, b.x + b.w / 2 - 166 * s, b.y + b.h + 6 - 237 * s, im.naturalWidth * s, im.naturalHeight * s); return true;
+      },
+      drawCrane(ctx, gx, gy) {
+        if (!this.on) return false;
+        const im = this.im18('props/p18_grua'); if (!im) return false;
+        const s = 0.62; ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(gx + 10, gy + 44, 92, 18, 0, 0, 7); ctx.fill();
+        ctx.drawImage(im, gx - 214.65 * s, gy + 46 - 382.32 * s, im.naturalWidth * s, im.naturalHeight * s); return true;
       },
       // Tranvía del paseo en 2.5D: techo + cara visible (frontal si baja, trasera si sube). Se dibuja una vez por sentido.
       _tram: {},

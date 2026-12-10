@@ -1,0 +1,382 @@
+{
+  "pack": "BARNA84_COLLSEROLA_ARTPACK_19",
+  "type": "art-only",
+  "baseInspected": "BARNA84_proyecto_v8.0_base.zip",
+  "baseSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "previousArtDependency": "Pack 12 ground used only for reference and scene preview; no previous asset overwritten.",
+  "engineModified": false,
+  "assets": [
+    {
+      "id": "p19_pino_pinonero",
+      "label": "Pino piñonero",
+      "category": "vegetation",
+      "path": "assets/collserola2p5d/vegetation/p19_pino_pinonero.webp",
+      "width": 268,
+      "height": 242,
+      "compressedBytes": 71626,
+      "decodedRGBABytes": 259424,
+      "sha256": "1beb5254b823abbfae304c2453c56d14068e66461594eba338b2081c8ccd762f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        21,
+        52,
+        420,
+        411
+      ],
+      "anchorPixels": [
+        134.0,
+        234.39
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 78,
+      "notes": "Existing pine variant; retain t.x,t.y,t.r,t.s and treeGrid.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        236
+      ]
+    },
+    {
+      "id": "p19_pino_carrasco",
+      "label": "Pino carrasco",
+      "category": "vegetation",
+      "path": "assets/collserola2p5d/vegetation/p19_pino_carrasco.webp",
+      "width": 214,
+      "height": 268,
+      "compressedBytes": 67190,
+      "decodedRGBABytes": 229408,
+      "sha256": "a0368f78ad857b209986850dd7d5fb52fcfd138aa9e8bd736861dfb21f148be6",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        508,
+        23,
+        817,
+        414
+      ],
+      "anchorPixels": [
+        86.8,
+        259.95
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 78,
+      "notes": "Existing pine variant; retain t.x,t.y,t.r,t.s and treeGrid.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        208,
+        262
+      ]
+    },
+    {
+      "id": "p19_encina",
+      "label": "Encina",
+      "category": "vegetation",
+      "path": "assets/collserola2p5d/vegetation/p19_encina.webp",
+      "width": 268,
+      "height": 240,
+      "compressedBytes": 103130,
+      "decodedRGBABytes": 257280,
+      "sha256": "d71d7d0d9dc6d3bce2a1e7a47edafe9189f4e8bebe53de30f8800ed3be6ebb04",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        887,
+        0,
+        1330,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        922,
+        73,
+        1294,
+        405
+      ],
+      "anchorPixels": [
+        134.0,
+        232.18
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 75,
+      "notes": "Optional visual variant of existing pine population, or separately placed scenery.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        234
+      ]
+    },
+    {
+      "id": "p19_romero",
+      "label": "Matorral de romero",
+      "category": "vegetation",
+      "path": "assets/collserola2p5d/vegetation/p19_romero.webp",
+      "width": 204,
+      "height": 128,
+      "compressedBytes": 45658,
+      "decodedRGBABytes": 104448,
+      "sha256": "65dbb6ff266cc300b6bda2b87e5ab256c1f2ce4314afc9554ba10bae4f7ee689",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        1330,
+        0,
+        1774,
+        444
+      ],
+      "sourceContentBoundsLTRB": [
+        1371,
+        167,
+        1732,
+        385
+      ],
+      "anchorPixels": [
+        102.0,
+        117.36
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 27,
+      "notes": "New decorative candidate; not an automatic tree collision replacement.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        198,
+        122
+      ]
+    },
+    {
+      "id": "p19_rocas",
+      "label": "Rocas de ladera",
+      "category": "props",
+      "path": "assets/collserola2p5d/props/p19_rocas.webp",
+      "width": 204,
+      "height": 128,
+      "compressedBytes": 41944,
+      "decodedRGBABytes": 104448,
+      "sha256": "ec77895fb6772bdccc9a9403106f0b0d0b803ed36838435ee593d24886be1447",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        27,
+        578,
+        413,
+        811
+      ],
+      "anchorPixels": [
+        100.08,
+        112.72
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 25,
+      "notes": "Visual replacement candidate for kind rock; preserve r=11 and original coordinates.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        198,
+        122
+      ]
+    },
+    {
+      "id": "p19_muro_piedra",
+      "label": "Muro de piedra seca",
+      "category": "props",
+      "path": "assets/collserola2p5d/props/p19_muro_piedra.webp",
+      "width": 268,
+      "height": 160,
+      "compressedBytes": 73216,
+      "decodedRGBABytes": 171520,
+      "sha256": "7e6f283bfa8490c0f0d1fd897be18b67a8c935526c249dc252c991a03ffdbcc0",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        469,
+        575,
+        854,
+        797
+      ],
+      "anchorPixels": [
+        134.0,
+        142.16
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 48,
+      "notes": "Decorative segment, single orientation. New solid barriers require independent placement and route checks.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        154
+      ]
+    },
+    {
+      "id": "p19_guardarrail",
+      "label": "Guardarraíl antiguo",
+      "category": "props",
+      "path": "assets/collserola2p5d/props/p19_guardarrail.webp",
+      "width": 268,
+      "height": 98,
+      "compressedBytes": 28916,
+      "decodedRGBABytes": 105056,
+      "sha256": "09c45b9bd384bb36714483a27988010be116e490694154ab166d95265a25b142",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        887,
+        444,
+        1330,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        914,
+        638,
+        1303,
+        769
+      ],
+      "anchorPixels": [
+        134.0,
+        88.56
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 31,
+      "notes": "Decorative straight segment, single orientation. Do not rotate as a general 2.5D asset.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        262,
+        92
+      ]
+    },
+    {
+      "id": "p19_torre_electrica",
+      "label": "Torre eléctrica de celosía",
+      "category": "props",
+      "path": "assets/collserola2p5d/props/p19_torre_electrica.webp",
+      "width": 205,
+      "height": 332,
+      "compressedBytes": 93174,
+      "decodedRGBABytes": 272240,
+      "sha256": "a81623bf566214d46a7d7b508106ebccd9eea9f320dc78f1807c343b44b11132",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/collserola_master.png",
+      "sourceCropLTRB": [
+        1330,
+        444,
+        1774,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        1430,
+        454,
+        1677,
+        863
+      ],
+      "anchorPixels": [
+        102.5,
+        313.2
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 150,
+      "notes": "New landmark candidate; no cables, footprint or obstruction defined automatically.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        6,
+        6,
+        199,
+        326
+      ]
+    },
+    {
+      "id": "p19_camino_tierra",
+      "label": "Camino de tierra compactada",
+      "category": "materials",
+      "path": "assets/collserola2p5d/materials/p19_camino_tierra.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 43234,
+      "decodedRGBABytes": 262144,
+      "sha256": "23a2937a4fb73b3fbbf592fdf9c7df3741cabfb72e8b10abb693b06f46e9707f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_and_gravel_seed_198419",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 5.2786,
+        "interiorMeanAbs": 5.3613,
+        "ratio": 0.9846
+      },
+      "seamY": {
+        "edgeMeanAbs": 5.4427,
+        "interiorMeanAbs": 5.3883,
+        "ratio": 1.0101
+      },
+      "notes": "Optional visual texture inside a separately defined dirt-path mask. Do not change terrainMul or road topology."
+    },
+    {
+      "id": "p19_arcen_grava",
+      "label": "Arcén de grava y piedra",
+      "category": "materials",
+      "path": "assets/collserola2p5d/materials/p19_arcen_grava.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 45212,
+      "decodedRGBABytes": 262144,
+      "sha256": "abace787c4c606b3efe5cdefd03d35eedd09583b10cb6d601eda95f0149c05a9",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_and_gravel_seed_198419",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 7.0573,
+        "interiorMeanAbs": 6.667,
+        "ratio": 1.0585
+      },
+      "seamY": {
+        "edgeMeanAbs": 6.0781,
+        "interiorMeanAbs": 6.7819,
+        "ratio": 0.8962
+      },
+      "notes": "Optional roadside shoulder material. Use a baked band derived from existing road paths; retain road width and collision geometry."
+    }
+  ]
+}

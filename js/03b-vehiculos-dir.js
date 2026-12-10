@@ -42,12 +42,46 @@
       s1430y:   { src: 'assets/vehicles/seat1430_yellow_84_8dir.webp', scale: 0.4143 },
       // pack 06 - motos con piloto (celdas 160x192): solo cuando alguien la conduce
       vespa_r:    { src: 'assets/vehicles/vespa_turquoise_ridden_8dir.webp', scale: 0.36, fh: 192, moto: 1 },
-      moby_r:     { src: 'assets/vehicles/mobylette_burgundy_ridden_8dir.webp', scale: 0.36, fh: 192, moto: 1 },
+      moby_r:     { src: 'assets/vehicles/mobylette_ridden_burgundy_22.webp', scale: 0.36, fw: 104, fh: 96, moto: 1 },   // pack 22: color granate corregido
       montesa_r:  { src: 'assets/vehicles/montesa_cota_ridden_8dir.webp', scale: 0.3729, fh: 192, moto: 1 },
       bultaco_r:  { src: 'assets/vehicles/bultaco_sherpa_ridden_8dir.webp', scale: 0.3729, fh: 192, moto: 1 },
       motopoli_r: { src: 'assets/vehicles/moto_poli_ridden_8dir.webp', scale: 0.3559, fh: 192, moto: 1 },
       vespino_r:  { src: 'assets/vehicles/vespino_alx_ridden_8dir.webp', scale: 0.3958, fh: 192, moto: 1 },
-      derbi_r:    { src: 'assets/vehicles/derbi_variant_ridden_8dir.webp', scale: 0.40, fh: 192, moto: 1 }
+      derbi_r:    { src: 'assets/vehicles/derbi_variant_ridden_8dir.webp', scale: 0.40, fh: 192, moto: 1 },
+      // pack 22: especiales
+      vargas:       { src: 'assets/vehicles/vargas_4x4_22.webp', scale: 0.4254 },
+      patrulla_open:{ src: 'assets/vehicles/patrulla_ctrl_open_22.webp', scale: 0.40, fw: 192, fh: 144 },
+      vespino_p:    { src: 'assets/vehicles/vespino_park_proxy_22.webp', scale: 0.3958, fw: 104, fh: 80, moto: 1 },
+      derbi_p:      { src: 'assets/vehicles/derbi_park_proxy_22.webp', scale: 0.40, fw: 104, fh: 80, moto: 1 },
+      // pack 22: el protagonista en cada moto (moto_protagonista)
+      'bultaco_angel': { src: 'assets/vehicles/bultaco_sherpa_rider_angel_22.webp', scale: 0.3729, fw: 128, fh: 104, moto: 1 },
+      'bultaco_merche': { src: 'assets/vehicles/bultaco_sherpa_rider_merche_22.webp', scale: 0.3729, fw: 128, fh: 104, moto: 1 },
+      'bultaco_paco': { src: 'assets/vehicles/bultaco_sherpa_rider_paco_22.webp', scale: 0.3729, fw: 128, fh: 104, moto: 1 },
+      'bultaco_toni': { src: 'assets/vehicles/bultaco_sherpa_rider_toni_22.webp', scale: 0.3729, fw: 128, fh: 104, moto: 1 },
+      'derbi_angel': { src: 'assets/vehicles/derbi_variant_rider_angel_22.webp', scale: 0.4000, fw: 116, fh: 104, moto: 1 },
+      'derbi_merche': { src: 'assets/vehicles/derbi_variant_rider_merche_22.webp', scale: 0.4000, fw: 116, fh: 104, moto: 1 },
+      'derbi_paco': { src: 'assets/vehicles/derbi_variant_rider_paco_22.webp', scale: 0.4000, fw: 116, fh: 104, moto: 1 },
+      'derbi_toni': { src: 'assets/vehicles/derbi_variant_rider_toni_22.webp', scale: 0.4000, fw: 116, fh: 104, moto: 1 },
+      'mobylette_angel': { src: 'assets/vehicles/mobylette_burgundy_rider_angel_22.webp', scale: 0.3600, fw: 104, fh: 96, moto: 1 },
+      'mobylette_merche': { src: 'assets/vehicles/mobylette_burgundy_rider_merche_22.webp', scale: 0.3600, fw: 104, fh: 96, moto: 1 },
+      'mobylette_paco': { src: 'assets/vehicles/mobylette_burgundy_rider_paco_22.webp', scale: 0.3600, fw: 104, fh: 96, moto: 1 },
+      'mobylette_toni': { src: 'assets/vehicles/mobylette_burgundy_rider_toni_22.webp', scale: 0.3600, fw: 104, fh: 96, moto: 1 },
+      'montesa_angel': { src: 'assets/vehicles/montesa_cota_rider_angel_22.webp', scale: 0.3729, fw: 128, fh: 92, moto: 1 },
+      'montesa_merche': { src: 'assets/vehicles/montesa_cota_rider_merche_22.webp', scale: 0.3729, fw: 128, fh: 92, moto: 1 },
+      'montesa_paco': { src: 'assets/vehicles/montesa_cota_rider_paco_22.webp', scale: 0.3729, fw: 128, fh: 92, moto: 1 },
+      'montesa_toni': { src: 'assets/vehicles/montesa_cota_rider_toni_22.webp', scale: 0.3729, fw: 128, fh: 92, moto: 1 },
+      'moto_poli_angel': { src: 'assets/vehicles/moto_poli_rider_angel_22.webp', scale: 0.3559, fw: 128, fh: 104, moto: 1 },
+      'moto_poli_merche': { src: 'assets/vehicles/moto_poli_rider_merche_22.webp', scale: 0.3559, fw: 128, fh: 104, moto: 1 },
+      'moto_poli_paco': { src: 'assets/vehicles/moto_poli_rider_paco_22.webp', scale: 0.3559, fw: 128, fh: 104, moto: 1 },
+      'moto_poli_toni': { src: 'assets/vehicles/moto_poli_rider_toni_22.webp', scale: 0.3559, fw: 128, fh: 104, moto: 1 },
+      'vespa_angel': { src: 'assets/vehicles/vespa_turquoise_rider_angel_22.webp', scale: 0.3600, fw: 104, fh: 88, moto: 1 },
+      'vespa_merche': { src: 'assets/vehicles/vespa_turquoise_rider_merche_22.webp', scale: 0.3600, fw: 104, fh: 88, moto: 1 },
+      'vespa_paco': { src: 'assets/vehicles/vespa_turquoise_rider_paco_22.webp', scale: 0.3600, fw: 104, fh: 88, moto: 1 },
+      'vespa_toni': { src: 'assets/vehicles/vespa_turquoise_rider_toni_22.webp', scale: 0.3600, fw: 104, fh: 88, moto: 1 },
+      'vespino_angel': { src: 'assets/vehicles/vespino_alx_rider_angel_22.webp', scale: 0.3958, fw: 104, fh: 96, moto: 1 },
+      'vespino_merche': { src: 'assets/vehicles/vespino_alx_rider_merche_22.webp', scale: 0.3958, fw: 104, fh: 96, moto: 1 },
+      'vespino_paco': { src: 'assets/vehicles/vespino_alx_rider_paco_22.webp', scale: 0.3958, fw: 104, fh: 96, moto: 1 },
+      'vespino_toni': { src: 'assets/vehicles/vespino_alx_rider_toni_22.webp', scale: 0.3958, fw: 104, fh: 96, moto: 1 },
     };
     // Vehículos que ya existían en el motor (algunos se definen en scripts posteriores, como el autobús).
     // El SEAT 1430 solo tiene arte en rojo: las versiones azul, amarilla y repintada (otro sprite) siguen con el cenital.
@@ -55,7 +89,9 @@
       r5copa: 'r5copa', seat1430: 's1430', lechera: 'lechera', blindado: 'blindado', bultaco: 'bultaco', montesa: 'montesa',
       dyane6: 'dyane', familiar: 'familiar', panda: 'panda', zeta: 'zeta', moto_poli: 'motopoli' };
     // Por color/sprite efectivo del coche (1430 azul y amarillo, coches convertidos en patrulla Zeta)
-    const DIR_VEH_BY_SPRITE = { seat1430_blue: 's1430b', seat1430_yellow: 's1430y', horizon_zeta: 'zeta', panda_urbana: 'panda' };
+    const DIR_VEH_BY_SPRITE = { seat1430_blue: 's1430b', seat1430_yellow: 's1430y', horizon_zeta: 'zeta', panda_urbana: 'panda', vargas4x4: 'vargas' };
+    // Motos aparcadas sin arte propio hasta el pack 22
+    const DIR_VEH_PARKED = { vespino: 'vespino_p', derbi: 'derbi_p' };
     // Motos con piloto: se usan solo si alguien la conduce; aparcadas, su arte vacío (o el sprite antiguo si no hay)
     const DIR_VEH_RIDDEN = { vespa: 'vespa_r', mobylette: 'moby_r', montesa: 'montesa_r', bultaco: 'bultaco_r', moto_poli: 'motopoli_r', vespino: 'vespino_r', derbi: 'derbi_r' };
 
@@ -96,9 +132,31 @@
       occupied(v) { return v === Game.player.inVehicle || !!v.isPoliceAI || (!!v.isCivilTraffic && !v.parked) || !!v.fctrl; },
       pick(v, spec) {
         const r = DIR_VEH_RIDDEN[v.specKey];
+        if (r && v === Game.player.inVehicle && typeof CharArt !== 'undefined') {     // el protagonista que conduce, con su ropa
+          const own = v.specKey + '_' + CharArt.crewIdOf(Game.player.charIdx);
+          if (DIR_VEH_PACKS[own]) return own;
+        }
         if (r && this.occupied(v)) return r;
+        if (DIR_VEH_PARKED[v.specKey] && !this.occupied(v)) return DIR_VEH_PARKED[v.specKey];
+        // patrulla de control parada: puertas abiertas
+        if (v.sprite === 'patrulla_ctrl') return Math.hypot(v.vx || 0, v.vy || 0) < 25 ? 'patrulla_open' : 'zeta';
         if (v.sprite === spec.sprite) return spec.dirPack || DIR_VEH_BY_KEY[v.specKey] || null;
         return DIR_VEH_BY_SPRITE[v.sprite] || null;   // pintura/sprite distinto: solo si hay arte para ese color
+      },
+      // Helicóptero policial (pack 22): cuerpo en 8 vistas sin girar el dibujo y rotor de 8 fases encima
+      drawHeli(ctx, x, y, hd, t) {
+        if (!this.on) return false;
+        const H = this.img._heli || (this.img._heli = Object.assign(new Image(), { src: 'assets/vehicles/heli_policial_22.webp' }));
+        const R = this.img._rotor || (this.img._rotor = Object.assign(new Image(), { src: 'assets/rotor/heli_rotor_8phase_22.webp' }));
+        if (!H.complete || !H.naturalWidth || !R.complete || !R.naturalWidth) return false;
+        const tau = Math.PI * 2, i = Math.round(((((hd % tau) + tau) % tau) / tau) * 8) % 8, s = 0.69;
+        const RP = [[162.88, 50.8], [141.39, 53.36], [126.52, 52.32], [113.83, 53.09], [93.78, 50.8], [142.46, 51.31], [126.56, 49.49], [115.11, 51.31]];
+        const ox = x - 128 * s, oy = y - 114 * s;
+        ctx.drawImage(H, (i & 3) * 256, (i >> 2) * 192, 256, 192, ox, oy, 256 * s, 192 * s);
+        const ph = Math.floor(t * 24) % 8, rx = ox + RP[i][0] * s, ry = oy + RP[i][1] * s;
+        ctx.globalAlpha = 0.8; ctx.drawImage(R, (ph & 3) * 240, (ph >> 2) * 120, 240, 120, rx - 120 * s, ry - 60 * s, 240 * s, 120 * s); ctx.globalAlpha = 1;
+        ctx.fillStyle = Math.floor(t * 4) % 2 ? '#ef4444' : '#450a0a'; ctx.beginPath(); ctx.arc(rx, ry + 4, 2.5, 0, tau); ctx.fill();
+        return true;
       },
       // Devuelve true si ha dibujado el coche; false para que el motor use el render cenital de siempre.
       draw(ctx, v, braking, tick) {

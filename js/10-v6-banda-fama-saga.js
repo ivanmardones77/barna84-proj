@@ -115,6 +115,17 @@
       count() { return Object.keys(this.m).length; },
       active() { return Object.keys(this.m).filter(id => this.m[id].down <= 0); },
       ped(id) { return Game.peds.find(p => p.crew === id); },
+      // ¿Este enemigo va a por el protagonista ahora mismo? Policía con calentón, rival provocado, en guerra o cazador,
+      // y dentro de su distancia de ataque. Los demás (rivales tranquilos, controles, esquinas ya conquistadas) se dejan en paz.
+      threat(o) {
+        const G = Game, P = G.player, pos = P.inVehicle || P;
+        if (o.crew || o.fctrl || o.hp <= 0) return false;
+        if (o.role === 'police') return P.calenton >= 1 && Math.hypot(o.x - pos.x, o.y - pos.y) < 380;
+        if (o.role !== 'rival' && o.role !== 'rival_lt') return false;
+        if (o.cornerId && G.turfCorners.some(tc => tc.id === o.cornerId && tc.conquered)) return false;
+        const pv = P.inVehicle, disguised = !!pv && (VEHICLES[pv.specKey].isCivilian || pv.repainted);
+        return (!disguised || o.role === 'rival_lt') && Ritmo.rival(o) && Math.hypot(o.x - pos.x, o.y - pos.y) < 320;
+      },
       spawn(id, near) {
         const G = Game, d = this.DEF[id], P = near || G.player, c = this.m[id];
         if (this.ped(id)) return;
@@ -164,7 +175,7 @@
           ride.forEach((id, i) => {
             const c = this.m[id], d = this.DEF[id];
             if (c.cd > 0) return;
-            const tp = G.peds.find(o => ((o.role === 'police' && P.calenton >= 1 && !o.fctrl) || ((o.role === 'rival' || o.role === 'rival_lt') && !(o.cornerId && G.turfCorners.some(tc => tc.id === o.cornerId && tc.conquered)))) && Math.hypot(o.x - v.x, o.y - v.y) < 300);
+            const tp = G.peds.find(o => this.threat(o) && Math.hypot(o.x - v.x, o.y - v.y) < 300);
             const tv = tp ? null : G.vehicles.find(o => (o.isPoliceAI || (o.isGolpe && Golpe.ph === 1) || o.vargas) && Math.hypot(o.x - v.x, o.y - v.y) < 280);
             const t = tp || tv; if (!t) return;
             c.cd = d.cd * 1.15; const a = Math.atan2(t.y - v.y, t.x - v.x);
@@ -184,7 +195,7 @@
           this.dmgT = 1;
           act.forEach(id => {
             const p = this.ped(id) || (v ? v : null); if (!p) return;
-            const n = G.peds.filter(o => (o.role === 'rival' || o.role === 'rival_lt' || (o.role === 'police' && P.calenton >= 1)) && !o.fctrl && Math.hypot(o.x - p.x, o.y - p.y) < 230).length;
+            const n = G.peds.filter(o => this.threat(o) && Math.hypot(o.x - p.x, o.y - p.y) < 230).length;
             if (n && Math.random() < Math.min(0.55, n * 0.14)) this.hurt(id, (v ? 4 : 8) + Math.random() * 6);
           });
         }

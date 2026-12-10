@@ -7,12 +7,13 @@
          por arriba se pinta después (drawOverhang), así tapa lo que pasa por detrás del edificio.
        - Cada imagen se descarga la primera vez que hace falta; si no está, se dibuja el tejado de siempre. */
     const City25 = {
-      on: /(?:^|[#&])ciudad25d(?:$|[#&])/.test(location.hash),
+      on: true,   // la ciudad 2.5D es ya la versión normal del juego (antes solo con #ciudad25d)
       base: 'assets/city2p5d/',
       img: {},
       // fachada de comercio por tipo de edificio
       shopByType: { pharmacy: 'storefronts/farmacia', bank: 'storefronts/caixa', corrupt_bar: 'storefronts/bar', bar: 'storefronts/bar', market: 'storefronts/colmado', safehouse: 'storefronts/taller', tienda: 'storefronts/recambios' },
-      fincas: ['buildings/vivienda_clasica', 'buildings/vivienda_balcones', 'buildings/vivienda_esquina', 'buildings/vivienda_tribunas', 'buildings/vivienda_ladrillo'],
+      fincas: ['buildings/vivienda_clasica', 'buildings/vivienda_balcones', 'buildings/vivienda_esquina', 'buildings/vivienda_tribunas', 'buildings/vivienda_ladrillo',
+               '../residential2p5d/fincas/p21_finca_balcones', '../residential2p5d/fincas/p21_bloque_ladrillo'],   // + pack 21 (reescaladas a la altura de las del pack 05)
       testIds: { farmacia_1: 1, banco_central: 1, bar_chato: 1, farmacia_2: 1, farmacia_raval: 1, piso_franco: 1, encants: 1 },
       shopById: { encants: 'storefronts/videoclub' },
       SHOP2: ['storefronts/carniceria', 'storefronts/panaderia', 'storefronts/tabacs', 'storefronts/colmado', 'storefronts/recambios', 'storefronts/panaderia', 'storefronts/tabacs'],   // segundo local de cada manzana compuesta   // Els Encants: compraventa de vídeos y casetes
@@ -30,6 +31,8 @@
                    parc_tibidabo: 'buildings/m17_parc_tibidabo', mirador: 'buildings/m17_mirador',
                    sagrada_familia: 'buildings/m17_sagrada_familia_1984', monumento_colon: 'buildings/m17_monumento_colon',
                    // pack 20: franja industrial del norte (Besòs)
+                   // pack 21: viviendas de la franja oeste
+                   casa_patio: '../residential2p5d/buildings/p21_casa_patio', garajes: '../residential2p5d/buildings/p21_garajes', casa_abandonada: '../residential2p5d/buildings/p21_casa_abandonada', bloque_hormigon: '../residential2p5d/buildings/p21_bloque_hormigon',
                    fabrica_besos: '../industrial2p5d/buildings/p20_fabrica_sierra', magatzem: '../industrial2p5d/buildings/p20_almacen_chapa', subestacio: '../industrial2p5d/props/p20_subestacion',
                    // edificios nuevos de la columna este
                    casa_cupula: 'neighborhoods/m07_finca_modernista_cupula', teatre_apolo: 'neighborhoods/m07_parallel_apolo',
@@ -80,7 +83,7 @@
         this.street = S;
       },
       // edificios nuevos sin tejado antiguo: siempre en 2.5D, también sin #ciudad25d
-      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1, esglesia: 1, escola: 1, fabrica_textil: 1 },
+      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1, esglesia: 1, escola: 1, fabrica_textil: 1, casa_patio: 1, garajes: 1, casa_abandonada: 1, bloque_hormigon: 1 },
       active(b) { return this.always[b.id] === 1 || (this.on && (this.testIds[b.id] === 1 || !!this.landmarks[b.id])); },
       hidesOld(b) { return this.active(b); },
       // Composición de la manzana (se calcula una vez). Una sola escala para todas las piezas, para que el píxel case.
@@ -152,7 +155,11 @@
         if (!this.groundSig()) return null;
         const d = this.district(r);
         if (kind === 'road' || kind === 'cross') return this.tex(d === 3 ? 'adoquin_raval' : (d === 2 || d === 4) ? 'asfalto_gastado' : 'asfalto');
-        if (kind === 'lot') return this.stationLot(G, c, r) ? this.tex('asfalto') : (this.tex20('solar', c, r) || this.tex('tierra'));
+        if (kind === 'lot') {
+          if (this.stationLot(G, c, r)) return this.tex('asfalto');
+          if (c >= 3 && c <= 6 && r >= 12 && r <= 15) return (r <= 13 ? this.tex21('patio_baldosa', c, r) : this.tex21('descampado', c, r)) || this.tex20('solar', c, r) || this.tex('tierra');
+          return this.tex20('solar', c, r) || this.tex('tierra');
+        }
         if (d === 4) return this.tex20('hormigon', c, r) || this.tex('hormigon');
         return this.tex(['panot_flor', 'panot_hex', 'panot_flor', 'losa_piedra', 'hormigon'][d]);
       },
@@ -181,7 +188,7 @@
             if (W && !N && !S) put('curbs/bordillo_w', 0, 0, 192, 192, x, y, K, K);
             // plazas de párking en la fila superior de los solares con gasolinera
             const lot = G.vacantLots.find(l => c >= l.tx && c < l.tx + l.tw && r === l.ty);
-            if (lot && this.stationLot(G, c, r)) put('markings/plaza_aparcamiento', 26, 26, 141, 141, x + 13, y + 13, 70, 70);
+            if (lot && this.stationLot(G, c, r)) { const pk = this.im21('markings/p21_parking_fila_eo'); if (pk) { if ((c - lot.tx) % 2 === 0) g.drawImage(pk, x, y - 48, 192, 192); } else put('markings/plaza_aparcamiento', 26, 26, 141, 141, x + 13, y + 13, 70, 70); }
             continue;
           }
           // cara del bordillo vista por la cámara (acera al norte de la calzada)
@@ -250,15 +257,30 @@
           g.restore();
         }
       },
-      railsReady() { return !!(this.im20('rails/p20_via_este_oeste') && this.im20('rails/p20_via_norte_sur') && this.im20('materials/p20_grava') && this.im20('materials/p20_solar') && this.im20('materials/p20_hormigon')); },
+      im21(k) {
+        let i = this.img['_21' + k];
+        if (!i) { i = this.img['_21' + k] = new Image(); i.decoding = 'async'; i.src = 'assets/residential2p5d/' + k + '.webp'; }
+        return i.complete && i.naturalWidth ? i : null;
+      },
+      tex21(k, c, r) {
+        if (!this.groundSig()) return null;
+        const im = this.im21('materials/p21_' + k); if (!im) return null;
+        let set = this.t20['21' + k];
+        if (!set) {
+          set = this.t20['21' + k] = []; const big = document.createElement('canvas'); big.width = big.height = 288; big.getContext('2d').drawImage(im, 0, 0, 288, 288);
+          for (let j = 0; j < 9; j++) { const t = document.createElement('canvas'); t.width = t.height = 96; t.getContext('2d').drawImage(big, (j % 3) * 96, ((j / 3) | 0) * 96, 96, 96, 0, 0, 96, 96); set.push(t); }
+        }
+        return set[(((r % 3) + 3) % 3) * 3 + (((c % 3) + 3) % 3)];
+      },
+      railsReady() { return !!(this.im21('materials/p21_descampado') && this.im21('materials/p21_patio_baldosa') && this.im21('markings/p21_parking_fila_eo') && this.im20('rails/p20_via_este_oeste') && this.im20('rails/p20_via_norte_sur') && this.im20('materials/p20_grava') && this.im20('materials/p20_solar') && this.im20('materials/p20_hormigon')); },
       // piezas sueltas (sin colisión), con su ancla y altura visible en unidades de mundo
-      A20: { 'props/p20_chimenea': [61, 313.2, 175], 'props/p20_deposito': [134, 247.3, 95], 'props/p20_vagon': [166, 172.5, 64], 'props/p20_valla_obra': [134, 146.8, 40], 'props/p20_chatarra': [134, 131.4, 40] },
+      A20: { 'r21:props/p21_muro_grafiti': [168, 199.9, 55], 'r21:props/p21_azotea': [200, 281.6, 70], 'props/p20_chimenea': [61, 313.2, 175], 'props/p20_deposito': [134, 247.3, 95], 'props/p20_vagon': [166, 172.5, 64], 'props/p20_valla_obra': [134, 146.8, 40], 'props/p20_chatarra': [134, 131.4, 40] },
       IND: [['props/p20_chimenea', 652, 168], ['props/p20_deposito', 2050, 160], ['props/p20_vagon', 1640, 3806], ['props/p20_vagon', 1810, 3806],
-            ['props/p20_valla_obra', 1236, 184], ['props/p20_valla_obra', 1644, 184], ['props/p20_chatarra', 300, 3392], ['props/p20_chatarra', 636, 3392]],
+            ['props/p20_valla_obra', 1236, 184], ['r21:props/p21_muro_grafiti', 1990, 2008], ['r21:props/p21_muro_grafiti', 560, 1532], ['r21:props/p21_azotea', 96, 822], ['props/p20_valla_obra', 1644, 184], ['props/p20_chatarra', 300, 3392], ['props/p20_chatarra', 636, 3392]],
       draw20(ctx, k, x, y) {
-        const im = this.im20(k); if (!im) return;
+        const im = k.indexOf('r21:') === 0 ? this.im21(k.slice(4)) : this.im20(k); if (!im) return;
         const a = this.A20[k], s = a[2] / (im.naturalHeight - 12), w = im.naturalWidth * s;
-        if (k.indexOf('valla') < 0) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x + 4, y, w * 0.34, Math.max(4, w * 0.08), 0, 0, 7); ctx.fill(); }
+        if (k.indexOf('valla') < 0 && k.indexOf('azotea') < 0) { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x + 4, y, w * 0.34, Math.max(4, w * 0.08), 0, 0, 7); ctx.fill(); }
         ctx.drawImage(im, Math.round(x - a[0] * s), Math.round(y - a[1] * s), Math.round(w), Math.round(im.naturalHeight * s));
       },
       ownMarkings() { return this.groundSig() >= 1; },
@@ -538,6 +560,14 @@
       },
       drawTram(ctx, t) {
         if (!this.on) return false;
+        // pack 22: tranvía azul dibujado (vista S bajando, N subiendo); si no ha cargado, el de código
+        const T = this.img._tram22 || (this.img._tram22 = Object.assign(new Image(), { src: 'assets/vehicles/tram_blau_22.webp' }));
+        if (T.complete && T.naturalWidth) {
+          const i = t.dir > 0 ? 2 : 6, s = 0.85;
+          ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.roundRect(t.x - 24, t.y - 22, 54, 84, 10); ctx.fill();
+          ctx.drawImage(T, (i & 3) * 256, (i >> 2) * 216, 256, 216, t.x - 128 * s, t.y + 22 - 145 * s, 256 * s, 216 * s);
+          return true;
+        }
         ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.beginPath(); ctx.roundRect(t.x - 26, t.y - 70, 60, 156, 10); ctx.fill();   // sombra en el suelo
         const c = this.tramSprite(t.dir > 0);
         ctx.drawImage(c, t.x - 30, t.y + 82 - (c.height / 2), 60, c.height / 2);
@@ -692,11 +722,4 @@
       }
     };
     City25.init();
-    // Se puede activar o quitar sin recargar: basta con añadir o borrar #ciudad25d en la dirección.
-    window.addEventListener('hashchange', () => {
-      const on = /(?:^|[#&])ciudad25d(?:$|[#&])/.test(location.hash);
-      if (on === City25.on) return;
-      City25.on = on;
-      if (on && !City25.street.length) City25.init();
-      if (typeof showToast === 'function') showToast(on ? '🏙️ Calle 2.5D de prueba: ACTIVADA' : '🏙️ Calle 2.5D de prueba: desactivada');
-    });
+    // (El interruptor #ciudad25d ya no existe: la ciudad 2.5D está siempre activa.)

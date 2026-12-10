@@ -1,0 +1,440 @@
+{
+  "pack": "BARNA84_RESIDENTIAL_ARTPACK_21",
+  "type": "art-only",
+  "baseInspected": "BARNA84_proyecto_v8.0_base.zip",
+  "baseSha256": "bd6b92a8cff2565ea5dc3650e763b0e796ee875ce168643e82c1955d009837ee",
+  "engineModified": false,
+  "sourceSheetSha256": "ae1d42864489d9e4ea6fb2be5bcde3a88e916535ce2d0be3acb3efcf4f48103c",
+  "assets": [
+    {
+      "id": "p21_bloque_ladrillo",
+      "label": "Bloque de ladrillo visto",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_bloque_ladrillo.webp",
+      "width": 337,
+      "height": 400,
+      "compressedBytes": 218588,
+      "decodedRGBABytes": 539200,
+      "sha256": "13e4c333de0208669da1b8fb28587446446bbe770c26b05a0c34d9e6e42fdb8d",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        0,
+        0,
+        455,
+        485
+      ],
+      "sourceContentBoundsLTRB": [
+        35,
+        14,
+        414,
+        467
+      ],
+      "anchorPixels": [
+        165.29,
+        380.48
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 220,
+      "notes": "Variante residencial para Bellvitge y Besos. Fachada con balcones. No sustituir el Piso Franco automaticamente.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        329,
+        392
+      ]
+    },
+    {
+      "id": "p21_bloque_hormigon",
+      "label": "Bloque alto de hormigon",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_bloque_hormigon.webp",
+      "width": 319,
+      "height": 464,
+      "compressedBytes": 236604,
+      "decodedRGBABytes": 592064,
+      "sha256": "7932ab4c8f1ba10a457a2482dfde7757e148a92975bf059278df0f66202526cb",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        455,
+        0,
+        875,
+        485
+      ],
+      "sourceContentBoundsLTRB": [
+        506,
+        7,
+        814,
+        463
+      ],
+      "anchorPixels": [
+        156.47,
+        442.56
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 300,
+      "notes": "Variante de bloque obrero; posible alternativa visual para bloques_besos. Conservar su huella existente.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        311,
+        456
+      ]
+    },
+    {
+      "id": "p21_finca_balcones",
+      "label": "Finca estrecha con balcones",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_finca_balcones.webp",
+      "width": 264,
+      "height": 400,
+      "compressedBytes": 170072,
+      "decodedRGBABytes": 422400,
+      "sha256": "3b5bca624dd9e44792f8177d9dab934d589420cee504fb81c9cae2bd016e4fb3",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        875,
+        0,
+        1255,
+        485
+      ],
+      "sourceContentBoundsLTRB": [
+        945,
+        19,
+        1230,
+        460
+      ],
+      "anchorPixels": [
+        127.04,
+        380.48
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 215,
+      "notes": "Finca de calle antigua, sin acceso interactivo nuevo.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        256,
+        392
+      ]
+    },
+    {
+      "id": "p21_casa_patio",
+      "label": "Casa baja con patio",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_casa_patio.webp",
+      "width": 400,
+      "height": 299,
+      "compressedBytes": 175588,
+      "decodedRGBABytes": 478400,
+      "sha256": "300fdcfec6bc53d94c58ce427a8b331a35bca08ff37ab8bf753f55f54e5c8cff",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        1255,
+        0,
+        1774,
+        485
+      ],
+      "sourceContentBoundsLTRB": [
+        1297,
+        108,
+        1764,
+        452
+      ],
+      "anchorPixels": [
+        203.84,
+        279.68
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 130,
+      "notes": "Casa y jardin unidos en el dibujo. No tratar todo el recinto como una colision nueva.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        392,
+        291
+      ]
+    },
+    {
+      "id": "p21_casa_abandonada",
+      "label": "Vivienda abandonada",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_casa_abandonada.webp",
+      "width": 320,
+      "height": 336,
+      "compressedBytes": 191638,
+      "decodedRGBABytes": 430080,
+      "sha256": "caca52b658a2003e69c6f93162179869356ea50873bf316c16d654c0018bdf98",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        0,
+        485,
+        373,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        22,
+        505,
+        361,
+        862
+      ],
+      "anchorPixels": [
+        156.96,
+        318.4
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 160,
+      "notes": "Decorado para solar existente; mantener libres las rutas y objetivos.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        312,
+        328
+      ]
+    },
+    {
+      "id": "p21_garajes",
+      "label": "Garajes con persianas",
+      "category": "buildings",
+      "path": "assets/residential2p5d/buildings/p21_garajes.webp",
+      "width": 400,
+      "height": 197,
+      "compressedBytes": 125462,
+      "decodedRGBABytes": 315200,
+      "sha256": "158b878d361d4e0cab165663db5bf5bd26f0ca8af1cbe756a8e43e22d5602b2b",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        373,
+        485,
+        858,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        385,
+        636,
+        851,
+        856
+      ],
+      "anchorPixels": [
+        200.0,
+        181.76
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 75,
+      "notes": "Cuatro puertas dibujadas, no cuatro plazas funcionales. No sustituir Garaje.spot ni modificar su capacidad.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        392,
+        189
+      ]
+    },
+    {
+      "id": "p21_azotea",
+      "label": "Azotea con antenas y tendedero",
+      "category": "props",
+      "path": "assets/residential2p5d/props/p21_azotea.webp",
+      "width": 400,
+      "height": 301,
+      "compressedBytes": 164424,
+      "decodedRGBABytes": 481600,
+      "sha256": "27752f52cb0e404f495fd50b2f17df2da12812a7b9886a2b038002a720e5c0a2",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        858,
+        485,
+        1339,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        865,
+        512,
+        1331,
+        858
+      ],
+      "anchorPixels": [
+        200.0,
+        281.6
+      ],
+      "anchorConvention": "roof_surface_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 75,
+      "notes": "Pieza de cubierta completa, no prop de suelo. Colocar solo sobre una cubierta compatible; ajustar altura/orden de dibujado.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        392,
+        293
+      ]
+    },
+    {
+      "id": "p21_muro_grafiti",
+      "label": "Muro de solar con grafitis",
+      "category": "props",
+      "path": "assets/residential2p5d/props/p21_muro_grafiti.webp",
+      "width": 336,
+      "height": 218,
+      "compressedBytes": 120158,
+      "decodedRGBABytes": 292992,
+      "sha256": "5a6a961ac0af22353b9e66dee8b961edadefadfa0e40424e6e03a5408818dfde",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "source/residential_master.png",
+      "sourceCropLTRB": [
+        1339,
+        485,
+        1774,
+        887
+      ],
+      "sourceContentBoundsLTRB": [
+        1348,
+        592,
+        1756,
+        849
+      ],
+      "anchorPixels": [
+        168.0,
+        199.9
+      ],
+      "anchorConvention": "ground_contact_estimated",
+      "suggestedVisibleHeightWorldUnits": 55,
+      "notes": "Muro de orientacion fija y decorativa. No cerrar rutas ni crear barrera sin validar.",
+      "orientation": "fixed_2p5d",
+      "visibleBoundsLTRB": [
+        8,
+        8,
+        328,
+        210
+      ]
+    },
+    {
+      "id": "p21_patio_baldosa",
+      "label": "Patio de baldosa rojiza",
+      "category": "materials",
+      "path": "assets/residential2p5d/materials/p21_patio_baldosa.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 35782,
+      "decodedRGBABytes": 262144,
+      "sha256": "8664b41df1e8afa59117455ae76686cc33e8d6792f383f1180adfc9a28a3dca6",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_seed_198421",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 3.9505,
+        "interiorMeanAbs": 4.6576,
+        "ratio": 0.8482
+      },
+      "seamY": {
+        "edgeMeanAbs": 3.8854,
+        "interiorMeanAbs": 4.6495,
+        "ratio": 0.8357
+      },
+      "notes": "Suelo modular de patio. Solo visual; no crea patios transitables por si mismo."
+    },
+    {
+      "id": "p21_descampado",
+      "label": "Tierra de descampado",
+      "category": "materials",
+      "path": "assets/residential2p5d/materials/p21_descampado.webp",
+      "width": 256,
+      "height": 256,
+      "compressedBytes": 42292,
+      "decodedRGBABytes": 262144,
+      "sha256": "9777c7ed80bf71b88082d8775d0f8a199ef072965c0c771aaba80974f6546999",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_wrapped_noise_seed_198421",
+      "repeat": "xy",
+      "worldUnitsPerTile": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "seamX": {
+        "edgeMeanAbs": 4.2578,
+        "interiorMeanAbs": 4.1255,
+        "ratio": 1.0321
+      },
+      "seamY": {
+        "edgeMeanAbs": 4.0755,
+        "interiorMeanAbs": 4.1668,
+        "ratio": 0.9781
+      },
+      "notes": "Alternativa al tile_descampado de la base; no cambia el objetivo corner_3 ni su transitabilidad."
+    },
+    {
+      "id": "p21_parking_fila_eo",
+      "label": "Aparcamiento: fila E-O",
+      "category": "markings",
+      "path": "assets/residential2p5d/markings/p21_parking_fila_eo.webp",
+      "width": 192,
+      "height": 192,
+      "compressedBytes": 228,
+      "decodedRGBABytes": 147456,
+      "sha256": "1cfd0a166503f37b216bb0d788a257705544a8a98f623afb8ed6a6b701d9c14f",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_parking_decal_seed_1984",
+      "groundPlane": true,
+      "worldUnitsPerTile": [
+        192,
+        192
+      ],
+      "notes": "Tres plazas pintadas y desgastadas; capa de suelo decorativa. No registra plazas ni cambia la logica de aparcamiento. Ajustar escala a los coches.",
+      "visibleBoundsLTRB": [
+        23,
+        53,
+        169,
+        137
+      ]
+    },
+    {
+      "id": "p21_parking_fila_ns",
+      "label": "Aparcamiento: fila N-S",
+      "category": "markings",
+      "path": "assets/residential2p5d/markings/p21_parking_fila_ns.webp",
+      "width": 192,
+      "height": 192,
+      "compressedBytes": 240,
+      "decodedRGBABytes": 147456,
+      "sha256": "e728f823a0452d9b64adb88a8519e9fbaa3809bf4b09724bce61bd069b902883",
+      "status": "candidate_pending_in_game_calibration",
+      "source": "offline_procedural_parking_decal_seed_1984",
+      "groundPlane": true,
+      "worldUnitsPerTile": [
+        192,
+        192
+      ],
+      "notes": "Tres plazas pintadas y desgastadas; capa de suelo decorativa. No registra plazas ni cambia la logica de aparcamiento. Ajustar escala a los coches.",
+      "visibleBoundsLTRB": [
+        53,
+        23,
+        137,
+        169
+      ]
+    }
+  ],
+  "referenceOnlySceneResources": [
+    "BARNA84_STREET_ARTPACK_08/assets/ground/asfalto_gastado.webp",
+    "BARNA84_STREET_ARTPACK_08/assets/ground/panot_flor.webp",
+    "BARNA84_FLEET_ARTPACK/assets/vehicles/seat600_cream_8dir.webp",
+    "BARNA84_FLEET_ARTPACK/assets/vehicles/seat127_orange_8dir.webp",
+    "BARNA84_FLEET_ARTPACK/assets/vehicles/renault4l_blue_8dir.webp",
+    "BARNA84_CHARACTER_13B_ANGEL/assets/characters/angel/idle_SE.png"
+  ]
+}

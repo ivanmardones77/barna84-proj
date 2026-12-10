@@ -1710,7 +1710,12 @@
           // pack 05: iglesia (franja norte), escuela (descampado del Paralelo) y fábrica textil (junto al puerto)
           mk({ id: 'esglesia', type: 'decor', name: 'PARRÒQUIA', tag: 'SANT ROC', x: 2232, y: 22, w: 330, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
           mk({ id: 'escola', type: 'decor', name: 'ESCOLA PÚBLICA', tag: 'EGB', x: 300, y: 1162, w: 360, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
-          mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 176, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' })
+          mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 176, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
+          // pack 21: viviendas de la franja oeste (decorado, sin puerta ni acción)
+          mk({ id: 'casa_patio', type: 'decor', name: 'CASA DEL PATI', tag: 'BESÒS', x: 8, y: 330, w: 176, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'garajes', type: 'decor', name: 'GARATGES', tag: 'LLOGUER', x: 8, y: 760, w: 176, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#cbd5e1' }),
+          mk({ id: 'casa_abandonada', type: 'decor', name: 'CASA ABANDONADA', tag: 'OKUPA', x: 8, y: 1700, w: 176, h: 170, wall: '#3f3a33', roof: '#57514c', neonColor: '#a8a29e' }),
+          mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 176, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' })
         );
         // árboles y palmeras
         this.trees = []; this.treeGrid = {};
@@ -2771,7 +2776,7 @@
               p.y += Math.sin(p.angle) * 135 * dt;
               p.walkPhase = (p.walkPhase || 0) + dt * 7;
             }
-            const target = this.peds.find(o => (o.role === 'rival' || o.role === 'rival_lt' || o.role === 'police') && Math.hypot(o.x - p.x, o.y - p.y) < 310);
+            const target = this.peds.find(o => Banda.threat(o) && Math.hypot(o.x - p.x, o.y - p.y) < 310);
             if (target && p.shootCd <= 0) {
               p.shootCd = 0.85;
               const ang = Math.atan2(target.y - p.y, target.x - p.x);

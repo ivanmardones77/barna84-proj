@@ -176,6 +176,7 @@
         ctx.globalCompositeOperation = 'source-over';
         const hx = this.x + 46, hy = this.y - 86, ang = this.hd || 0;
         ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(this.x + 14, this.y + 18, 34, 13, ang, 0, Math.PI * 2); ctx.fill();
+        if (DirVeh.drawHeli(ctx, hx, hy, this.hd || 0, G.tick)) { ctx.restore(); return; }   // pack 22: helicóptero en 8 vistas
         ctx.translate(hx, hy); ctx.rotate(this.hd || 0);
         if (V6I.ok('heli')) { const im = V6I.heli, L = 150, Wd = L * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, -L / 2, -Wd / 2, L, Wd); ctx.fillStyle = Math.floor(G.tick * 4) % 2 ? '#ef4444' : '#450a0a'; ctx.beginPath(); ctx.arc(-L / 2 + 6, 0, 3, 0, Math.PI * 2); ctx.fill(); ctx.translate(L * 0.16, 0); ctx.rotate(this.rot); if (V6I.ok('rotor')) { ctx.globalAlpha = 0.6; ctx.drawImage(V6I.rotor, -78, -78, 156, 156); ctx.rotate(0.39); ctx.globalAlpha = 0.25; ctx.drawImage(V6I.rotor, -78, -78, 156, 156); ctx.globalAlpha = 1; } ctx.fillStyle = 'rgba(200,210,230,0.09)'; ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
         ctx.fillStyle = '#16233f'; ctx.strokeStyle = '#0a0f1c'; ctx.lineWidth = 2;

@@ -1706,7 +1706,11 @@
           // franja industrial del norte (pack 20): decorado, sin puerta ni acción
           mk({ id: 'fabrica_besos', type: 'decor', name: 'FÀBRICA DEL BESÒS', tag: 'TÈXTIL', x: 300, y: 18, w: 330, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
           mk({ id: 'magatzem', type: 'decor', name: 'MAGATZEM', tag: 'NAU DE XAPA', x: 800, y: 18, w: 300, h: 150, wall: '#3f3f46', roof: '#52525b', neonColor: '#cbd5e1' }),
-          mk({ id: 'subestacio', type: 'decor', name: 'SUBESTACIÓ', tag: 'FECSA', x: 1740, y: 26, w: 280, h: 140, wall: '#3f3f46', roof: '#52525b', neonColor: '#fde047' })
+          mk({ id: 'subestacio', type: 'decor', name: 'SUBESTACIÓ', tag: 'FECSA', x: 1740, y: 26, w: 280, h: 140, wall: '#3f3f46', roof: '#52525b', neonColor: '#fde047' }),
+          // pack 05: iglesia (franja norte), escuela (descampado del Paralelo) y fábrica textil (junto al puerto)
+          mk({ id: 'esglesia', type: 'decor', name: 'PARRÒQUIA', tag: 'SANT ROC', x: 2232, y: 22, w: 330, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'escola', type: 'decor', name: 'ESCOLA PÚBLICA', tag: 'EGB', x: 300, y: 1162, w: 360, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 176, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' })
         );
         // árboles y palmeras
         this.trees = []; this.treeGrid = {};
@@ -1960,6 +1964,7 @@
         if (!this.lights) this.buildLights();
         const cam = this.camera;
         const head = (x, y, st) => {
+          if (City25.drawSemaforo(ctx, x, y, st)) return;
           ctx.fillStyle = '#0b0b0e'; ctx.fillRect(x - 4.5, y - 11, 9, 22);
           [['R', '#ef4444', -6], ['Y', '#fbbf24', 0], ['G', '#22c55e', 6]].forEach(([k, col, dy]) => {
             const on = st === k;
@@ -3375,6 +3380,7 @@
           ctx.beginPath(); ctx.ellipse(this.player.x + 3, this.player.y + 6, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
           const pWeapon = (c, ww, hh) => {
             const wi = this.player.weaponIdx || 0;
+            if (wi === 0 && !(this.player.inv && this.player.inv.cadena)) return;   // con los puños no se lleva nada en la mano
             const it = SpriteAtlas.tex[['item_chain', 'item_navaja', 'item_shotgun', 'item_molotov'][wi]];
             if (!it || !it.lw) return;
             const sc = [0.62, 0.55, 0.62, 0.55][wi], iw = it.lw * sc, ih = it.lh * sc, cd = this.player.attackCd || 0;

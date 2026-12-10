@@ -14,13 +14,14 @@
       shopByType: { pharmacy: 'storefronts/farmacia', bank: 'storefronts/caixa', corrupt_bar: 'storefronts/bar', bar: 'storefronts/bar', market: 'storefronts/colmado', safehouse: 'storefronts/taller', tienda: 'storefronts/recambios' },
       fincas: ['buildings/vivienda_clasica', 'buildings/vivienda_balcones', 'buildings/vivienda_esquina', 'buildings/vivienda_tribunas', 'buildings/vivienda_ladrillo'],
       testIds: { farmacia_1: 1, banco_central: 1, bar_chato: 1, farmacia_2: 1, farmacia_raval: 1, piso_franco: 1, encants: 1 },
-      shopById: { encants: 'storefronts/videoclub' },   // Els Encants: compraventa de vídeos y casetes
+      shopById: { encants: 'storefronts/videoclub' },
+      SHOP2: ['storefronts/carniceria', 'storefronts/panaderia', 'storefronts/tabacs', 'storefronts/colmado', 'storefronts/recambios', 'storefronts/panaderia', 'storefronts/tabacs'],   // segundo local de cada manzana compuesta   // Els Encants: compraventa de vídeos y casetes
       // pack 07: edificios completos para manzanas concretas (una sola pieza, escalada al ancho de la manzana)
       landmarks: { estacion: 'landmarks/m07_estacio_franca', bloques_besos: 'neighborhoods/m07_la_mina',
                    // pack 07 reubicado: Bellvitge en su farmacia, el Poblenou en El Trastero, el equipamiento histórico en el Banco Industrial
                    farmacia_sur: 'neighborhoods/m07_bellvitge', trastero: 'neighborhoods/m07_poblenou_industrial', banco_sur: 'neighborhoods/m07_equipamiento_historico',
                    // pack 05: el mercado
-                   mercat_sud: 'buildings/mercat',
+                   mercat_sud: 'buildings/mercat', esglesia: 'buildings/iglesia', escola: 'buildings/escola', fabrica_textil: 'buildings/fabrica_textil',
                    // pack 16: edificios con su nombre pintado
                    pension: 'buildings/m16_pension', empenos: 'buildings/m16_empenos', desguace: 'buildings/m16_desguace', lonja: 'buildings/m16_lonja',
                    nave_contrabando: 'buildings/m16_nave_contrabando', aduana: 'buildings/m16_aduana',
@@ -79,7 +80,7 @@
         this.street = S;
       },
       // edificios nuevos sin tejado antiguo: siempre en 2.5D, también sin #ciudad25d
-      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1 },
+      always: { casa_cupula: 1, teatre_apolo: 1, finca_eixample: 1, mercat_boqueria: 1, carrer_call: 1, discoteca_nova: 1, bar_port: 1, sagrada_familia: 1, monumento_colon: 1, fabrica_besos: 1, magatzem: 1, subestacio: 1, esglesia: 1, escola: 1, fabrica_textil: 1 },
       active(b) { return this.always[b.id] === 1 || (this.on && (this.testIds[b.id] === 1 || !!this.landmarks[b.id])); },
       hidesOld(b) { return this.active(b); },
       // Composición de la manzana (se calcula una vez). Una sola escala para todas las piezas, para que el píxel case.
@@ -103,6 +104,7 @@
           [f[3], b.x + b.w - iw(f[3]) * S / 2 + 6, b.y + b.h, S],
           [shop, dx, b.y + b.h + 3, S]
         ];
+        const k2 = K[5]; if (k2) { const lx = b.x + iw(f[2]) * S / 2 - 6, rx = b.x + b.w - iw(f[3]) * S / 2 + 6; L.splice(4, 0, [k2, Math.abs(dx - lx) > Math.abs(dx - rx) ? lx : rx, b.y + b.h + 3, S]); }
         return (b._c25 = L);
       },
       // la composición usa el tamaño real de las imágenes: se calcula cuando todas han cargado
@@ -110,7 +112,7 @@
         if (b._c25k) return b._c25k;
         if (this.landmarks[b.id]) return (b._c25k = [this.landmarks[b.id]]);
         const idx = Object.keys(this.testIds).indexOf(b.id), F = this.fincas, n = F.length;
-        return (b._c25k = [F[(idx * 2) % n], F[(idx * 2 + 1) % n], F[(idx * 2 + 2) % n], F[(idx * 2 + 3) % n], this.shopById[b.id] || this.shopByType[b.type] || 'storefronts/colmado']);
+        return (b._c25k = [F[(idx * 2) % n], F[(idx * 2 + 1) % n], F[(idx * 2 + 2) % n], F[(idx * 2 + 3) % n], this.shopById[b.id] || this.shopByType[b.type] || 'storefronts/colmado', this.SHOP2[idx % this.SHOP2.length]]);
       },
       ready(b) { if (b._c25) return true; const K = this.keys(b); for (let i = 0; i < K.length; i++) if (!this.im(K[i])) return false; this.layout(b); return true; },
       // Dibuja cada pieza apoyada en su punto de suelo (x centrado, y = base), recortada por encima o por debajo de clipY
@@ -362,6 +364,7 @@
           const all = G.trees.slice();
           if (ok19) this.mtDecor(G).forEach(d => all.push(Object.assign({ kind: 'deco' }, d)));
           this.IND.forEach(([k, x, y]) => all.push({ kind: 'ind', k, x, y }));
+          this.p05(G).forEach(o => all.push({ kind: 'p05', k: o.k, x: o.x, y: o.y, s: o.s }));
           // romero junto a uno de cada seis árboles del monte (visual, sin colisión)
           if (ok19) G.trees.forEach(t => { if (t.x < 0 && t.kind !== 'rock' && ((((t.x * 73856093) ^ (t.y * 19349663)) >>> 0) % 6) === 0) all.push({ kind: 'deco', k: 'vegetation/p19_romero', x: t.x + 30, y: t.y + 20 }); });
           this._treesSorted = all.sort((a, b) => a.y - b.y); this._treesN = G.trees.length; this._ok19 = ok19;
@@ -372,6 +375,7 @@
           if (Math.abs(t.x - cam.x) > hw || Math.abs(t.y - cam.y) > hh) continue;
           if (t.kind === 'deco') { this.draw19(ctx, t.k, t.x, t.y); continue; }
           if (t.kind === 'ind') { this.draw20(ctx, t.k, t.x, t.y); continue; }
+          if (t.kind === 'p05') { this.drawSprite(ctx, t.k, t.x, t.y, t.s); continue; }
           const hsh = ((t.x * 73856093) ^ (t.y * 19349663)) >>> 0;
           if (t.kind === 'rock') {
             if (ok19) { this.draw19(ctx, 'props/p19_rocas', t.x, t.y + 8, t.s * (0.85 + (hsh & 3) * 0.08)); continue; }
@@ -577,7 +581,8 @@
       // Farola del motor (todo el mapa con #ciudad25d): farola clásica 2.5D apoyada en su punto de suelo
       drawLamp(ctx, sl) {
         if (!this.on) return false;
-        const im = this.im('props/farola_clasica'); if (!im) return false;
+        const hv = ((sl.x * 7919) ^ (sl.y * 104729)) >>> 0, kf = hv % 10 < 6 ? 'props/farola_clasica' : hv % 10 < 8 ? 'props/farola_curva' : 'props/farola_triple';
+        const im = this.im(kf) || this.im('props/farola_clasica'); if (!im) return false;
         const s = 0.42, w = im.naturalWidth * s, h = im.naturalHeight * s;
         ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(sl.x + 2, sl.y + 14, 6, 2.5, 0, 0, 7); ctx.fill();
         ctx.drawImage(im, Math.round(sl.x - w / 2), Math.round(sl.y + 14 - h), Math.round(w), Math.round(h));
@@ -600,6 +605,51 @@
         ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(bt.x + 2, bt.y + 12, 10, 3, 0, 0, 7); ctx.fill();
         ctx.drawImage(im, Math.round(bt.x - w / 2), Math.round(bt.y + 12 - h), Math.round(w), Math.round(h));
         return true;
+      },
+      // Semáforo 2.5D con la luz encendida encima (el estado lo sigue decidiendo el motor)
+      drawSemaforo(ctx, x, y, st) {
+        if (!this.on) return false;
+        const im = this.im('props/semaforo'); if (!im) return false;
+        const s = 0.44, w = im.naturalWidth * s, h = im.naturalHeight * s, x0 = Math.round(x - w / 2), y0 = Math.round(y + 12 - h);
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 12, 6, 2.5, 0, 0, 7); ctx.fill();
+        ctx.drawImage(im, x0, y0, Math.round(w), Math.round(h));
+        ctx.fillStyle = '#0b0b0e'; ctx.fillRect(x0 + 4, y0 + 2, 8, 17);
+        const L = { R: ['#ef4444', 5], Y: ['#fbbf24', 10.5], G: ['#22c55e', 16] };
+        for (const k in L) { const on = st === k; ctx.fillStyle = on ? L[k][0] : 'rgba(70,70,76,0.9)'; ctx.beginPath(); ctx.arc(x0 + 8, y0 + L[k][1], 2.2, 0, 7); ctx.fill();
+          if (on) { ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.arc(x0 + 8, y0 + L[k][1], 6, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
+        return true;
+      },
+      // Boca de metro 2.5D (el nombre de la estación lo sigue poniendo el motor)
+      drawMetro(ctx, st) { return this.drawSprite(ctx, 'props/metro', st.x, st.y + 26, 0.42); },
+      // Mobiliario del pack 05 repartido por todo el mapa (decorado, sin colisión): árbol florido, jardinera y banco de
+      // piedra en las aceras bajo los edificios, señales de aparcamiento en las gasolineras, prohibido en las entradas
+      // a contramano de las calles de sentido único y vallas en el descampado del Paralelo.
+      _p05: null,
+      p05(G) {
+        if (this._p05) return this._p05;
+        const P = [], K = 96, RC = G.roadTileCols, RR = G.roadTileRows;
+        const busy = (x, y, d) => G.streetlights.some(o => Math.hypot(o.x - x, o.y - y) < d) || G.props.some(o => Math.hypot(o.x - x, o.y - y) < d + 10) ||
+          G.booths.some(o => Math.hypot(o.x - x, o.y - y) < d + 14) || P.some(o => Math.hypot(o.x - x, o.y - y) < d) ||
+          G.buildings.some(b => x > b.x - 6 && x < b.x + b.w + 6 && y > b.y - 4 && y < b.y + b.h + 8) ||
+          RC.some(c => x > c * K - 10 && x < c * K + K + 10) || RR.some(r => y > r * K - 6 && y < r * K + K + 4) || (this.zone(x, y) && y > 960);
+        const kinds = ['vegetation/arbol_florido', 'vegetation/jardinera', 'props/banco_piedra'], sc = { 'vegetation/arbol_florido': 0.5, 'vegetation/jardinera': 0.36, 'props/banco_piedra': 0.5 };
+        let n = 0;
+        G.buildings.forEach(b => {
+          if (b.cont || b.custom || b.x < 0 || b.x > 2600 || b.y > 3500) return;
+          const rr = RR.find(r => r * K >= b.y + b.h); if (rr === undefined) return;      // primera calzada bajo el edificio
+          const yb = rr * K;
+          const dx = b.doorX !== null && b.doorX !== undefined ? b.doorX : b.x + b.w / 2;
+          [b.x + 34, b.x + b.w - 34].forEach(x => {
+            if (Math.abs(x - dx) < 60) return;
+            const k = kinds[n % 3], y = yb - 14;
+            if (!busy(x, y, 40)) { P.push({ k, x, y, s: sc[k] }); n++; }
+          });
+        });
+        G.stations.forEach(st => { [[-96, -92], [96, -92]].forEach(([ox, oy]) => { const x = st.x + ox, y = st.y + oy; if (!P.some(o => Math.hypot(o.x - x, o.y - y) < 30)) P.push({ k: 'props/senal_parking', x, y, s: 0.4 }); }); });
+        for (const c in G.oneWayCols) { const down = Math.cos(G.oneWayCols[c] - Math.PI / 2) > 0; RR.forEach(r => { if (r <= 2 || r >= 36) return; const x = +c * K + K + 14, y = down ? r * K + K + 30 : r * K - 18; if (!busy(x, y, 24)) P.push({ k: 'props/senal_prohibido', x, y, s: 0.38 }); }); }
+        for (const r in G.oneWayRows) { const east = Math.cos(G.oneWayRows[r]) > 0; RC.forEach(c => { if (c <= 2) return; const x = east ? c * K + K + 26 : c * K - 26, y = +r * K - 12; if (!busy(x, y, 24)) P.push({ k: 'props/senal_prohibido', x, y, s: 0.38 }); }); }
+        [[330, 1168], [430, 1168], [632, 1168]].forEach(([x, y]) => P.push({ k: 'props/valla', x, y, s: 0.5 }));
+        return (this._p05 = P);
       },
       // Paso 1 (con los edificios). Devuelve false para usar el tejado de siempre.
       drawInside(ctx, b, G) {

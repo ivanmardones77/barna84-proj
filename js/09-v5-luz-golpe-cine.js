@@ -591,7 +591,7 @@
         }
         this.stations.forEach(s => {
           if (Math.abs(s.x - cam.x) > vw || Math.abs(s.y - cam.y) > vh + 60) return;
-          if (V5I.ok('metro')) ctx.drawImage(V5I.metro, s.x - 30, s.y - 32, 60, 60 * V5I.metro.naturalHeight / V5I.metro.naturalWidth);
+          if (City25.drawMetro(ctx, s)) {} else if (V5I.ok('metro')) ctx.drawImage(V5I.metro, s.x - 30, s.y - 32, 60, 60 * V5I.metro.naturalHeight / V5I.metro.naturalWidth);
           ctx.font = 'bold 10px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(10,10,14,0.85)'; const tw = ctx.measureText('Ⓜ ' + s.name).width + 10; ctx.fillRect(s.x - tw / 2, s.y + 30, tw, 14); ctx.fillStyle = '#fca5a5'; ctx.fillText('Ⓜ ' + s.name, s.x, s.y + 41);
         });
       },

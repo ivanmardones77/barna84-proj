@@ -37,6 +37,44 @@
         if (!a) { a = this.c25[id] = {}; ['idle', 'walk', 'run', 'combat'].forEach(k => { a[k] = this.load(`assets/characters25/${id}/${id}_${k}_8dir.webp`); }); }
         return a;
       },
+      // Arma en la mano derecha, sin girar con el mundo: posición de la mano por dirección (px de la celda respecto al pie)
+      // y orientación hacia donde mira. Con puños no se dibuja nada.
+      HAND: [[1, -40], [-16, -46], [-13, -47], [-12, -47], [0, -40], [10, -47], [14, -48], [12, -49]],
+      WPN: [['item_chain', 20], ['item_navaja', 15], ['item_shotgun', 23], ['item_molotov', 12]],
+      // Cadena dibujada eslabón a eslabón: cuelga de la mano y se balancea; al golpear, latigazo hacia donde mira
+      chain25(ctx, o, d, hx, hy) {
+        const cd = o.attackCd || 0, sw = Math.min(1, cd / 0.38), dirX = d >= 3 && d <= 5 ? -1 : (d === 2 || d === 6 ? 0.35 : 1);
+        const t0 = Date.now() / 420, L = 20, N = 9;
+        const a = Math.PI / 2 - sw * (Math.PI / 2) * (dirX >= 0 ? 1 : -1) + Math.sin(t0) * 0.12;   // ángulo desde la vertical
+        ctx.save(); ctx.lineWidth = 1.1;
+        for (let i = 1; i <= N; i++) {
+          const f = i / N, bend = (1 - sw) * f * f * 0.5 * dirX;
+          const x = hx + Math.cos(a) * L * f * (dirX || 1) * (sw ? 1 : 0.25) + bend * 6, y = hy + Math.sin(a) * L * f;
+          ctx.strokeStyle = i % 2 ? '#9ca3af' : '#6b7280';
+          ctx.beginPath(); ctx.ellipse(x, y, i % 2 ? 1.7 : 1.1, i % 2 ? 1.1 : 1.7, 0, 0, 7); ctx.stroke();
+        }
+        ctx.restore();
+      },
+      weapon25(ctx, o, d, gx, gy, S) {
+        const wi = o.weaponIdx || 0;
+        if (wi === 0 && !(o.inv && o.inv.cadena)) return;
+        if (wi === 0) { this.chain25(ctx, o, d, gx + this.HAND[d][0] * S, gy + this.HAND[d][1] * S); return; }
+        const it = SpriteAtlas.tex[this.WPN[wi][0]]; if (!it || !it.lw) return;
+        const len = this.WPN[wi][1], k = len / Math.max(it.lw, it.lh), w = it.lw * k, h = it.lh * k;
+        const hx = gx + this.HAND[d][0] * S, hy = gy + this.HAND[d][1] * S;
+        const left = d >= 3 && d <= 5, front = d === 2 || d === 6;        // hacia dónde apunta en pantalla
+        const cd = o.attackCd || 0, sw = wi < 2 ? Math.min(1, cd / 0.38) : 0, rec = wi === 2 ? Math.min(1, cd / 0.3) * 3 : 0;
+        ctx.save(); ctx.translate(hx, hy);
+        if (left) ctx.scale(-1, 1);
+        let rot;
+        if (wi === 0) rot = 1.25 - sw * 1.6 + Math.sin(Date.now() / 260) * 0.08;   // cadena colgando de la mano; al golpear, latigazo hacia delante
+        else if (wi === 1) rot = (front ? 1.1 : 0.35) - sw * 0.9;                   // navaja hacia delante y abajo
+        else if (wi === 2) rot = front ? 1.0 : 0.12;                                // escopeta casi horizontal
+        else rot = -1.2;                                                            // botella de pie
+        ctx.rotate(rot);
+        ctx.drawImage(it, -w * 0.12 - rec, -h / 2, w, h);
+        ctx.restore();
+      },
       drawCrew25(ctx, id, o, after) {
         if (typeof City25 === 'undefined' || !City25.on) return false;
         const a = this.atlas25(id); if (!this.ok(a.idle)) return false;
@@ -56,11 +94,10 @@
         if (cd > 0 && o._cd025 && this.ok(a.combat)) { im = a.combat; col = Math.min(3, ((1 - cd / o._cd025) * 4) | 0); }
         else if (moving && (run || this.ok(a.walk))) { im = run ? a.run : a.walk; col = ((o._st25 * 6 / cyc) | 0) % 6; }
         const S = this.SC25, gx = o.x, gy = o.y + 5;
-        const back = d >= 5;                                   // mirando al norte: el arma queda detrás del cuerpo
-        const wpn = () => { if (!after) return; ctx.save(); ctx.translate(gx + Math.cos(ang) * 8, gy - 30 + Math.sin(ang) * 3); ctx.rotate(ang); ctx.scale(0.8, 0.8); after(ctx, 38, 38); ctx.restore(); };
-        if (back) wpn();
+        const back = d >= 4;                                   // de espaldas o de perfil izquierdo: la mano derecha queda detrás del cuerpo
+        if (back && after) this.weapon25(ctx, o, d, gx, gy, S);
         ctx.drawImage(im, col * 96, d * 128, 96, 128, gx - 48 * S, gy - 110 * S, 96 * S, 128 * S);
-        if (!back) wpn();
+        if (!back && after) this.weapon25(ctx, o, d, gx, gy, S);
         return true;
       },
       // Protagonista. La zancada avanza con la distancia recorrida: contra una pared no "patina".

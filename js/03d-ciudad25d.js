@@ -276,7 +276,7 @@
       // piezas sueltas (sin colisión), con su ancla y altura visible en unidades de mundo
       A20: { 'r21:props/p21_muro_grafiti': [168, 199.9, 55], 'r21:props/p21_azotea': [200, 281.6, 70], 'props/p20_chimenea': [61, 313.2, 175], 'props/p20_deposito': [134, 247.3, 95], 'props/p20_vagon': [166, 172.5, 64], 'props/p20_valla_obra': [134, 146.8, 40], 'props/p20_chatarra': [134, 131.4, 40] },
       IND: [['props/p20_chimenea', 652, 168], ['props/p20_deposito', 2050, 160], ['props/p20_vagon', 1640, 3806], ['props/p20_vagon', 1810, 3806],
-            ['props/p20_valla_obra', 1236, 184], ['r21:props/p21_muro_grafiti', 1990, 2008], ['r21:props/p21_muro_grafiti', 560, 1532], ['r21:props/p21_azotea', 96, 822], ['props/p20_valla_obra', 1644, 184], ['props/p20_chatarra', 300, 3392], ['props/p20_chatarra', 636, 3392]],
+            ['props/p20_valla_obra', 1236, 184], ['r21:props/p21_muro_grafiti', 1990, 2008], ['r21:props/p21_muro_grafiti', 560, 1532], ['r21:props/p21_azotea', 88, 822], ['props/p20_valla_obra', 1644, 184], ['props/p20_chatarra', 300, 3392], ['props/p20_chatarra', 636, 3392]],
       draw20(ctx, k, x, y) {
         const im = k.indexOf('r21:') === 0 ? this.im21(k.slice(4)) : this.im20(k); if (!im) return;
         const a = this.A20[k], s = a[2] / (im.naturalHeight - 12), w = im.naturalWidth * s;

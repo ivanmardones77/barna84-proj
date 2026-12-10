@@ -443,7 +443,7 @@
         const G = Game;
         if (this.ph === 0 && this.spot) {
           const s = this.spot, tex = SpriteAtlas.tex.char_quinqui_3 || SpriteAtlas.tex.char_quinqui_0;
-          if (V6I.ok('soplon')) v6bill(ctx, 'soplon', s.x, s.y, v5pos().x < s.x, 0, 40); else if (tex) { const o = this._np || (this._np = { x: s.x, y: s.y, angle: 0 }); const pp = v5pos(); o.angle = Math.atan2(pp.y - s.y, pp.x - s.x); drawPerson(ctx, tex, o, false); }
+          if (V6I.ok('soplon')) v6bill(ctx, 'soplon', s.x, s.y, v5pos().x < s.x, 0, 40, Object.assign(s._o || (s._o = {}), { angle: Math.atan2(v5pos().y - s.y, v5pos().x - s.x) })); else if (tex) { const o = this._np || (this._np = { x: s.x, y: s.y, angle: 0 }); const pp = v5pos(); o.angle = Math.atan2(pp.y - s.y, pp.x - s.x); drawPerson(ctx, tex, o, false); }
           ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText('EL SOPLÓN', s.x + 1, s.y - 27); ctx.fillStyle = this.cd > 0 ? '#a8a29e' : '#fbbf24'; ctx.fillText('EL SOPLÓN', s.x, s.y - 28);
           ctx.font = '18px sans-serif'; ctx.fillText(this.cd > 0 ? '⏳' : '💰', s.x, s.y - 42 + Math.sin(G.tick * 3) * 3);
         }

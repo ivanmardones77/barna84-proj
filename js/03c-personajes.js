@@ -117,9 +117,10 @@
       },
       // Peatón anónimo. Devuelve false para personajes con nombre o arte NB3 importado.
       drawNPC(ctx, o, moving, role) {
+        if (o.bb === 'rival' && this.on && this.drawStory(ctx, 'rival', o.x, o.y, o, moving)) return true;      // el lugarteniente rival, con su dibujo propio
         if (!this.on || !this.ok(this.npc) || o.crew || o.hunter || o.golpeGuard || (o.bb && o.bb !== 'rival')) return false;
         let row;
-        if (o.abuela) row = o.bag === false ? 16 : 0;
+        if (o.abuela) { row = o.bag === false ? 16 : 0; if (row === 16 && this.drawStory(ctx, 'abuela_sin_bolso', o.x, o.y, o, moving)) return true; }
         else {
           const fam = this.rows[role]; if (!fam || SpriteAtlas.tex[this.key0[role]] !== this.defTex[role]) return false;
           if (o._nrRole !== role) { o._nrRole = role; o._nr = fam[(Math.random() * fam.length) | 0]; }
@@ -154,12 +155,32 @@
       // ===== Pack 15B: personajes de historia, una pose quieta mirando al sureste (64x96, pie 32,84) =====
       // Solo quietos y con #ciudad25d; si se mueven o miran a otro lado se usa el dibujo anterior.
       story: {},
-      drawStory(ctx, key, x, y) {
+      // Pack 23B: los mismos personajes en 8 direcciones (quieto) + andar generado a partir de esos dibujos.
+      // o = objeto con angle (y posición si se mueve); sin o, pose quieta mirando al sureste.
+      story8: {},
+      SE23: { cazador: 1, vigilante: 1, rival: 1, abuela_sin_bolso: 1 },
+      drawStory(ctx, key, x, y, o, moving) {
         if (typeof City25 === 'undefined' || !City25.on) return false;
-        let im = this.story[key];
-        if (!im) im = this.story[key] = this.load(`assets/story25d/story_${key}_idle_SE.webp`);
-        if (!this.ok(im)) return false;
         const S = 0.52;
+        let A = this.story8[key];
+        if (!A && this.SE23[key]) A = this.story8[key] = { idle: this.load(`assets/character25d/${key}_idle_8dir.webp`), walk: this.load(`assets/character25d/${key}_walk_8dir.webp`) };   // pack 23D (+ andar generado)
+        if (!A) A = this.story8[key] = { idle: this.load(`assets/story25d/story_${key}_idle_8dir.webp`), walk: this.load(`assets/story25d/story_${key}_walk_8dir.webp`) };
+        if (this.ok(A.idle)) {
+          let im = A.idle, col = 0, d = o ? this.dir8(o) : 1;
+          if (o && moving && this.ok(A.walk)) {
+            const lx = o._sx, ly = o._sy; o._sx = x; o._sy = y;
+            const dist = lx === undefined ? 0 : Math.hypot(x - lx, y - ly);
+            o._ss = ((o._ss || 0) + (dist > 0.05 && dist < 30 ? dist : 1.2)) % 42;
+            im = A.walk; col = ((o._ss * 6 / 42) | 0) % 6;
+          }
+          ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 5, 10, 4, 0, 0, 7); ctx.fill();
+          ctx.drawImage(im, col * 64, d * 96, 64, 96, x - 32 * S, y + 5 - 84 * S, 64 * S, 96 * S);
+          return true;
+        }
+        if (moving) return false;
+        let im = this.story[key];
+        if (!im) im = this.story[key] = this.load(this.SE23[key] ? `assets/character25d/${key}_idle_SE.webp` : `assets/story25d/story_${key}_idle_SE.webp`);
+        if (!this.ok(im)) return false;
         ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 5, 10, 4, 0, 0, 7); ctx.fill();
         ctx.drawImage(im, x - 32 * S, y + 5 - 84 * S, 64 * S, 96 * S);
         return true;

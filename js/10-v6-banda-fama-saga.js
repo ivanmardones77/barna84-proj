@@ -3,8 +3,8 @@
     const V6I = { ok(k) { const i = this[k]; return !!(i && i.complete && i.naturalWidth); } };
     lazyImages(V6I, V6I_SRC);
     V6I.vargas.lw = 64; V6I.vargas.lh = 30; V6I.patrulla.lw = 66; V6I.patrulla.lh = 42;
-    const v6bill = (ctx, key, x, y, flip, bob, hh = 38) => {
-      if (!bob && (key === 'rubio' || key === 'toni' || key === 'mudo' || key === 'soplon') && CharArt.drawStory(ctx, key, x, y)) return;
+    const v6bill = (ctx, key, x, y, flip, bob, hh = 38, o) => {
+      if ((key === 'rubio' || key === 'toni' || key === 'mudo' || key === 'soplon' || key === 'cazador' || key === 'vigilante' || key === 'rival') && CharArt.drawStory(ctx, key, x, y, o, !!bob)) return;
       const im = V6I[key], ww = hh * im.naturalWidth / im.naturalHeight;
       ctx.save(); ctx.translate(x, y + (bob || 0)); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, hh * 0.36, ww * 0.34, 3.5, 0, 0, 7); ctx.fill();
       if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -ww / 2, -hh * 0.64, ww, hh); ctx.restore();
@@ -20,7 +20,7 @@
     };
     const v6npc = (ctx, o, tex, name, col, icon, bb) => {
       const pp = v5pos(); o.angle = Math.atan2(pp.y - o.y, pp.x - o.x);
-      if (bb && V6I.ok(bb)) v6bill(ctx, bb, o.x, o.y, pp.x < o.x, 0, 40); else if (tex) drawPerson(ctx, tex, o, false);
+      if (bb && V6I.ok(bb)) v6bill(ctx, bb, o.x, o.y, pp.x < o.x, 0, 40, o); else if (tex) drawPerson(ctx, tex, o, false);
       ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText(name, o.x + 1, o.y - 27); ctx.fillStyle = col; ctx.fillText(name, o.x, o.y - 28);
       if (icon) { ctx.font = '17px sans-serif'; ctx.fillText(icon, o.x, o.y - 42 + Math.sin(Game.tick * 3 + o.x) * 3); }
     };

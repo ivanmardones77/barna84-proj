@@ -47,6 +47,12 @@
         if (k === 'radio') return type === 'corrupt_bar' ? this.im('furniture/gramola') : this.im('p10/radiocasete');
         if (k === 'planta') return this.im('p10/planta_monstera');
         if (k === 'mesa' && type === 'comisaria' && !it[7]) return this.im('p10/escritorio');
+        // mostrador de tienda (con vitrina y caja registradora) solo en tiendas: en banco, comisaría y pensión, mesas de despacho;
+        // en la nave del contrabando, banco de herramientas y armarios; en la lonja, vitrinas frigoríficas en vez de fruta
+        if (k === 'mostr' && (type === 'bank' || type === 'comisaria' || type === 'pension')) return this.im('p10/escritorio');
+        if (type === 'tienda' && k === 'mostr') return this.im('p10/banco_herramientas');
+        if (type === 'tienda' && k === 'estante') return this.im('furniture/arm');
+        if (type === 'lonja' && k === 'puesto') return this.im('furniture/vitrina');
         if (!this.FURN[k]) return null;
         return this.im('furniture/' + k);
       },
@@ -81,6 +87,15 @@
       TUBES: { tienda: 1, market: 1, comisaria: 1, mercado: 1, lonja: 1, pharmacy: 1, bank: 1 },
       decor(ctx, I) {
         if (!this.on()) return;
+        if (I.b.type === 'cine') I.room.it.forEach(it => { if (it[0] !== 'pantalla') return; const [, x, y, w, h] = it, t = Game.tick;
+          ctx.fillStyle = '#1c1917'; ctx.fillRect(x - 6, y - 40, w + 12, h + 46);                                        // marco
+          const g = ctx.createLinearGradient(x, 0, x + w, 0), k = 0.75 + 0.25 * Math.sin(t * 7) * Math.sin(t * 2.3);
+          g.addColorStop(0, `rgba(${170 * k | 0},${190 * k | 0},${220 * k | 0},1)`); g.addColorStop(0.5, `rgba(${235 * k | 0},${225 * k | 0},${200 * k | 0},1)`); g.addColorStop(1, `rgba(${160 * k | 0},${150 * k | 0},${190 * k | 0},1)`);
+          ctx.fillStyle = g; ctx.fillRect(x, y - 34, w, h + 34);
+          ctx.fillStyle = 'rgba(20,16,14,0.55)'; const sx = (t * 18) % (w + 80) - 40;                                   // siluetas de la película
+          ctx.beginPath(); ctx.ellipse(x + sx, y + h - 6, 14, 22, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + w - sx * 0.7, y + h - 10, 18, 26, 0, 0, 7); ctx.fill();
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(200,210,255,0.06)';                 // haz del proyector
+          ctx.beginPath(); ctx.moveTo(x + w * 0.4, y + h); ctx.lineTo(x + w * 0.6, y + h); ctx.lineTo(x + w * 0.56, 300); ctx.lineTo(x + w * 0.44, 300); ctx.closePath(); ctx.fill(); ctx.restore(); });
         const type = I.b.type, W = I.W, put = (k, cx, top, h) => { const im = this.im('p10/' + k); if (!im) return; const w = h * im.naturalWidth / im.naturalHeight; ctx.drawImage(im, Math.round(cx - w / 2), Math.round(top), Math.round(w), Math.round(h)); };
         if (this.TUBES[type]) { put('fluorescente', W * 0.18, -50, 18); put('fluorescente', W * 0.82, -50, 18); }
         if (this.CLOCK[type]) put('reloj_pared', W * 0.66, -44, 26);

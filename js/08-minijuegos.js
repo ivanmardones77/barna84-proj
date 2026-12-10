@@ -8,7 +8,9 @@
         d.style.cssText = 'display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.86);align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:8px';
         d.innerHTML = '<div id="mgT" class="mono" style="color:#ffb703;font-weight:700;font-size:15px;text-align:center"></div><canvas id="mgC" width="640" height="380" style="width:min(96vw,640px);background:#111;border:2px solid #ffb703;border-radius:6px;touch-action:none;cursor:crosshair"></canvas><div id="mgH" class="mono" style="color:#d6d3d1;font-size:12px;text-align:center;max-width:94vw"></div><button class="btn-84 btn-red" id="mgX" style="padding:4px 14px">✖ Salir</button>';
         document.body.appendChild(d); this.el = d; this.c = d.querySelector('#mgC'); this.g = this.c.getContext('2d');
-        const pos = (e) => { const r = this.c.getBoundingClientRect(); this.ptr.x = (e.clientX - r.left) * 640 / r.width; this.ptr.y = (e.clientY - r.top) * 380 / r.height; };
+        const pos = (e) => { const r = this.c.getBoundingClientRect(); if (this.rot) { this.ptr.x = (e.clientY - r.top) * 640 / r.height; this.ptr.y = (r.right - e.clientX) * 380 / r.width; } else { this.ptr.x = (e.clientX - r.left) * 640 / r.width; this.ptr.y = (e.clientY - r.top) * 380 / r.height; } };
+        const wrap = document.createElement('div'); wrap.id = 'mgWrap'; wrap.style.cssText = 'position:relative;flex:none'; this.c.parentNode.insertBefore(wrap, this.c); wrap.appendChild(this.c); this.wrap = wrap;
+        const refit = () => { if (this.active) this.fitCanvas(); }; window.addEventListener('resize', refit); window.addEventListener('orientationchange', () => setTimeout(refit, 250));
         this.c.addEventListener('pointerdown', e => { pos(e); this.ptr.down = true; this.ptr.jd = true; this.c.setPointerCapture && this.c.setPointerCapture(e.pointerId); e.preventDefault(); });
         this.c.addEventListener('pointermove', e => { pos(e); });
         const up = e => { pos(e); if (this.ptr.down) this.ptr.ju = true; this.ptr.down = false; };
@@ -37,9 +39,18 @@
       cancel() { this.end({ cancelled: true, win: false }); },
       fitCanvas() {
         if (!this.c) return;
-        const cssW = Math.max(320, Math.min(window.innerWidth * 0.96, 980, (window.innerHeight - 120) * 640 / 380)), dpr = window.devicePixelRatio || 1;
+        const vw = window.innerWidth, vh = window.innerHeight, dpr = window.devicePixelRatio || 1;
+        this.rot = vh > vw * 1.15;                       // móvil en vertical: se gira el minijuego
+        const cssW = this.rot ? Math.max(300, Math.min(vh - 150, vw * 0.96 * 640 / 380, 980)) : Math.max(300, Math.min(vw * 0.96, 980, (vh - 110) * 640 / 380));
+        const cssH = cssW * 380 / 640;
         const R = Math.max(1, Math.min(3, Math.ceil(cssW * dpr / 640)));
-        this.R = R; this.c.style.width = cssW + 'px'; if (this.c.width !== 640 * R) { this.c.width = 640 * R; this.c.height = 380 * R; }
+        this.R = R; this.c.style.width = cssW + 'px'; this.c.style.height = cssH + 'px';
+        if (this.wrap) {
+          this.wrap.style.width = (this.rot ? cssH : cssW) + 'px'; this.wrap.style.height = (this.rot ? cssW : cssH) + 'px';
+          this.c.style.position = 'absolute'; this.c.style.left = '0'; this.c.style.top = '0'; this.c.style.transformOrigin = '0 0';
+          this.c.style.transform = this.rot ? `translate(${cssH}px,0) rotate(90deg)` : 'none';
+        }
+        if (this.c.width !== 640 * R) { this.c.width = 640 * R; this.c.height = 380 * R; }
       },
       draw() { const R = this.R || 1; this.g.setTransform(R, 0, 0, R, 0, 0); this.g.imageSmoothingEnabled = true; this.g.imageSmoothingQuality = 'high'; this['drw_' + this.type](this.g, this.S); },
       txt(g, t, x, y, size = 16, col = '#fff', al = 'center') { g.fillStyle = col; g.font = `bold ${size}px "Chakra Petch", sans-serif`; g.textAlign = al; g.fillText(t, x, y); },

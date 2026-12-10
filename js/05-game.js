@@ -875,10 +875,10 @@
         return { x: 470, y: 600, nav: { axis: 'V', line: 470, dir: 1, wait: 0, blocked: 0 } };
       },
 
-      navSnap(p) {
+      navSnap(p, avoid) {   // avoid: eje que no se quiere (para cambiar de acera al quedarse bloqueado)
         const K = TILE_SIZE; let best = null, bd = 1e9;
-        this.roadTileCols.forEach(ci => [ci * K - 11, ci * K + K + 11].forEach(x => { const d = Math.abs(p.x - x); if (d < bd) { bd = d; best = { axis: 'V', line: x }; } }));
-        this.roadTileRows.forEach(ri => [ri * K - 11, ri * K + K + 11].forEach(y => { const d = Math.abs(p.y - y); if (d < bd) { bd = d; best = { axis: 'H', line: y }; } }));
+        if (avoid !== 'V') this.roadTileCols.forEach(ci => [ci * K - 11, ci * K + K + 11].forEach(x => { const d = Math.abs(p.x - x); if (d < bd) { bd = d; best = { axis: 'V', line: x }; } }));
+        if (avoid !== 'H') this.roadTileRows.forEach(ri => [ri * K - 11, ri * K + K + 11].forEach(y => { const d = Math.abs(p.y - y); if (d < bd) { bd = d; best = { axis: 'H', line: y }; } }));
         p.nav = { axis: best.axis, line: best.line, dir: Math.random() < 0.5 ? 1 : -1, wait: 0, blocked: 0 };
       },
 
@@ -917,7 +917,11 @@
         const oob = nx < 60 || nx > WORLD_SIZE - 60 || ny < 60 || ny > WORLD_H - 60;
         if (oob || this.collidesWorld(nx, ny, 8) || this.vehicles.some(o => o.parked && Math.abs(o.x - nx) < 26 && Math.abs(o.y - ny) < 26)) {
           n.blocked += dt;
-          if (n.blocked > 0.4) { n.dir = -n.dir; n.blocked = 0; }
+          if (n.blocked > 0.4) {
+            n.blocked = 0; const now = this.tick;
+            if (n.lastRev !== undefined && now - n.lastRev < 4) { const ax = n.axis; p.nav = null; this.navSnap(p, ax); return; }
+            n.dir = -n.dir; n.lastRev = now;
+          }
           return;
         }
         n.blocked = 0; p.x = nx; p.y = ny;
@@ -1480,6 +1484,24 @@
         else if (Math.abs(fy) > 0.9 && onC) { const lx = ci * K + K / 2 + (fy > 0 ? -22 : 22); v.x += (lx - v.x) * Math.min(1, dt * 3); }
       },
 
+      onRoadXY(x, y) {
+        if (x < 0 || x >= WORLD_SIZE || y < 0 || y >= WORLD_H) return false;
+        const c = Math.floor(x / TILE_SIZE), r = Math.floor(y / TILE_SIZE);
+        return this.roadTileCols.includes(c) || this.roadTileRows.includes(r);
+      },
+      civilReroute(v) {
+        const K = TILE_SIZE, ci = Math.floor(v.x / K), ri = Math.floor(v.y / K), opts = [];
+        const ok = (ang) => { const goH = Math.abs(Math.cos(ang)) > 0.7, req = goH ? this.oneWayRows[ri] : this.oneWayCols[ci]; return req === undefined || Math.cos(ang - req) > 0; };
+        [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach(a => {
+          if (!ok(a)) return;
+          const x = v.x + Math.cos(a) * 70, y = v.y + Math.sin(a) * 70;
+          if (this.onRoadXY(x, y) && !this.collidesWorld(x, y, 20)) opts.push(a);
+        });
+        if (!opts.length) return null;
+        const fwd = opts.filter(a => Math.cos(a - v.angle) > -0.5);      // mejor no dar media vuelta si hay otra salida
+        const L = fwd.length ? fwd : opts;
+        return L[(Math.random() * L.length) | 0];
+      },
       civilTurn(v) {
         const K = TILE_SIZE, ci = Math.floor(v.x / K), ri = Math.floor(v.y / K);
         if (!this.roadTileCols.includes(ci) || !this.roadTileRows.includes(ri)) return;
@@ -1701,21 +1723,21 @@
           mk({ id: 'discoteca_nova', type: 'decor', name: 'DISCOTECA', tag: 'SÁBADO NOCHE', x: 2240, y: 1690, w: 320, h: 260, wall: '#2e1530', roof: '#46204a', neonColor: '#f0abfc' }),
           mk({ id: 'bar_port', type: 'decor', name: 'BAR DEL PORT', tag: 'TERRAZA', x: 2240, y: 3095, w: 320, h: 260, wall: '#3b3022', roof: '#544532', neonColor: '#fca5a5' }),
           // monumentos nuevos (pack 17): decorado, sin puerta ni acción
-          mk({ id: 'sagrada_familia', type: 'decor', name: 'SAGRADA FAMÍLIA', tag: 'EN OBRAS', x: 1260, y: 22, w: 360, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'sagrada_familia', type: 'decor', name: 'SAGRADA FAMÍLIA', tag: 'EN OBRAS', x: 1272, y: 22, w: 336, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
           mk({ id: 'monumento_colon', type: 'decor', name: 'MONUMENT A COLOM', tag: 'PORTAL DE LA PAU', x: 2305, y: 3590, w: 220, h: 140, wall: '#4a4338', roof: '#5f564a', neonColor: '#fde68a' }),
           // franja industrial del norte (pack 20): decorado, sin puerta ni acción
-          mk({ id: 'fabrica_besos', type: 'decor', name: 'FÀBRICA DEL BESÒS', tag: 'TÈXTIL', x: 300, y: 18, w: 330, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
+          mk({ id: 'fabrica_besos', type: 'decor', name: 'FÀBRICA DEL BESÒS', tag: 'TÈXTIL', x: 312, y: 18, w: 318, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
           mk({ id: 'magatzem', type: 'decor', name: 'MAGATZEM', tag: 'NAU DE XAPA', x: 800, y: 18, w: 300, h: 150, wall: '#3f3f46', roof: '#52525b', neonColor: '#cbd5e1' }),
-          mk({ id: 'subestacio', type: 'decor', name: 'SUBESTACIÓ', tag: 'FECSA', x: 1740, y: 26, w: 280, h: 140, wall: '#3f3f46', roof: '#52525b', neonColor: '#fde047' }),
+          mk({ id: 'subestacio', type: 'decor', name: 'SUBESTACIÓ', tag: 'FECSA', x: 1752, y: 26, w: 268, h: 140, wall: '#3f3f46', roof: '#52525b', neonColor: '#fde047' }),
           // pack 05: iglesia (franja norte), escuela (descampado del Paralelo) y fábrica textil (junto al puerto)
           mk({ id: 'esglesia', type: 'decor', name: 'PARRÒQUIA', tag: 'SANT ROC', x: 2232, y: 22, w: 330, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
-          mk({ id: 'escola', type: 'decor', name: 'ESCOLA PÚBLICA', tag: 'EGB', x: 300, y: 1162, w: 360, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
-          mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 176, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
+          mk({ id: 'escola', type: 'decor', name: 'ESCOLA PÚBLICA', tag: 'EGB', x: 312, y: 1182, w: 336, h: 100, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 160, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
           // pack 21: viviendas de la franja oeste (decorado, sin puerta ni acción)
-          mk({ id: 'casa_patio', type: 'decor', name: 'CASA DEL PATI', tag: 'BESÒS', x: 8, y: 330, w: 176, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
-          mk({ id: 'garajes', type: 'decor', name: 'GARATGES', tag: 'LLOGUER', x: 8, y: 760, w: 176, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#cbd5e1' }),
-          mk({ id: 'casa_abandonada', type: 'decor', name: 'CASA ABANDONADA', tag: 'OKUPA', x: 8, y: 1700, w: 176, h: 170, wall: '#3f3a33', roof: '#57514c', neonColor: '#a8a29e' }),
-          mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 176, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' })
+          mk({ id: 'casa_patio', type: 'decor', name: 'CASA DEL PATI', tag: 'BESÒS', x: 8, y: 330, w: 160, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'garajes', type: 'decor', name: 'GARATGES', tag: 'LLOGUER', x: 8, y: 760, w: 160, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#cbd5e1' }),
+          mk({ id: 'casa_abandonada', type: 'decor', name: 'CASA ABANDONADA', tag: 'OKUPA', x: 8, y: 1700, w: 160, h: 170, wall: '#3f3a33', roof: '#57514c', neonColor: '#a8a29e' }),
+          mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 160, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' })
         );
         // árboles y palmeras
         this.trees = []; this.treeGrid = {};
@@ -2677,7 +2699,7 @@
             const lightStop = !blockedAhead && this.lightBlocks(v);
             if (lightStop) blockedAhead = true;
             if (blockedAhead && !lightStop && dPlayer > 110) v.blockT = (v.blockT || 0) + dt; else v.blockT = 0;
-            if (v.blockT > 6 && v.turnCd <= 0) { v.angle += (Math.random() > 0.5 ? 1 : -1) * Math.PI / 2; v.turnCd = 2; v.blockT = 0; }
+            if (v.blockT > 6 && v.turnCd <= 0) { const na = this.civilReroute(v); if (na !== null) v.angle = na; v.turnCd = 2; v.blockT = 0; }
             this.laneAssist(v, dt);
             if (blockedAhead && v.honkCd <= 0 && dPlayer < 340) {
               v.honkCd = 4.5;
@@ -2691,11 +2713,17 @@
             const nx = v.x + fwdX * v.curAiSpeed * dt;
             const ny = v.y + fwdY * v.curAiSpeed * dt;
 
-            if (!this.collidesWorld(nx, ny, 20) && nx > 48 && nx < WORLD_SIZE - 48) {
+            const offRoad = !this.onRoadXY(v.x, v.y);
+            if (offRoad) {          // se había subido a la acera: vuelve a la calzada más cercana
+              const K = TILE_SIZE, nc = this.roadTileCols.reduce((b, c) => Math.abs(c * K + 48 - v.x) < Math.abs(b * K + 48 - v.x) ? c : b), nr = this.roadTileRows.reduce((b, r) => Math.abs(r * K + 48 - v.y) < Math.abs(b * K + 48 - v.y) ? r : b);
+              v.angle = Math.abs(nc * K + 48 - v.x) < Math.abs(nr * K + 48 - v.y) ? (nc * K + 48 > v.x ? 0 : Math.PI) : (nr * K + 48 > v.y ? Math.PI / 2 : -Math.PI / 2);
+            }
+            if (!this.collidesWorld(nx, ny, 20) && nx > 48 && nx < WORLD_SIZE - 48 && (offRoad || (this.onRoadXY(nx, ny) && this.onRoadXY(nx + fwdX * 26, ny + fwdY * 26)))) {
               v.x = nx; v.y = ny;
               this.civilTurn(v);
             } else if (v.turnCd <= 0) {
-              v.angle += Math.PI / 2;
+              const na = this.civilReroute(v);
+              v.angle = na !== null ? na : v.angle + Math.PI;
               v.turnCd = 1.5;
             }
           }
@@ -3337,7 +3365,7 @@
           ctx.beginPath(); ctx.ellipse(p.x + 3, p.y + 6, 11, 7, 0, 0, Math.PI * 2); ctx.fill();
           const atlasNPC = CharArt.drawNPC(ctx, p, pMoving, roleKey);
           if (atlasNPC) {}
-          else if (p.bb && V6I.ok(p.bb)) v6bill(ctx, p.bb, p.x, p.y, Math.cos(p.angle) < -0.2, pMoving ? Math.sin((p.walkPhase || 0) * 2) * 1.2 : 0);
+          else if (p.bb && V6I.ok(p.bb)) v6bill(ctx, p.bb, p.x, p.y, Math.cos(p.angle) < -0.2, pMoving ? Math.sin((p.walkPhase || 0) * 2) * 1.2 : 0, 38, p);
           else if (hi) drawPerson(ctx, tex, p, pMoving);
           else {
             ctx.save();

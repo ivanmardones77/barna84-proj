@@ -1,0 +1,67 @@
+{
+  "schema": "barna84.runover.art.v1",
+  "status": "asset_candidate_not_integrated",
+  "engineModified": false,
+  "canvas": [
+    192,
+    192
+  ],
+  "format": "lossless WebP RGBA",
+  "shadowPainted": false,
+  "bodies": [
+    {
+      "file": "cuerpo_1.webp",
+      "identity": "obrero",
+      "visiblePixels": [
+        176,
+        35
+      ]
+    },
+    {
+      "file": "cuerpo_2.webp",
+      "identity": "vecina",
+      "visiblePixels": [
+        176,
+        39
+      ]
+    },
+    {
+      "file": "cuerpo_3.webp",
+      "identity": "policia_urbana",
+      "visiblePixels": [
+        176,
+        63
+      ]
+    },
+    {
+      "file": "cuerpo_4.webp",
+      "identity": "rival",
+      "visiblePixels": [
+        176,
+        42
+      ]
+    }
+  ],
+  "blood": [
+    {
+      "file": "sangre_1.webp",
+      "kind": "stain"
+    },
+    {
+      "file": "sangre_2.webp",
+      "kind": "stain"
+    },
+    {
+      "file": "sangre_3.webp",
+      "kind": "stain"
+    },
+    {
+      "file": "sangre_4.webp",
+      "kind": "stain"
+    },
+    {
+      "file": "sangre_arrastre.webp",
+      "kind": "drag"
+    }
+  ]
+}

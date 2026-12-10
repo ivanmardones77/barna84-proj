@@ -947,6 +947,7 @@
           this.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.9, color: i % 2 ? '#9f1239' : '#be123c', size: 5 + Math.random() * 3, spark: true });
         }
         this.gore.push({ x, y, r: 14 + 10 * P, t: 0, rot: Math.random() * 6.28, kind: 'pool', life: 60 });
+        if (car) this.gore.push({ x: x + Math.cos(ang) * 34, y: y + Math.sin(ang) * 34, r: 58, t: 1, rot: ang, kind: 'drag', life: 50 });
         const splats = car ? 9 : 6;
         for (let i = 0; i < splats; i++) {
           const a = ang + (Math.random() - 0.5) * (car ? 1.0 : 2.8), d = 12 + Math.random() * (car ? 90 : 55);
@@ -983,8 +984,11 @@
           const a = Math.min(1, g.life / 12) * 0.9;
           const rr = Math.round(185 - 95 * age), gg = Math.round(20 - 8 * age);
           ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.rot);
-          if (g.kind === 'pool') {
+          ctx.globalAlpha = Math.min(1, g.life / 12);
+          if (g.kind === 'drag') { if (window.Atr) Atr.drawDrag(ctx, g); }
+          else if (g.kind === 'pool') {
             const R = g.r * (0.5 + 0.5 * g.t);
+            if (window.Atr && Atr.drawPool(ctx, g, R)) { ctx.restore(); return; }
             const gr = ctx.createRadialGradient(0, 0, 1, 0, 0, R);
             gr.addColorStop(0, `rgba(${rr},${gg},${gg},${a})`); gr.addColorStop(0.7, `rgba(${rr - 30},${gg},${gg},${a * 0.85})`); gr.addColorStop(1, 'rgba(60,5,5,0)');
             ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(0, 0, R, R * 0.8, 0, 0, Math.PI * 2); ctx.fill();
@@ -1000,6 +1004,7 @@
           const cols = { civil: '#7c8aa5', quinqui: '#d97706', rival: '#7f1d1d', police: '#1e3a8a' };
           const body = c.burnt ? '#1c1917' : (cols[c.role] || '#7c8aa5');
           ctx.save(); ctx.globalAlpha = a; ctx.translate(c.x, c.y); ctx.rotate(c.angle);
+          if (!c.burnt && window.Atr) { ctx.rotate(-c.angle); ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(0, 4, 24, 7, 0, 0, Math.PI * 2); ctx.fill(); if (Atr.drawBody(ctx, c)) { ctx.restore(); return; } ctx.rotate(c.angle); }
           ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(2, 3, 14, 7, 0, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = c.burnt ? '#292524' : '#3f2d20'; ctx.lineWidth = 4; ctx.lineCap = 'round';
           const f = c.flip ? -1 : 1;

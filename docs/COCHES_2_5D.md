@@ -163,3 +163,6 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 
 ## Imagenes de escenas (modo historia)
 - assets/escenas/<id>.webp (prologo, s1..s4, fin_rey, fin_costa) se muestran de fondo en Escena.play con zoom lento y degradado para el texto. Carga bajo demanda (~450 KB cada una).
+
+## Atropellos (arte propio)
+- assets/atropellos/: cuerpo_1..4 (obrero, vecina, policia, rival) y sangre_1..4 + sangre_arrastre. js/20-atropellos.js (window.Atr) los dibuja desde renderGore; si no cargan, el motor usa el dibujo procedural. Los cuerpos solo se espejan segun el golpe; el atropello con coche añade la mancha de arrastre.

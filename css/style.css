@@ -88,6 +88,85 @@
     .btn-blue { background: linear-gradient(180deg, #1e426e 0%, #122845 100%); border-color: #38bdf8; }
     .btn-amber { background: linear-gradient(180deg, #78350f 0%, #451a03 100%); border-color: #fbbf24; }
 
+    /* Portada cinematográfica; la selección de personaje permanece debajo. */
+    #introPoster {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: max(24px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+      background: #110e0d url('../assets/title/poster-horizontal.webp') center / cover no-repeat;
+      isolation: isolate;
+      text-align: center;
+    }
+    #introPoster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 6, 8, .26) 0%, transparent 28%, transparent 66%, rgba(7, 6, 8, .48) 100%);
+      pointer-events: none;
+    }
+    #introPoster .intro-copy, #introPoster .intro-enter { max-width: 100%; }
+    #introPoster .intro-copy { color: #f9d99b; text-shadow: 0 3px 14px #000; }
+    #introPoster .intro-place {
+      margin: 0 0 4px;
+      font: 700 clamp(11px, 1.4vw, 16px) 'Share Tech Mono', monospace;
+      letter-spacing: .3em;
+    }
+    #introPoster h1 {
+      margin: 0;
+      color: #ffd475;
+      font: 900 clamp(3.2rem, 11vw, 9.5rem)/.87 Impact, 'Arial Black', sans-serif;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+      -webkit-text-stroke: 1px #5a2619;
+      text-shadow: 0 4px 0 #5c2115, 0 8px 22px rgba(0,0,0,.92), 0 0 36px rgba(246,139,49,.35);
+    }
+    #introPoster h1 span { color: #f47e45; }
+    #introPoster .intro-subtitle {
+      margin: 8px 0 0;
+      font: 700 clamp(16px, 2.5vw, 30px) 'Chakra Petch', sans-serif;
+      letter-spacing: .36em;
+      color: #f6e8d0;
+    }
+    #introPoster .intro-enter { display: flex; flex-direction: column; align-items: center; gap: 12px; color: #f9e3be; }
+    #introPoster .intro-enter p { margin: 0; font: 700 clamp(11px, 1.4vw, 17px) 'Share Tech Mono', monospace; letter-spacing: .17em; text-shadow: 0 2px 8px #000; }
+    #introPoster .intro-enter button {
+      min-height: 58px;
+      padding: 12px clamp(22px, 5vw, 50px);
+      border: 2px solid #ffca69;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #b94322, #69220f);
+      color: #fff4dc;
+      box-shadow: 0 4px 0 #27100a, 0 0 32px rgba(235,105,47,.42);
+      font: 700 clamp(16px, 2vw, 24px) 'Chakra Petch', sans-serif;
+      letter-spacing: .1em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #introPoster .intro-enter button:hover, #introPoster .intro-enter button:focus-visible { background: linear-gradient(180deg, #dc5a2c, #822b13); outline: 2px solid #fff3d4; outline-offset: 3px; }
+    #introPoster .intro-enter button:active { transform: translateY(3px); box-shadow: 0 1px 0 #27100a; }
+    #introPoster .intro-enter button span { margin-left: .5em; }
+    #introPoster .intro-enter small { font: 700 11px 'Share Tech Mono', monospace; letter-spacing: .16em; text-shadow: 0 2px 8px #000; }
+    @media (orientation: portrait) {
+      #introPoster { background-image: url('../assets/title/poster-vertical.webp'); }
+      #introPoster .intro-copy { margin-top: 2vh; }
+      #introPoster .intro-subtitle { letter-spacing: .22em; }
+      #introPoster .intro-enter { margin-bottom: 2vh; }
+      #introPoster .intro-enter button { max-width: calc(100vw - 32px); }
+    }
+    @media (max-height: 530px) and (orientation: landscape) {
+      #introPoster { padding-top: 12px; padding-bottom: 12px; }
+      #introPoster h1 { font-size: clamp(2.5rem, 10vh, 5rem); }
+      #introPoster .intro-enter { gap: 5px; }
+      #introPoster .intro-enter button { min-height: 42px; padding: 6px 24px; }
+    }
+
     /* TITLE & CHARACTER SELECT */
     #titleScreen {
       position: fixed;

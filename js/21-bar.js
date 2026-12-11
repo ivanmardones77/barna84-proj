@@ -43,6 +43,7 @@
       const n = 7;
       for (let i = 0; i < n; i++) { const c = this.mk(); const k = ['barra', 'barra', 'barra', 'mesa', 'mesa', 'baile', 'charla'][i % 7], s = pick(SPOTS[k]); c.x = s[0] + rnd(-6, 6); c.y = s[1] + rnd(-4, 4); c.spot = k; c.wait = rnd(1, 6); this.crowd.push(c); }
       this.syncMembers();
+      try { if (Fama.stars() >= 2 && Date.now() > this.vcd && Math.random() < 0.3) setTimeout(() => this.vargasReta(), 6000); } catch (e) { }
     },
     stop() {
       this.on = false; this.brawl = null; this.ev = null; this.crowd = []; this.fx = []; this.mem = {};
@@ -320,6 +321,30 @@
       } });
     },
 
+    // ---------- Vargas: jefe del bar ----------
+    vcd: 0,
+    vargasOk() { return window.Lucha && !Lucha.on && Date.now() > this.vcd; },
+    vargasReta() {
+      if (!this.vargasOk() || this.modalOpen() || !this.on) return;
+      openModal('☠ VARGAS TE RETA', `<p style="margin:0">El inspector se levanta de su mesa y se quita la americana. <i>"${pick(['Mucho chulito por el barrio, ¿eh? A ver qué tal sin tus amigos.', 'Aquí mando yo, chaval. Te lo voy a explicar a mi manera.', 'Me han dicho que vas de valiente. Demuéstramelo.'])}"</i></p><p style="margin:6px 0 0;color:#f87171"><b>Es un jefe: porrazo y embestida. Si ganas, se olvida de ti un buen rato.</b></p>`,
+        `<button class="btn-84 btn-amber" onclick="closeModal();Bar.vargasDuel()">🥊 ACEPTAR</button> <button class="btn-84 btn-blue" onclick="closeModal();Bar.vargasNo()">🙇 AGACHAR LA CABEZA</button>`);
+    },
+    vargasNo() { this.vcd = Date.now() + 5 * 60 * 1000; try { Fama.add(-2); } catch (e) { } showToast('🙇 "Eso me parecía." Vargas vuelve a su mesa riéndose (−fama)'); },
+    vargasDuel() {
+      if (!window.Lucha || Lucha.on) return; const G = Game, P = G.player; this.vcd = Date.now() + 8 * 60 * 1000;
+      Lucha.start({ rival: Lucha.defFromPed({ story: 'vargas' }), venue: 'bar', onEnd: (win) => {
+        if (win) {
+          P.pelas += 450; P.calenton = 0; try { G.vehicles.forEach(c => { if (c.isPoliceAI) c.gone = true; }); } catch (e) { }
+          try { Fama.add(6, 'vargas'); } catch (e) { } try { G.addScore(900, 'VARGAS TUMBADO', '#fbbf24'); } catch (e) { } G.updateHud();
+          this.crowd.forEach(c => { if (c.st !== 'leave') this.say(c.x, c.y - 38, pick(['¡AL MADERO!', '¡OLÉ!', '¡Qué paliza!']), '#fde68a', 1.6); });
+          showToast('☠ ¡Has tumbado a Vargas! Te deja 450 PTA "para que no hables" y la búsqueda queda a cero');
+        } else {
+          const lost = Math.min(P.pelas, 250); P.pelas -= lost; P.hp = Math.max(20, Math.min(P.hp, 30)); try { Fama.add(-2); } catch (e) { } G.updateHud();
+          showToast(`🤕 Vargas te da una lección. "La multa son ${lost} pesetas." Y se las queda`);
+        }
+      } });
+    },
+
     // ---------- barra ----------
     menu() {
       if (this.modalOpen()) return; const al = this.alc | 0;
@@ -408,6 +433,10 @@
   const isBar = () => !Bar.off && typeof Interior !== 'undefined' && Interior.on && Interior.b && Interior.b.type === BAR;
   const boot = () => {
     if (typeof Interior === 'undefined' || typeof CharArt === 'undefined' || typeof Int9 === 'undefined' || typeof Game === 'undefined') return setTimeout(boot, 300);
+    if (typeof window.openCorruptBarModal === 'function') {
+      const oc = window.openCorruptBarModal;
+      window.openCorruptBarModal = function () { const r = oc.apply(this, arguments); try { if (Bar.on && !Bar.off && window.Lucha) { const a = document.getElementById('modalActions'); if (a && !a.querySelector('[data-vreta]')) a.insertAdjacentHTML('beforeend', Bar.vargasOk() ? '<button class="btn-84" data-vreta="1" style="border-color:#f87171;color:#fecaca" onclick="closeModal();Bar.vargasDuel()">🥊 RETAR A VARGAS ☠</button>' : '<button class="btn-84" data-vreta="1" disabled style="opacity:.5">🥊 Vargas aún se está recuperando</button>'); } } catch (e) { } return r; };
+    }
     wrap(Interior, 'defs', function (o) {
       const d = o.call(this), r = d && d[BAR]; if (!r || Bar.off) return d;
       r.it.forEach(it => { if (it[0] === 'barra') { it[6] = 'BARRA'; it[5] = '🍺'; it[7] = () => Bar.menu(); } });

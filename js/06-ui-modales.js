@@ -1,10 +1,18 @@
-    let toastTimer = null;
+    // Avisos en cola: antes cada aviso pisaba al anterior y se perdian. Ahora se muestran uno tras otro (max. 3 en espera,
+    // los mas recientes), sin repetir el mismo texto seguido, y se acortan si hay cola para no tapar la accion.
+    let toastTimer = null, toastCur = null; const toastQ = [];
+    function toastNext() {
+      const el = document.getElementById('toastBanner'); if (!el) return;
+      if (!toastQ.length) { toastCur = null; el.style.opacity = '0'; return; }
+      toastCur = toastQ.shift(); el.textContent = toastCur; el.style.opacity = '1';
+      clearTimeout(toastTimer); toastTimer = setTimeout(toastNext, toastQ.length ? 1500 : 2800);
+    }
     function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      el.textContent = msg;
-      el.style.opacity = '1';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 2800);
+      const el = document.getElementById('toastBanner'); if (!el) return;
+      if (msg === toastCur) { clearTimeout(toastTimer); toastTimer = setTimeout(toastNext, toastQ.length ? 1500 : 2800); return; }
+      if (toastQ.length && toastQ[toastQ.length - 1] === msg) return;
+      toastQ.push(msg); if (toastQ.length > 3) toastQ.splice(0, toastQ.length - 3);
+      if (!toastCur) toastNext();
     }
 
     function openModal(title, bodyHtml, actionsHtml) {

@@ -166,3 +166,10 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 
 ## Atropellos (arte propio)
 - assets/atropellos/: cuerpo_1..4 (obrero, vecina, policia, rival) y sangre_1..4 + sangre_arrastre. js/20-atropellos.js (window.Atr) los dibuja desde renderGore; si no cargan, el motor usa el dibujo procedural. Los cuerpos solo se espejan segun el golpe; el atropello con coche añade la mancha de arrastre.
+
+## Claridad en pantalla + cámara dinámica (dic 2026)
+- Avisos (`showToast`): cola de hasta 3, sin duplicados seguidos, 1,5 s cada uno si hay cola (antes cada aviso pisaba al anterior).
+- Popups de puntos: los iguales cercanos se fusionan en "×N", se separan en vertical y hay un máximo de 8. Partículas limitadas a 200.
+- `Game.busy` (0..1): sube con combate, ataques, muchas partículas o popups. Con busy alto: se atenúan los carteles de edificios, se oculta el aviso de zona cerrada y aparece un aro bajo el jugador para localizarlo entre la sangre.
+- Cámara: se abre al haber lío (zoom -0,13 a pie, -0,05 en coche) y da un acercamiento breve (+0,12, ~0,5 s) al robar coche o fichar a alguien. Desactivable con `Game.camDyn = false`.
+- Copia previa en `_backup/pre-claridad/js`.

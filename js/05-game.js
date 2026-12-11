@@ -751,7 +751,13 @@
         const sp = Math.hypot(pvv.vx, pvv.vy), mult = 1 + (this.runCombo - 1) * 0.5 + (sp > 230 ? 0.5 : 0);
         this.stat('atropellos'); this.addScore(Math.round(base * mult / 5) * 5, this.runCombo > 1 ? `ATROPELLO ×${this.runCombo}` : 'ATROPELLO', '#f87171'); Cine.onRunOver(this.runCombo, sp, p.role);
       },
-      addPopup(x, y, text, color = '#fde047') { this.popups.push({ x, y, text, color, life: 1.2 }); },
+      // Textos flotantes: se funden con el mismo texto cercano (xN), se separan en vertical y hay un tope para que no tapen la accion.
+      addPopup(x, y, text, color = '#fde047') {
+        const P = this.popups;
+        for (let i = P.length - 1; i >= 0; i--) { const q = P[i]; if (q.base === text && q.life > 0.4 && Math.abs(q.x - x) < 90 && Math.abs(q.y - y) < 70) { q.n = (q.n || 1) + 1; q.text = text + ' ×' + q.n; q.life = 1.2; q.color = color; return; } }
+        let yy = y; for (let k = 0; k < 4 && P.some(q => q.life > 0.2 && Math.abs(q.x - x) < 120 && Math.abs(q.y - yy) < 16); k++) yy -= 16;
+        P.push({ x, y: yy, text, base: text, color, life: 1.2 }); if (P.length > 8) P.splice(0, P.length - 8);
+      },
 
       triggerPoliceRadio(msg) {
         const el = document.getElementById('policeTicker');
@@ -1180,6 +1186,7 @@
       },
 
       enterVehicleSuccess(v) {
+        this.camKick = 0.12;
         const spec = VEHICLES[v.specKey];
         const forced = v.parked && !v.owned;
         v.owned = true; v.parked = false;
@@ -2275,7 +2282,11 @@
         const lookAheadFactor = this.player.inVehicle ? 0.36 : 0.15;
         this.camera.x += (px + vx * lookAheadFactor - this.camera.x) * Math.min(1, dt * 6.5);
         this.camera.y += (py + vy * lookAheadFactor - this.camera.y) * Math.min(1, dt * 6.5);
-        const targetZoom = this.player.inVehicle ? Math.max(0.84, 1.0 - speed / 2100) : (Vivo.sit ? 0.74 : 1.05);
+        let targetZoom = this.player.inVehicle ? Math.max(0.84, 1.0 - speed / 2100) : (Vivo.sit ? 0.74 : 1.05);
+        if (this.camDyn !== false) {   // camara dinamica: se abre en peleas/persecuciones para ver quien te ataca y da un pequeno acercamiento al robar coche o fichar
+          this.camKick = (this.camKick || 0) * Math.max(0, 1 - dt * 2.4);
+          targetZoom += (this.camKick || 0) - (this.busy || 0) * (this.player.inVehicle ? 0.05 : 0.13);
+        }
         this.camera.zoom += (targetZoom - this.camera.zoom) * Math.min(1, dt * 4);
 
         this.mouse.worldX = (this.mouse.x - this.canvas.width / 2) / this.camera.zoom + this.camera.x;
@@ -2293,6 +2304,11 @@
 
         this.particles.forEach(pt => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; if (pt.spark) { pt.vx *= 0.95; pt.vy *= 0.95; } });
         this.particles = this.particles.filter(pt => pt.life > 0);
+        if (this.particles.length > 200) this.particles.splice(0, this.particles.length - 200);   // tope: tantas chispas/sangre a la vez solo tapan el juego
+        { // "ocupado": 0 en calma, 1 en pelea/persecucion/mucho efecto -> se atenuan rotulos y avisos secundarios
+          const pl = this.player, hot = (pl.calenton >= 2 ? 1 : 0) || ((pl.attackCd || 0) > 0 ? 1 : 0) || (this.particles.length > 60 ? 1 : 0) || (this.popups.length > 3 ? 1 : 0);
+          this.busy = (this.busy || 0) + (hot - (this.busy || 0)) * Math.min(1, dt * (hot ? 5 : 1.2));
+        }
         this.popups.forEach(pp => { pp.y -= 28 * dt; pp.life -= dt; });
         this.popups = this.popups.filter(pp => pp.life > 0);
         this.skidMarks.forEach(s => s.life -= dt);
@@ -3262,12 +3278,13 @@
             { const k = (b.w | 0) + 'x' + (b.h | 0); let cs = customRoof._sc && customRoof._sc[k];
               if (!cs && customRoof.width) { cs = document.createElement('canvas'); cs.width = Math.round(b.w); cs.height = Math.round(b.h); const g2 = cs.getContext('2d'); g2.imageSmoothingQuality = 'high'; g2.drawImage(customRoof, 0, 0, cs.width, cs.height); (customRoof._sc = customRoof._sc || {})[k] = cs; }
               ctx.drawImage(cs || customRoof, rx, ry, b.w, b.h); }
+            ctx.save(); ctx.globalAlpha = 1 - 0.7 * (this.busy || 0);
             ctx.fillStyle = 'rgba(10, 10, 14, 0.84)';
             ctx.fillRect(rx + 18, ry + b.h - 22, b.w - 36, 18);
             ctx.fillStyle = b.neonColor;
             ctx.font = 'bold 11px Share Tech Mono';
             ctx.textAlign = 'center';
-            ctx.fillText(`${b.name} · ${b.tag}`, rx + b.w / 2, ry + b.h - 9);
+            ctx.fillText(`${b.name} · ${b.tag}`, rx + b.w / 2, ry + b.h - 9); ctx.restore();
           } else {
             ctx.fillStyle = b.roof;
             ctx.fillRect(rx + 8, ry + 8, b.w - 16, b.h - 16);
@@ -3498,6 +3515,11 @@
           ctx.textAlign = 'center';
           ctx.fillText(pp.text, pp.x, pp.y);
         });
+
+        // Anillo bajo el jugador: en medio de la pelea siempre se ve donde estas
+        { const pv = this.player.inVehicle, qx = pv ? pv.x : this.player.x, qy = pv ? pv.y : this.player.y, R = pv ? 34 : 20, bz = this.busy || 0;
+          ctx.save(); ctx.strokeStyle = `rgba(253,230,138,${0.4 + 0.4 * bz})`; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.lineDashOffset = -this.tick * 14;
+          ctx.beginPath(); ctx.ellipse(qx, qy + (pv ? 4 : 10), R, R * 0.5, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
 
         // Objective Waypoint Arrow (for active side-mission OR campaign objective!)
         const waypoint = this.getActiveWaypoint();

@@ -138,6 +138,7 @@
           `${ok ? `<button class="btn-84 btn-green" onclick="Banda.hire('${id}')">🤝 FICHAR (${v5fmt(d.fee)} PTA)</button> ` : ''}<button class="btn-84 btn-blue" onclick="closeModal()">Luego</button>`);
       },
       hire(id) {
+        try { Game.camKick = 0.12; } catch (e) {}
         const G = Game, d = this.DEF[id];
         if (G.player.pelas < d.fee) { showToast(`💸 Te faltan ${v5fmt(d.fee - G.player.pelas)} PTA`); return; }
         G.player.pelas -= d.fee; this.m[id] = { hp: d.hp, down: 0 }; closeModal(); AudioEngine.playCash();

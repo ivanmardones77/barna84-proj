@@ -51,10 +51,10 @@
       const st = document.createElement('style');
       st.textContent = `#arena{position:fixed;inset:0;z-index:100000;background:#000;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #arena canvas{position:absolute;left:0;top:0}
-#arena .as{position:absolute;left:18px;bottom:18px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(251,191,36,.6);background:rgba(0,0,0,.25)}
-#arena .as i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(251,191,36,.55)}
-#arena .ab{position:absolute;border:2px solid #fbbf24;background:rgba(40,30,10,.8);color:#fde68a;border-radius:50%;font:bold 13px "Chakra Petch",sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.05;text-align:center}
-#arena .ab.on{background:#fbbf24;color:#1c1917}
+#arena .as{position:absolute;left:18px;bottom:18px;width:124px;height:124px;border-radius:50%;border:2px solid rgba(255,183,3,.55);background:rgba(20,18,22,.55);box-shadow:inset 0 0 14px rgba(0,0,0,.7)}
+#arena .as i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd166,#b45309);border:2px solid #fff3db;box-shadow:0 4px 10px rgba(0,0,0,.75)}
+#arena .ab{position:absolute;border:2px solid #c28b44;background:rgba(24,21,19,.86);color:#fff4de;box-shadow:0 4px 10px rgba(0,0,0,.75);border-radius:50%;font:bold 12px "Chakra Petch",sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.05;text-align:center}
+#arena .ab.on{transform:scale(.92);filter:brightness(1.35)}
 #arena .ax{position:absolute;top:8px;right:8px;border:1px solid #78716c;background:rgba(0,0,0,.6);color:#d6d3d1;border-radius:8px;padding:5px 9px;font:12px "Share Tech Mono",monospace}
 #arena.desk .as,#arena.desk .ab{display:none}`;
       document.head.appendChild(st);
@@ -68,7 +68,7 @@
       el.querySelector('.ax').addEventListener('click', () => { if (confirm('¿Huir? Cuenta como derrota.')) this.finish(false); });
       el.querySelectorAll('.ab').forEach(b => { const k = b.dataset.k; const on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = () => { this.btn[k] = false; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off); });
       const sk = el.querySelector('.as'), kn = sk.querySelector('i'), S = this.stick;
-      const mv = (e) => { const r = sk.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2); const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } S.x = dx; S.y = dy; kn.style.transform = `translate(${dx * 46}px,${dy * 46}px)`; };
+      const mv = (e) => { const r = sk.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2); const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } S.x = dx; S.y = dy; kn.style.transform = `translate(${dx * 38}px,${dy * 38}px)`; };
       sk.addEventListener('pointerdown', e => { e.preventDefault(); S.id = e.pointerId; try { sk.setPointerCapture(e.pointerId); } catch (x) { } mv(e); });
       sk.addEventListener('pointermove', e => { if (S.id === e.pointerId) mv(e); });
       const up = () => { S.id = null; S.x = S.y = 0; kn.style.transform = ''; }; sk.addEventListener('pointerup', up); sk.addEventListener('pointercancel', up);

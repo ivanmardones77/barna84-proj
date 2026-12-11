@@ -1,6 +1,6 @@
 /* ===== LUCHA 1 CONTRA 1 (estilo recreativa de los 90, versión quinqui) =====
    Pantalla lateral propia (640x360 lógicos), dos asaltos ganados, 45 s por asalto.
-   Controles: ◀ ▶ moverse · ▲ saltar · ▼ agacharse · PUÑO · PATADA · GUARDIA · PODER
+   Controles: joystick (izq./der. moverse, arriba saltar, abajo agacharse) · PUÑO · PATADA · GUARDIA · PODER
    Teclado: A/D o flechas, W salto, S agacharse, J puño, K patada, L guardia, I poder (U también).
    Poderes (gastan MALA LECHE, la barra de abajo):
      PODER solo ........ LITRONAZO (lanza una litrona; también ↓ ↘ → + PUÑO)
@@ -114,23 +114,26 @@
       const st = document.createElement('style');
       st.textContent = `#lucha{position:fixed;inset:0;z-index:100000;background:#050407;display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Chakra Petch",sans-serif}
 #lucha canvas{display:block;image-rendering:auto;background:#000}
-#lucha .lpad{flex:none;margin-top:28px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;box-sizing:border-box;gap:10px}
-#lucha .lgrp{display:grid;gap:8px}
-#lucha .ldir{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px)}
-#lucha .lact{grid-template-columns:repeat(2,78px);grid-template-rows:repeat(2,58px)}
-#lucha .lb{border:2px solid #fbbf24;background:rgba(40,30,10,.82);color:#fde68a;border-radius:12px;font:bold 13px "Chakra Petch",sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.05;text-align:center}
-#lucha .lb.on{background:#fbbf24;color:#1c1917}
-#lucha .lb.p{border-color:#f87171;color:#fecaca;background:rgba(80,10,10,.82)} #lucha .lb.g{border-color:#60a5fa;color:#bfdbfe;background:rgba(10,30,70,.82)}
+#lucha .lpad{flex:none;margin-top:28px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;padding:10px 14px;box-sizing:border-box;gap:10px}
+#lucha .lzone{position:relative;width:46vw;max-width:260px;height:190px;touch-action:none}
+#lucha .ljb{position:absolute;left:14px;bottom:14px;width:124px;height:124px;border-radius:50%;background:rgba(20,18,22,.55);border:2px solid rgba(255,183,3,.55);box-shadow:inset 0 0 14px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center}
+#lucha .ljk{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd166,#b45309);border:2px solid #fff3db;box-shadow:0 4px 10px rgba(0,0,0,.75)}
+#lucha .lact{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+#lucha .lrow{display:flex;gap:9px;align-items:center}
+#lucha .lb{width:66px;height:66px;border-radius:50%;background:rgba(24,21,19,.86);border:2px solid #c28b44;color:#fff4de;font:700 11px/1.08 "Chakra Petch",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.75);transition:transform .06s}
+#lucha .lb.big{width:84px;height:84px;font-size:12px;border-width:3px}
+#lucha .lb.on{transform:scale(.92);filter:brightness(1.35)}
+#lucha .lb.p{border-color:#f87171} #lucha .lb.g{border-color:#60a5fa}
 #lucha .lx{position:absolute;top:8px;right:8px;z-index:2;border:1px solid #78716c;background:rgba(0,0,0,.6);color:#d6d3d1;border-radius:8px;padding:5px 9px;font:12px "Share Tech Mono",monospace}
 #lucha .lk{color:#a8a29e;font:12px "Share Tech Mono",monospace;text-align:center;padding:8px}
 #lucha.land .lpad{position:absolute;left:0;right:0;bottom:0;margin:0;pointer-events:none;opacity:.78}
-#lucha.land .lpad .lb{pointer-events:auto}
+#lucha.land .lpad .lb,#lucha.land .lpad .lzone{pointer-events:auto}
 #lucha.desk .lpad{display:none}`;
       document.head.appendChild(st);
       const el = document.createElement('div'); el.id = 'lucha';
       el.innerHTML = `<canvas></canvas><button class="lx">🏳 RENDIRSE</button>
-<div class="lpad"><div class="lgrp ldir"><span></span><div class="lb" data-k="up">▲</div><span></span><div class="lb" data-k="left">◀</div><div class="lb" data-k="down">▼</div><div class="lb" data-k="right">▶</div></div>
-<div class="lgrp lact"><div class="lb" data-k="punch">👊<br>PUÑO</div><div class="lb" data-k="kick">🦶<br>PATADA</div><div class="lb g" data-k="guard">🛡<br>GUARDIA</div><div class="lb p" data-k="power">🍾<br>PODER</div></div></div>
+<div class="lpad"><div class="lzone"><div class="ljb"><div class="ljk"></div></div></div>
+<div class="lact"><div class="lrow"><div class="lb g" data-k="guard">🛡<br>GUARDIA</div><div class="lb p" data-k="power">🍾<br>PODER</div></div><div class="lrow"><div class="lb" data-k="kick">🦶<br>PATADA</div><div class="lb big" data-k="punch">👊<br>PUÑO</div></div></div></div>
 <div class="lk">A/D moverse · W saltar · S agacharse · J puño · K patada · L guardia · I poder (→ ▲ ▼ + poder)</div>`;
       document.body.appendChild(el); this.el = el; this.cv = el.querySelector('canvas'); this.g = this.cv.getContext('2d');
       el.querySelector('.lx').addEventListener('click', () => { if (confirm('¿Te rindes? Cuenta como derrota.')) this.quit(); });
@@ -138,6 +141,12 @@
         const k = b.dataset.k, on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = (e) => { this.btn[k] = false; b.classList.remove('on'); };
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
       });
+      const zone = el.querySelector('.lzone'), base = el.querySelector('.ljb'), knob = el.querySelector('.ljk'); let jid = null;
+      const jmove = (e) => { const r = base.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2); const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } knob.style.transform = `translate(${dx * 38}px,${dy * 38}px)`; this.btn.right = dx > 0.35; this.btn.left = dx < -0.35; this.btn.up = dy < -0.6; this.btn.down = dy > 0.55; };
+      const jend = () => { jid = null; knob.style.transform = ''; this.btn.left = this.btn.right = this.btn.up = this.btn.down = false; };
+      zone.addEventListener('pointerdown', e => { e.preventDefault(); jid = e.pointerId; try { zone.setPointerCapture(e.pointerId); } catch (x) { } jmove(e); });
+      zone.addEventListener('pointermove', e => { if (jid === e.pointerId) jmove(e); });
+      zone.addEventListener('pointerup', jend); zone.addEventListener('pointercancel', jend);
       const KM = { KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', KeyW: 'up', ArrowUp: 'up', Space: 'up', KeyS: 'down', ArrowDown: 'down', KeyJ: 'punch', KeyK: 'kick', KeyL: 'guard', KeyI: 'power', KeyU: 'power', Escape: 'esc' };
       const kd = (e) => { if (!this.on) return; const k = KM[e.code]; if (k) { this.keys[k] = true; e.preventDefault(); } e.stopImmediatePropagation(); };
       const ku = (e) => { if (!this.on) return; const k = KM[e.code]; if (k) this.keys[k] = false; e.stopImmediatePropagation(); };
@@ -153,7 +162,7 @@
       this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; this.cv.style.marginTop = '0px';
       this.cv.width = Math.round(LW * R); this.cv.height = Math.round(LH * R); this.R = R; this.bgC = null;
       const s = port ? Math.min(1.25, Math.max(0.85, vw / 390)) : Math.min(1, vh / 420);
-      this.el.querySelectorAll('.lgrp').forEach(gp => { gp.style.transform = `scale(${s.toFixed(2)})`; gp.style.transformOrigin = gp.classList.contains('ldir') ? 'left bottom' : 'right bottom'; });
+      this.el.querySelectorAll('.lzone,.lact').forEach(gp => { gp.style.transform = `scale(${s.toFixed(2)})`; gp.style.transformOrigin = gp.classList.contains('lzone') ? 'left bottom' : 'right bottom'; });
     },
     inp(k) { return !!(this.keys[k] || this.btn[k]); },
     pressed(k) { return this.inp(k) && !this.prev[k]; },
@@ -377,6 +386,13 @@
       g.save(); g.translate(f.x, GY + f.y);
       if ((f.stun > 0 || f.st === 'hit') && f.st !== 'ko') g.translate(-f.face * 3 * Math.sin(this.pt * 60), 0);
       g.scale(f.face, 1);
+      if (side) {   // arte de lucha propio: sin rotar el cuerpo salvo embestida y gancho
+        const r = a && a.dash && at > a.s ? 0.3 : a && a.up && at > a.s ? -0.25 : 0; g.rotate(r);
+        if (f.st === 'win') g.translate(0, -Math.abs(Math.sin(this.pt * 6)) * 10);
+        this.blitSide(g, side, f, a, at); g.restore();
+        if (f.st === 'ko' && f.y === 0) { g.font = '16px sans-serif'; g.textAlign = 'center'; for (let i = 0; i < 3; i++) { const an = this.pt * 3 + i * 2.1; g.fillText('★', f.x - f.face * 40 + Math.cos(an) * 18, GY - 26 + Math.sin(an) * 6); } }
+        return;
+      }
       let rot = 0, sy = 1, img = A.idle, col = A.idleCol || 0;
       const bh = BODY, sh = -bh * 0.72, hip = -bh * 0.46;
       if (f.st === 'walk') { img = A.walk; col = (A.walk0 || 0) + ((f.ph * 1.2) | 0) % A.wc; }
@@ -415,11 +431,24 @@
       if (!CharArt.ok(img)) return; const row = 0;
       g.save(); g.scale(sc, sc * sy); g.drawImage(img, col * A.cw, row * A.ch, A.cw, A.ch, -A.fx, -A.fy, A.cw, A.ch); g.restore();
     },
-    blitSide(g, im, f, a, at) {   // arte futuro: celdas 160x200, pie (80,190), 8 columnas, filas según ART_SPEC
-      const rows = { idle: 0, walk: 1, punch: 2, kick: 3, block: 4, crouch: 5, jump: 6, hit: 7, ko: 8, special: 9 };
-      let r = rows.idle, n = 4;
-      if (a) { r = a.leg ? rows.kick : a.cost ? rows.special : rows.punch; n = 4; } else if (f.st === 'walk') { r = rows.walk; n = 6; } else if (f.guard) { r = rows.block; n = 2; } else if (f.crouch) { r = rows.crouch; n = 2; } else if (f.st === 'jump') { r = rows.jump; n = 3; } else if (f.st === 'hit' || f.stun > 0) { r = rows.hit; n = 2; } else if (f.st === 'ko' || f.st === 'down' || f.st === 'air') { r = rows.ko; n = 3; }
-      const c = a ? Math.min(n - 1, (at / (ATK[f.atk.k].s + ATK[f.atk.k].a) * (n - 1)) | 0) : ((this.pt * 8) | 0) % n, s = BODY / 170;
+    blitSide(g, im, f, a, at) {   // celdas 160x200, pie (80,190), filas: 0 quieto 1 andar 2 puño 3 patada 4 guardia 5 agachado 6 salto 7 golpe 8 KO 9 poder
+      let r = 0, c = ((this.pt / 0.16) | 0) % 4;
+      if (a) {
+        const k = f.atk.k, ph = at < a.s ? (at / a.s < 0.5 ? 0 : 1) : at < a.s + a.a ? 2 : 3;
+        if (a.dash) { r = 1; c = ((at / 0.1) | 0) % 6; }
+        else if (k === 'airkick') { r = 3; c = 2; }
+        else if (a.leg) { r = 3; c = ph; }
+        else if (a.proj || (a.cost && !a.up && !a.multi)) { r = 9; c = ph; }
+        else if (a.multi) { r = 2; c = ((at / 0.07) | 0) % 2 ? 2 : 1; }
+        else { r = 2; c = a.up ? Math.max(1, Math.min(2, ph)) : ph; }
+      }
+      else if (f.st === 'ko' || f.st === 'down' || f.st === 'air') { r = 8; c = f.y < -40 ? 0 : f.y < 0 ? 1 : 2; }
+      else if (f.st === 'hit' || f.stun > 0) { r = 7; c = f.stun > 0.15 ? 1 : 0; }
+      else if (f.st === 'jump' || f.y < 0) { r = 6; c = f.vy < -150 ? 0 : f.vy < 150 ? 1 : 2; }
+      else if (f.guard) { r = 4; c = 1; }
+      else if (f.crouch) { r = 5; c = 1; }
+      else if (f.st === 'walk') { r = 1; c = ((f.ph * 1.2) | 0) % 6; }
+      const s = BODY / 138;
       g.drawImage(im, c * 160, r * 200, 160, 200, -80 * s, -190 * s, 160 * s, 200 * s);
     },
     limb(g, A, kind, a, at, y0, bh, back) {
@@ -445,6 +474,8 @@
     },
     drawProj(g, p) {
       g.save(); g.translate(p.x, p.y);
+      const bt = Art.bottle || (Art.bottle = CharArt.load('assets/lucha/botella.webp'));
+      if (CharArt.ok(bt)) { g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); } g.rotate(p.t * 18 * Math.sign(p.vx)); g.drawImage(bt, -24, -12, 47, 24); g.restore(); return; }
       g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); }
       g.rotate(p.t * 18 * Math.sign(p.vx)); g.fillStyle = '#166534'; g.fillRect(-6, -14, 12, 22); g.fillRect(-3, -22, 6, 9); g.fillStyle = '#fbbf24'; g.fillRect(-6, -6, 12, 7); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(-4, -12, 2, 16);
       g.restore();

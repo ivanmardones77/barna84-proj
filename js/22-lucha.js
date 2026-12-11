@@ -50,7 +50,7 @@
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
     NPC_SIDE: { 0: 'bar_mujer', 1: 'bar_obrero', 2: 'bar_mujer', 3: 'bar_borracho', 8: 'bar_rival', 9: 'bar_rival', 10: 'bar_rival', 11: 'bar_rival', 12: 'bar_obrero', 13: 'bar_mujer', 14: 'bar_borracho', 15: 'bar_macarra' },
-    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1 }, w9: {},
+    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     sideImg(id) {
@@ -490,7 +490,7 @@
     },
     drawProj(g, p) {
       g.save(); g.translate(p.x, p.y);
-      const own = p.o && p.o.def && p.o.def._art && p.o.def._art.id, ob = own && Art.ownBottle(own), bt = ob || Art.bottle || (Art.bottle = CharArt.load('assets/lucha/botella.webp'));
+      const own = p.o && p.o.def && p.o.def._art && (p.o.def._art.sideId || p.o.def._art.id), ob = own && Art.ownBottle(own), bt = ob || Art.bottle || (Art.bottle = CharArt.load('assets/lucha/botella.webp'));
       if (CharArt.ok(bt)) { g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); } g.rotate(p.t * 18 * Math.sign(p.vx)); { const bw = Math.min(47, bt.naturalWidth), bh = bw * bt.naturalHeight / bt.naturalWidth; g.drawImage(bt, -bw / 2, -bh / 2, bw, bh); } g.restore(); return; }
       g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); }
       g.rotate(p.t * 18 * Math.sign(p.vx)); g.fillStyle = '#166534'; g.fillRect(-6, -14, 12, 22); g.fillRect(-3, -22, 6, 9); g.fillStyle = '#fbbf24'; g.fillRect(-6, -6, 12, 7); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(-4, -12, 2, 16);

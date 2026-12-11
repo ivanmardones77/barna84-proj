@@ -204,3 +204,5 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Luchadores genéricos: los clientes del bar y quinquis/matones de la calle buscan `assets/lucha/bar_obrero|bar_borracho|bar_macarra|bar_rival|bar_mujer_side.webp` según su aspecto (`LuchaArt.NPC_SIDE`); El Rubio y La Toñi buscan `rubio_side.webp` y `toni_banda_side.webp`. Si no existen, siguen con el dibujo provisional.
 - Pulso con arte (pack 25, `js/25-pulso.js`): 5 escenas en `assets/mg/pulso_00..04.webp`; se funde entre empate y ventaja según la barra, tiembla y saltan chispas al machacar; victoria/derrota con su escena. Barra fina arriba para no tapar las caras. Lógica sin cambios.
 - bar_obrero: hoja del usuario (obreros y mecánicos del bar/calle) con poder LLAVAZO (llave inglesa, cuerpo a cuerpo, fila ancha `bar_obrero_side9.webp`).
+- bar_borracho: hoja del usuario (vecinos y comerciantes) + su botella; la fila de quieto traía 7 poses y se usan 4 repartidas (la herramienta ya lo hace sola).
+- bar_macarra: hoja del usuario (quinquis jóvenes del bar y de la calle) + su botella.

@@ -41,7 +41,9 @@ for c in frames[1:]:
     else: cur.append(c)
 rows.append(cur)
 print('filas',[len(r) for r in rows],'extras',[c[0] for c in extras])
-assert [len(r) for r in rows][:9]==[4,6,4,4,2,2,3,2,3] and len(rows)==10 and 3<=len(rows[9])<=8, 'la hoja no sigue el orden 4,6,4,4,2,2,3,2,3 + poder'
+assert len(rows)==10 and [len(r) for r in rows][1:9]==[6,4,4,2,2,3,2,3] and len(rows[0])>=4 and 3<=len(rows[9])<=8, 'la hoja no sigue el orden 4,6,4,4,2,2,3,2,3 + poder'
+if len(rows[0])>4:   # quieto con más poses: se cogen 4 repartidas
+    r0=sorted(rows[0],key=lambda c:c[1][1].start); idx=[round(i*(len(r0)-1)/3) for i in range(4)]; rows[0]=[r0[i] for i in idx]; print('quieto: se usan las poses',idx)
 def crop(c):
     s=c[1]; m=(lab[s]==c[2]); px=cut[s].copy(); px[...,3]=(px[...,3]*m).astype(np.uint8); return Image.fromarray(px,'RGBA'),m,s
 idle_h=np.median([c[1][0].stop-c[1][0].start for c in rows[0]])

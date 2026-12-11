@@ -136,10 +136,10 @@
     startBrawl(a, b, solo) {
       a.st = 'fight'; a.fhp = solo ? (a.hpMax || 40) : 40; a.dance = false;
       if (b) { b.st = 'fight'; b.fhp = 40; b.dance = false; }
-      this.brawl = { a, b, solo: !!solo, t: 0, hit: 0, pIn: !!solo, pHit: 0, bet: null, hurt: 0, ally: 0 };
+      const B0 = this.brawl = { a, b, solo: !!solo, t: 0, hit: 0, pIn: !!solo, pHit: 0, bet: null, hurt: 0, ally: 0 };
       const mx = b ? (a.x + b.x) / 2 : a.x, my = b ? (a.y + b.y) / 2 : a.y;
       this.say(mx, my - 44, solo ? '¡¡TE VOY A…!!' : '¡¡BRONCA!!', '#f87171', 1.8);
-      if (!solo) { showToast('🥊 ¡Bronca en el bar! Puedes separarlos, apostar o meterte'); for (const n of this.crowd) { if (n === a || n === b || n.st === 'leave' || n.special) continue; n.watch = true; const ang = rnd(0, 6.28), r = rnd(46, 66); n.wx = clamp(mx + Math.cos(ang) * r, 30, W - 30); n.wy = clamp(my + Math.sin(ang) * r, 100, H - 40); } }
+      if (!solo) { showToast('🥊 ¡Bronca en el bar! Puedes separarlos, apostar o meterte'); setTimeout(() => { if (this.brawl === B0 && !this.modalOpen() && !(window.Lucha && Lucha.on)) this.brawlMenu(); }, 900); for (const n of this.crowd) { if (n === a || n === b || n.st === 'leave' || n.special) continue; n.watch = true; const ang = rnd(0, 6.28), r = rnd(46, 66); n.wx = clamp(mx + Math.cos(ang) * r, 30, W - 30); n.wy = clamp(my + Math.sin(ang) * r, 100, H - 40); } }
     },
     brawlTick(dt) {
       const B = this.brawl, G = Game, P = G.player, p = Interior.P, a = B.a, b = B.b; B.t += dt;
@@ -247,9 +247,9 @@
       if (this.off || !this.on) return null;
       const p = Interior.P, B = this.brawl;
       if (B && B.pIn) { return this.pseudo(B.a, '🥊', 'PEGAR', () => this.hit()); }
-      let best = null, bd = 32;
+      let best = null, bd = 40;
       const consider = (n, it) => { const d = Math.hypot(n.x - p.x, n.y - p.y); if (d < bd) { bd = d; best = it; } };
-      if (B && !B.solo) { [B.a, B.b].forEach(n => consider(n, this.pseudo(n, '🥊', 'BRONCA', () => this.brawlMenu()))); return best; }
+      if (B && !B.solo) { bd = 80; [B.a, B.b].forEach(n => consider(n, this.pseudo(n, '🥊', 'BRONCA', () => this.brawlMenu()))); if (best) return best; bd = 32; }
       for (const n of this.crowd) {
         if (n.st === 'leave' || n.st === 'lie' || n.st === 'fight') continue;
         if (n.special === 'soplon') consider(n, this.pseudo(n, '🕵️', 'ESCUCHAR 50 PTA', () => this.soplonTrato(n)));

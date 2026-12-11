@@ -47,6 +47,8 @@
     SIDE_H: { angel: 138, merche: 134, toni: 128, paco: 128, vargas: 125, rival: 127, mudo: 108 },
     TEST: {}, N9: { mudo: 5 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
+    // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
+    NPC_SIDE: { 0: 'bar_mujer', 1: 'bar_obrero', 2: 'bar_mujer', 3: 'bar_borracho', 8: 'bar_rival', 9: 'bar_rival', 10: 'bar_rival', 11: 'bar_rival', 12: 'bar_obrero', 13: 'bar_mujer', 14: 'bar_borracho', 15: 'bar_macarra' },
     OWN_BOTTLE: { toni: 1, paco: 1, merche: 1 }, ob: {}, WIDE9: { rival: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
@@ -60,7 +62,7 @@
       if (a.crew) { const s = C.atlas25(a.crew); A = { idle: s.idle, walk: s.walk, combat: s.combat, wc: 6, cw: 96, ch: 128, fx: 48, fy: 110, top: 16 }; }
       else if (a.story) { const k = a.story, se = C.SE23 && C.SE23[k]; const base = se ? `assets/character25d/${k}` : `assets/story25d/story_${k}`; A = { idle: C.load(`${base}_idle_8dir.webp`), walk: C.load(`${base}_walk_8dir.webp`), wc: 6, cw: 64, ch: 96, fx: 32, fy: 84, top: 10 }; }
       else { const row = a.npc != null ? a.npc : 8; let im = C.npc25[row]; if (!im) im = C.npc25[row] = C.load(`assets/npc25d/${C.NPC25[row]}_8dir.webp`); A = { idle: im, walk: im, idleCol: 0, wc: 4, walk0: 1, cw: 64, ch: 96, fx: 32, fy: 84, top: 10 }; }
-      A.sc = BODY / (A.fy - A.top); A.id = a.crew || (a.story === 'toni' ? 'toni_banda' : a.story) || ('npc' + (a.npc != null ? a.npc : 8));
+      A.sc = BODY / (A.fy - A.top); A.sideId = a.npc != null ? Art.NPC_SIDE[a.npc] : null; A.id = a.crew || (a.story === 'toni' ? 'toni_banda' : a.story) || ('npc' + (a.npc != null ? a.npc : 8));
       const c = COL[A.id] || def.col || ['#44403c', '#3b4a63']; A.jacket = c[0]; A.pants = c[1];
       return (def._art = A);
     }
@@ -392,7 +394,7 @@
     shadow(g, f) { const s = clamp(1 + f.y / 260, 0.4, 1); g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(f.x, GY + 2, 34 * s, 8 * s, 0, 0, 7); g.fill(); },
     drawF(g, f) {
       const A = Art.get(f.def), sc = A.sc, a = f.atk ? ATK[f.atk.k] : null, at = f.atk ? f.atk.t : 0;
-      const side = Art.sideImg(A.id); f._sh = Art.SIDE_H[A.id] || 138;
+      const sid = A.sideId || A.id, side = Art.sideImg(sid); f._sh = Art.SIDE_H[sid] || 128;
       g.save(); g.translate(f.x, GY + f.y);
       if ((f.stun > 0 || f.st === 'hit') && f.st !== 'ko') g.translate(-f.face * 3 * Math.sin(this.pt * 60), 0);
       g.scale(f.face, 1);

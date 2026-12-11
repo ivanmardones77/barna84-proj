@@ -207,3 +207,4 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - bar_borracho: hoja del usuario (vecinos y comerciantes) + su botella; la fila de quieto traía 7 poses y se usan 4 repartidas (la herramienta ya lo hace sola).
 - bar_macarra: hoja del usuario (quinquis jóvenes del bar y de la calle) + su botella.
 - El Rubio: hoja del usuario en `assets/lucha/rubio_side.webp` + su botella (entrenamientos del bar). La herramienta ahora agrupa filas por solape vertical y separa figuras pegadas probando cortes hasta dejar dos figuras grandes.
+- La Toñi (`toni_banda`): hoja del usuario + fila de poder ancha; en los entrenamientos usa LLAVAZO (llave inglesa) y gancho.

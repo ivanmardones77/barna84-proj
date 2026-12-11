@@ -50,7 +50,7 @@
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
     NPC_SIDE: { 0: 'bar_mujer', 1: 'bar_obrero', 2: 'bar_mujer', 3: 'bar_borracho', 8: 'bar_rival', 9: 'bar_rival', 10: 'bar_rival', 11: 'bar_rival', 12: 'bar_obrero', 13: 'bar_mujer', 14: 'bar_borracho', 15: 'bar_macarra' },
-    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1, rubio: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1 }, w9: {},
+    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1, rubio: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1, toni_banda: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     sideImg(id) {

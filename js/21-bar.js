@@ -347,7 +347,7 @@
 
     // ---------- banda: prueba de fuerza (El Mudo) y entrenamientos ----------
     tcd: {},
-    memberDef(id, lvl) { const d = Banda.DEF[id]; return { name: d.name, art: { story: id }, lvl: lvl || 'normal', hp: id === 'mudo' ? 130 : 100, specials: id === 'mudo' ? ['abrazo'] : id === 'rubio' ? ['litronazo', 'cabezazo'] : ['litronazo', 'gancho'] }; },
+    memberDef(id, lvl) { const d = Banda.DEF[id]; return { name: d.name, art: { story: id }, lvl: lvl || 'normal', hp: id === 'mudo' ? 130 : 100, specials: id === 'mudo' ? ['abrazo'] : id === 'rubio' ? ['litronazo', 'cabezazo'] : id === 'toni' ? ['llave', 'gancho'] : ['litronazo', 'gancho'] }; },
     pruebaFuerza(id) {
       if (!window.Lucha || Lucha.on) return; try { closeModal(); } catch (e) { } const d = Banda.DEF[id], G = Game, P = G.player;
       if ((this.tcd['pf_' + id] || 0) > Date.now()) return showToast(`${d.name} aún se está riendo de la última vez. Vuelve en un rato`);

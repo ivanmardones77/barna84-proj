@@ -226,3 +226,12 @@ Copia previa en `_backup/pre-escala-coches/`; parche reproducible `_backup/patch
   `DirVeh.vk()` agranda el dibujo y la sombra: turismos y furgonetas ×1.32, autobús/basura/limusina ×1.15, motos ×1.12.
   La colisión (spec.w/h) no cambia para no atascarse en carriles (±22 px) ni aceras. Ajustable en `VK_CAR`, `VK_BIG`, `VK_MOTO`.
 - Tercera pasada (a petición): VK_CAR 1.6, VK_BIG 1.3, VK_MOTO 1.25 (un turismo ≈ 2 veces la altura de un personaje).
+
+## Merche nueva en el mapa 2.5D (dic 2026)
+Merche del mapa pasa al diseño de las peleas (melena rizada por los hombros, chaqueta vaquera, pantalón ancho).
+- Andar: frente (hoja del usuario, 6 de 8), perfil (pack 30, 6 de 8), espaldas (pack 31, 6 de 8), diagonales SE/NE (Magnific, Space "BARNA 84 · Merche mapa").
+- Quieta: frente (pack 30, pantalón igualado de color), espaldas/perfil/diagonales (Magnific).
+- Correr y golpe: Magnific (Nano Banana 2) en las 5 vistas. Correr frente 1 = contacto izquierdo reflejado (el generado salió de lado).
+- Vistas izquierdas (SW, W, NW) = reflejo de SE, E, NE.
+- Recorte: fondo blanco por inundación desde el borde + huecos blancos interiores + limpieza de halo; altura normalizada (quieta 94, andar 93, correr 91, golpe 92 px de celda), pie en (48,110), centrado por el torso.
+- Script reproducible y originales en `_backup/arte_original/merche_magnific/` (build.py, cut.py). Anteriores en `_backup/pre-merche-nueva/`.

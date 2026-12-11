@@ -160,7 +160,7 @@
       },
       // Escala de dibujo frente a los personajes: los coches medían poco más que una persona de alto.
       // Solo el dibujo y la sombra; la colisión (spec.w/h) no cambia para no atascarse en carriles y aceras.
-      VK_CAR: 1.32, VK_BIG: 1.15, VK_MOTO: 1.12,
+      VK_CAR: 1.6, VK_BIG: 1.3, VK_MOTO: 1.25,
       vk(P) { return P.moto ? this.VK_MOTO : (P.fw || 160) >= 224 ? this.VK_BIG : this.VK_CAR; },
       // Devuelve true si ha dibujado el coche; false para que el motor use el render cenital de siempre.
       draw(ctx, v, braking, tick) {

@@ -225,3 +225,4 @@ Copia previa en `_backup/pre-escala-coches/`; parche reproducible `_backup/patch
 - Segunda pasada: los coches seguían pequeños frente a los personajes (un turismo medía poco más que una persona de alto).
   `DirVeh.vk()` agranda el dibujo y la sombra: turismos y furgonetas ×1.32, autobús/basura/limusina ×1.15, motos ×1.12.
   La colisión (spec.w/h) no cambia para no atascarse en carriles (±22 px) ni aceras. Ajustable en `VK_CAR`, `VK_BIG`, `VK_MOTO`.
+- Tercera pasada (a petición): VK_CAR 1.6, VK_BIG 1.3, VK_MOTO 1.25 (un turismo ≈ 2 veces la altura de un personaje).

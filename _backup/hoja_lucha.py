@@ -41,7 +41,7 @@ for c in frames[1:]:
     else: cur.append(c)
 rows.append(cur)
 print('filas',[len(r) for r in rows],'extras',[c[0] for c in extras])
-assert [len(r) for r in rows]==[4,6,4,4,2,2,3,2,3,4], 'la hoja no sigue el orden 4,6,4,4,2,2,3,2,3,4'
+assert [len(r) for r in rows][:9]==[4,6,4,4,2,2,3,2,3] and len(rows)==10 and 3<=len(rows[9])<=8, 'la hoja no sigue el orden 4,6,4,4,2,2,3,2,3 + poder'
 def crop(c):
     s=c[1]; m=(lab[s]==c[2]); px=cut[s].copy(); px[...,3]=(px[...,3]*m).astype(np.uint8); return Image.fromarray(px,'RGBA'),m,s
 idle_h=np.median([c[1][0].stop-c[1][0].start for c in rows[0]])

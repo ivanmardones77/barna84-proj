@@ -197,3 +197,4 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Vargas: hoja del usuario montada en `assets/lucha/vargas_side.webp` (porrazo en la fila de poder); arte por defecto.
 - Vargas reta: botón "RETAR A VARGAS" en su mesa del bar y, con 2+ estrellas de fama, a veces se levanta y te reta al entrar (30%). Ganar: +450 PTA, búsqueda a 0, +6 fama. Perder: "multa" de hasta 250 PTA. Espera de 8 min entre retos (5 si pasas).
 - Teniente rival: hoja del usuario en `assets/lucha/rival_side.webp`; su CADENAZO es más ancho que la celda, así que la fila de poder va aparte en `rival_side9.webp` (celdas 320x200, pie 160,190). La herramienta lo hace sola cuando un poder no cabe.
+- El Mudo: hoja del usuario en `assets/lucha/mudo_side.webp`; su ABRAZO DEL OSO tiene 5 poses (abrir, agarrar, apretar x2, soltar), `LuchaArt.N9`. Sale un 12% más grande que el resto (es el forzudo).

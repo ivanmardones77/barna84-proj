@@ -44,8 +44,8 @@
   const Art = {
     side: {},
     // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
-    SIDE_H: { angel: 138, merche: 110, toni: 128, paco: 128, vargas: 125, rival: 127, mudo: 128 },
-    TEST: { merche: 1, mudo: 1 },
+    SIDE_H: { angel: 138, merche: 110, toni: 128, paco: 128, vargas: 125, rival: 127, mudo: 108 },
+    TEST: { merche: 1 }, N9: { mudo: 5 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     OWN_BOTTLE: { toni: 1, paco: 1 }, ob: {}, WIDE9: { rival: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
@@ -448,7 +448,7 @@
         if (a.dash) { r = 1; c = ((at / 0.1) | 0) % 6; }
         else if (k === 'airkick') { r = 3; c = 2; }
         else if (a.leg) { r = 3; c = ph; }
-        else if (a.proj || (a.cost && !a.up && !a.multi)) { r = 9; c = ph; }
+        else if (a.proj || (a.cost && !a.up && !a.multi)) { r = 9; c = ph; if (Art.N9[Art.get(f.def).id] === 5) c = at < a.s ? ph : at < a.s + a.a ? (at - a.s < a.a / 2 ? 2 : 3) : 4; }
         else if (a.multi) { r = 2; c = ((at / 0.07) | 0) % 2 ? 2 : 1; }
         else { r = 2; c = a.up ? Math.max(1, Math.min(2, ph)) : ph; }
       }

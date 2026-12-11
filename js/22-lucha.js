@@ -44,9 +44,11 @@
   const Art = {
     side: {},
     // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
-    SIDE_H: { angel: 138, merche: 110, toni: 143, paco: 141, vargas: 134, rival: 141, mudo: 128 },
-    TEST: { merche: 1, toni: 1, paco: 1, vargas: 1, rival: 1, mudo: 1 },
+    SIDE_H: { angel: 138, merche: 110, toni: 128, paco: 128, vargas: 134, rival: 141, mudo: 128 },
+    TEST: { merche: 1, vargas: 1, rival: 1, mudo: 1 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
+    OWN_BOTTLE: { toni: 1, paco: 1 }, ob: {},
+    ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     sideImg(id) {
       const src = this.TEST[id] && this.pruebas ? `assets/lucha/pruebas/${id}_side.webp` : `assets/lucha/${id}_side.webp`;
       let im = this.side[src]; if (im === undefined) { im = this.side[src] = new Image(); im.onerror = () => { this.side[src] = null; }; im.src = src; } return im && im.complete && im.naturalWidth ? im : null;
@@ -481,8 +483,8 @@
     },
     drawProj(g, p) {
       g.save(); g.translate(p.x, p.y);
-      const bt = Art.bottle || (Art.bottle = CharArt.load('assets/lucha/botella.webp'));
-      if (CharArt.ok(bt)) { g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); } g.rotate(p.t * 18 * Math.sign(p.vx)); g.drawImage(bt, -24, -12, 47, 24); g.restore(); return; }
+      const own = p.o && p.o.def && p.o.def._art && p.o.def._art.id, ob = own && Art.ownBottle(own), bt = ob || Art.bottle || (Art.bottle = CharArt.load('assets/lucha/botella.webp'));
+      if (CharArt.ok(bt)) { g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); } g.rotate(p.t * 18 * Math.sign(p.vx)); { const bw = Math.min(47, bt.naturalWidth), bh = bw * bt.naturalHeight / bt.naturalWidth; g.drawImage(bt, -bw / 2, -bh / 2, bw, bh); } g.restore(); return; }
       g.fillStyle = 'rgba(254,243,199,.35)'; for (let i = 1; i < 5; i++) { g.beginPath(); g.arc(-Math.sign(p.vx) * i * 9, Math.sin(p.t * 30 + i) * 2, 6 - i, 0, 7); g.fill(); }
       g.rotate(p.t * 18 * Math.sign(p.vx)); g.fillStyle = '#166534'; g.fillRect(-6, -14, 12, 22); g.fillRect(-3, -22, 6, 9); g.fillStyle = '#fbbf24'; g.fillRect(-6, -6, 12, 7); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(-4, -12, 2, 16);
       g.restore();

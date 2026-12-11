@@ -53,6 +53,7 @@
     OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1, rubio: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1, toni_banda: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
+    hasSheet(row) { const id = this.NPC_SIDE[row]; return !!(id && this.sideImg(id)); },
     sideImg(id) {
       const src = this.TEST[id] && this.pruebas ? `assets/lucha/pruebas/${id}_side.webp` : `assets/lucha/${id}_side.webp`;
       let im = this.side[src]; if (im === undefined) { im = this.side[src] = new Image(); im.onerror = () => { this.side[src] = null; }; im.src = src; } return im && im.complete && im.naturalWidth ? im : null;
@@ -92,8 +93,9 @@
       else if (p.story === 'mudo') d = { name: 'EL MUDO', art: { story: 'mudo' }, lvl: 'jefe', hp: 180, specials: ['abrazo'], boss: 1 };
       else {
         const row = p._nr != null ? p._nr : (p.role === 'rival' ? 8 + ((Math.random() * 4) | 0) : 12 + ((Math.random() * 4) | 0));
-        const lvl = p.role === 'rival' ? 'duro' : (p.role === 'quinqui' ? 'normal' : 'facil');
-        d = { name: (p.name || (p.role === 'rival' ? 'MATÓN DE BELLVITGE' : p.role === 'quinqui' ? 'QUINQUI DEL BARRIO' : 'VECINO CABREADO')).toUpperCase(), art: { npc: row < 16 ? row : 13 }, lvl, hp: 90, specials: p.role === 'civil' ? [] : ['litronazo'] };
+        const sheet = Art.hasSheet(row), lvl = p.role === 'rival' ? 'duro' : (p.role === 'quinqui' || sheet ? 'normal' : 'facil');
+        const NOM = { bar_obrero: 'OBRERO CABREADO', bar_borracho: 'BORRACHO DEL BARRIO', bar_macarra: 'MACARRA DEL BARRIO', bar_mujer: 'VECINA CON MALA LECHE', bar_rival: 'MATÓN DE BELLVITGE' };
+        d = { name: (p.name || (p.role === 'rival' ? 'MATÓN DE BELLVITGE' : p.role === 'quinqui' ? 'QUINQUI DEL BARRIO' : (sheet && NOM[Art.NPC_SIDE[row]]) || 'VECINO CABREADO')).toUpperCase(), art: { npc: row < 16 ? row : 13 }, lvl, hp: 90, specials: p.role === 'civil' && !sheet ? [] : ['litronazo'] };
         if (C && p.role && !(row < 16)) d.art = { npc: 13 };
       }
       return Object.assign(d, extra || {});
@@ -105,7 +107,7 @@
       const pd = this.playerDef(); this.P = mkF(pd, 200, 1, true); this.E = mkF(this.cfg.rival || this.defFromPed({ role: 'quinqui' }), 440, -1, false);
       this.round = 1; this.stats = { hits: 0, maxCombo: 0, specials: 0, perfect: false }; this.newRound(true);
       this.venue = this.cfg.venue || 'calle'; this.bgC = null;
-      this.el.style.display = 'flex'; this.fit(); this.last = performance.now(); this.keys = {}; this.btn = {}; this.prev = {};
+      Rot.enter(); this.el.style.display = 'flex'; this.fit(); this.last = performance.now(); this.keys = {}; this.btn = {}; this.prev = {};
       try { AudioEngine.updateSiren && AudioEngine.updateSiren(false); } catch (e) { }
       requestAnimationFrame(t => this.loop(t)); return true;
     },
@@ -117,7 +119,7 @@
     },
     finish(win) {
       const cb = this.cfg.onEnd, info = { stats: this.stats, rounds: [this.P.wins, this.E.wins], boss: !!(this.cfg.rival && this.cfg.rival.boss) };
-      this.on = false; if (this.el) this.el.style.display = 'none';
+      this.on = false; if (this.el) this.el.style.display = 'none'; Rot.leave();
       try { if (cb) cb(win, info); } catch (e) { console.error(e); }
       try { Game.updateHud(); } catch (e) { }
     },
@@ -186,6 +188,7 @@
     loop(t) {
       if (!this.on) return;
       let dt = Math.min(0.05, (t - this.last) / 1000 || 0.016); this.last = t;
+      if (Rot.wait()) { this.keys = {}; this.btn = {}; requestAnimationFrame(tt => this.loop(tt)); return; }
       if (this.stop > 0) { this.stop -= dt; dt = 0; }
       dt *= this.slow;
       this.update(dt); this.render();
@@ -355,9 +358,21 @@
     },
     bg(g) {
       if (!this.bgC) { const c = document.createElement('canvas'); c.width = Math.round(LW * this.R); c.height = Math.round(LH * this.R); const x = c.getContext('2d'); x.setTransform(this.R, 0, 0, this.R, 0, 0); this.paintBg(x, this.venue); this.bgC = c; }
+      const t = this.pt;
+      if (this.venue === 'bar') { const im = Art.fondoBar || (Art.fondoBar = CharArt.load('assets/lucha/fondo_bar.webp')); if (CharArt.ok(im)) {
+        // panorámica del bar: el suelo del dibujo (y≈195) coincide con el del combate y se desplaza con los luchadores
+        const sc = 1.22, w = im.naturalWidth * sc, h = im.naturalHeight * sc, mid = (this.P.x + this.E.x) / 2, x = Math.max(LW - w, Math.min(0, -(w - LW) / 2 - (mid - LW / 2) * 0.55)), top = GY - 192 * sc;
+        if (top > 0) { g.drawImage(im, 0, 0, im.naturalWidth, 14, x, 0, w, top + 2); const sh = g.createLinearGradient(0, 0, 0, top); sh.addColorStop(0, 'rgba(8,5,3,.85)'); sh.addColorStop(1, 'rgba(8,5,3,.15)'); g.fillStyle = sh; g.fillRect(0, 0, LW, top + 2); }
+        g.drawImage(im, x, top, w, h); if (top + h < LH) { g.fillStyle = '#2a1a10'; g.fillRect(0, top + h, LW, LH - top - h); } return;
+      } }
+      if (this.venue === 'calle') { const im = Art.fondoCalle || (Art.fondoCalle = CharArt.load('assets/lucha/fondo_calle.webp')); if (CharArt.ok(im)) {
+        // fachada de noche: el asfalto (y≈830 del dibujo) bajo los pies; se desplaza un poco con los luchadores
+        const k = LH / im.naturalHeight * 1.12, w = im.naturalWidth * k, h = im.naturalHeight * k, mid = (this.P.x + this.E.x) / 2, x = Math.max(LW - w, Math.min(0, -(w - LW) / 2 - (mid - LW / 2) * 0.12)), top = Math.min(0, Math.max(LH - h, GY - 830 * k));
+        g.drawImage(im, x, top, w, h); return;
+      } }
       g.drawImage(this.bgC, 0, 0, LW, LH);
       // público que se mueve
-      const t = this.pt; g.save();
+      g.save();
       for (let i = 0; i < 14; i++) { const x = 18 + i * 46 + (i % 2) * 10, j = Math.abs(Math.sin(t * (3 + i % 3) + i)) * (this.phase === 'ko' ? 9 : 3), h = 46 + (i * 7) % 14; g.fillStyle = i % 2 ? '#0d0b10' : '#16121b'; g.beginPath(); g.ellipse(x, GY - 104 - h - j, 11, 12, 0, 0, 7); g.fill(); g.fillRect(x - 15, GY - 96 - h - j, 30, h + 10); if ((i + Math.floor(t * 2)) % 5 === 0) { g.fillRect(x + 10, GY - 120 - h - j, 6, 22); } }
       g.restore();
       if (this.venue === 'descampado') { const f = 0.6 + 0.4 * Math.sin(t * 11) * Math.sin(t * 7); g.fillStyle = `rgba(251,146,60,${0.18 * f})`; g.beginPath(); g.ellipse(560, GY - 20, 90, 60, 0, 0, 7); g.fill(); g.fillStyle = '#f97316'; for (let i = 0; i < 5; i++) { const h = 14 + Math.sin(t * 9 + i) * 6; g.beginPath(); g.ellipse(548 + i * 6, GY - 66 - h / 2, 4, h / 2, 0, 0, 7); g.fill(); } }
@@ -519,7 +534,7 @@
         g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = dir < 0 ? 'right' : 'left'; g.fillStyle = '#000'; g.fillText(f.def.name, x + (dir < 0 ? -1 : 1) * 2 + 1, 51); g.fillStyle = '#fff'; g.fillText(f.def.name + (f.def.boss ? ' ☠' : ''), x + (dir < 0 ? -1 : 1) * 2, 50);
         for (let i = 0; i < (this.cfg.rounds || 2); i++) { g.fillStyle = i < f.wins ? '#fbbf24' : 'rgba(255,255,255,.2)'; g.beginPath(); g.arc(x + (dir < 0 ? -W2 + 8 + i * 16 : W2 - 8 - i * 16), 58, 5, 0, 7); g.fill(); }
         // mala leche
-        const mw = 150, my = LH - 20, mx = dir < 0 ? LW - 14 - mw : 14; g.fillStyle = '#000'; g.fillRect(mx - 2, my - 2, mw + 4, 12); g.fillStyle = f.meter >= 100 ? (Math.sin(this.pt * 12) > 0 ? '#f97316' : '#fde047') : '#3b82f6'; g.fillRect(dir < 0 ? mx + mw - mw * f.meter / 100 : mx, my, mw * f.meter / 100, 8);
+        const land = this.el && this.el.classList.contains('land'), mw = land ? 120 : 150, my = land ? 78 : LH - 20, mx = dir < 0 ? LW - 14 - mw : 14; g.fillStyle = '#000'; g.fillRect(mx - 2, my - 2, mw + 4, 12); g.fillStyle = f.meter >= 100 ? (Math.sin(this.pt * 12) > 0 ? '#f97316' : '#fde047') : '#3b82f6'; g.fillRect(dir < 0 ? mx + mw - mw * f.meter / 100 : mx, my, mw * f.meter / 100, 8);
         g.fillStyle = 'rgba(0,0,0,.6)'; for (let i = 1; i < 10; i++) g.fillRect(mx + i * mw / 10, my, 1, 8);
         g.font = 'bold 10px "Share Tech Mono",monospace'; g.textAlign = dir < 0 ? 'right' : 'left'; g.fillStyle = '#bfdbfe'; g.fillText('MALA LECHE', dir < 0 ? mx + mw : mx, my - 5);
       };
@@ -530,13 +545,35 @@
     }
   };
 
+  // ---------- peleas solo en horizontal (móvil) ----------
+  const Rot = {
+    el: null, fs: false,
+    touch() { return ('ontouchstart' in window) || navigator.maxTouchPoints > 0; },
+    portrait() { return this.touch() && window.innerHeight > window.innerWidth; },
+    enter() {   // al empezar una pelea: Android (Chrome) pasa a pantalla completa y fija horizontal; iPhone no deja, ahí manda el aviso
+      if (!this.touch()) return;
+      try { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) { d.requestFullscreen({ navigationUI: 'hide' }).then(() => { this.fs = true; try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }).catch(() => { }); } else { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } } } catch (e) { }
+    },
+    leave() {
+      try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) { }
+      try { if (this.fs && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => { }); } catch (e) { } this.fs = false; this.show(false);
+    },
+    show(on) {
+      if (!this.el) { const st = document.createElement('style'); st.textContent = '#giraMovil{position:fixed;inset:0;z-index:100002;background:#050407;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fde68a;font:700 20px "Chakra Petch",sans-serif;text-align:center;padding:20px}#giraMovil .gm{font-size:74px;animation:giraM 1.6s ease-in-out infinite}@keyframes giraM{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}#giraMovil small{color:#a8a29e;font:13px "Share Tech Mono",monospace}'; document.head.appendChild(st); const d = document.createElement('div'); d.id = 'giraMovil'; d.innerHTML = '<div class="gm">📱</div><div>GIRA EL MÓVIL PARA PELEAR</div><small>Las peleas se juegan en horizontal</small>'; document.body.appendChild(d); this.el = d; }
+      this.el.style.display = on ? 'flex' : 'none';
+    },
+    // devuelve true si hay que esperar (móvil en vertical)
+    wait() { const p = this.portrait(); this.show(p); return p; }
+  };
+  window.LuchaRot = Rot;
+
   window.Lucha = Lucha; window.LuchaArt = Art;
 
   // ---------- retos en la calle ----------
   const Retos = {
     t: 90, cur: null, cdPed: new WeakSet(),
     canFight() { const G = Game, P = G.player; return !P.inVehicle && !(typeof Interior !== 'undefined' && Interior.on) && !(typeof MG !== 'undefined' && MG.active) && !(typeof Escena !== 'undefined' && Escena.active) && !(window.Arena && Arena.on) && P.hp > 25; },
-    nearPed(r) { const G = Game, P = G.player; let best = null, bd = r; for (const p of G.peds || []) { if (p.crew || p.hp <= 0 || p.golpeGuard || p.abuela || p.war || p.role === 'police' || this.cdPed.has(p)) continue; if (!(p.role === 'quinqui' || p.role === 'rival' || p.role === 'rival_lt' || p.hunter)) continue; const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < bd) { bd = d; best = p; } } return best; },
+    nearPed(r, civ) { const G = Game, P = G.player; let best = null, bd = r; for (const p of G.peds || []) { if (p.crew || p.hp <= 0 || p.golpeGuard || p.abuela || p.war || p.role === 'police' || this.cdPed.has(p)) continue; if (civ && p.role === 'civil' && !p.bb && !p.hunter && p._nr != null && Art.hasSheet(p._nr)) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < bd) { bd = d; best = p; } continue; } if (!(p.role === 'quinqui' || p.role === 'rival' || p.role === 'rival_lt' || p.hunter)) continue; const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < bd) { bd = d; best = p; } } return best; },
     fight(p, theyChallenged) {
       const G = Game, P = G.player, def = Lucha.defFromPed(p), boss = !!def.boss;
       this.cur = null; this.cdPed.add(p);
@@ -570,8 +607,8 @@
       }
       if (P.calenton >= 1 || (typeof Golpe !== 'undefined' && Golpe.ph > 0)) return;
       this.t -= dt; if (this.t > 0) return; this.t = rnd(110, 200);
-      const p = this.nearPed(380); if (!p || p.role === 'rival_lt') return; this.cur = p;
-      showToast(`💢 Un ${p.role === 'rival' ? 'matón de Bellvitge' : 'quinqui'} viene a por ti con ganas de bronca…`);
+      const p = this.nearPed(380, true); if (!p || p.role === 'rival_lt') return; this.cur = p;
+      showToast(`💢 Un ${p.role === 'rival' ? 'matón de Bellvitge' : p.role === 'quinqui' ? 'quinqui' : (Lucha.defFromPed(p).name || 'vecino').toLowerCase()} viene a por ti con ganas de bronca…`);
     },
     mark(ctx) { const p = this.cur; if (!p) return; ctx.save(); ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💢', p.x, p.y - 40 + Math.sin(Game.tick * 6) * 3); ctx.restore(); }
   };

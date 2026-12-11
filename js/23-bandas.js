@@ -57,12 +57,12 @@
       this.stars = (typeof Fama !== 'undefined') ? Fama.stars() : 0;
       this.items.push({ k: 'palo', x: 320, y: 420 }, { k: 'botella', x: 700, y: 380 }, { k: 'cadena', x: 420, y: 520 });
       this.cam = { x: this.pl.x, y: this.pl.y }; this.bgC = null;
-      this.el.style.display = 'block'; this.fit(); this.keys = {}; this.btn = {}; this.prev = {}; this.last = performance.now();
+      if (window.LuchaRot) LuchaRot.enter(); this.el.style.display = 'block'; this.fit(); this.keys = {}; this.btn = {}; this.prev = {}; this.last = performance.now();
       this.say(this.cfg.title || 'PELEA DE BANDAS', '#fbbf24', 1.6); setTimeout(() => this.nextWave(), 1600);
       requestAnimationFrame(t => this.loop(t)); return true;
     },
     finish(win) {
-      if (!this.on) return; this.on = false; this.el.style.display = 'none';
+      if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave();
       const G = Game, P = G.player; P.hp = clamp(Math.round(this.pl.hp), win ? 20 : 15, P.maxHp);
       const downs = this.allies.filter(a => a.hp <= 0).map(a => a.id);
       if (typeof Banda !== 'undefined') downs.forEach(id => { try { Banda.hurt(id, 99999); } catch (e) { } });
@@ -110,6 +110,7 @@
     say(txt, col, ttl) { this.txt = { txt, col, t: 0, ttl: ttl || 1.4 }; },
     loop(t) {
       if (!this.on) return; let dt = Math.min(0.05, (t - this.last) / 1000 || 0.016); this.last = t;
+      if (window.LuchaRot && LuchaRot.wait()) { this.keys = {}; this.btn = {}; requestAnimationFrame(tt => this.loop(tt)); return; }
       if (this.stop > 0) { this.stop -= dt; dt *= 0.1; }
       this.update(dt); this.render(); ['hit', 'roll', 'power'].forEach(k => this.prev[k] = this.inp(k));
       requestAnimationFrame(tt => this.loop(tt));

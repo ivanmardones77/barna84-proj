@@ -222,3 +222,6 @@ Se agrandan dibujo y tamaño físico (colisión, sombra, aparcar) en la misma pr
 - SEAT 600 44→47 y SEAT 127 48→50 (0.385)
 - Furgones Lechera y Blindado 61→66, Ambulancia 58→63
 Copia previa en `_backup/pre-escala-coches/`; parche reproducible `_backup/patch_escala_coches.py`.
+- Segunda pasada: los coches seguían pequeños frente a los personajes (un turismo medía poco más que una persona de alto).
+  `DirVeh.vk()` agranda el dibujo y la sombra: turismos y furgonetas ×1.32, autobús/basura/limusina ×1.15, motos ×1.12.
+  La colisión (spec.w/h) no cambia para no atascarse en carriles (±22 px) ni aceras. Ajustable en `VK_CAR`, `VK_BIG`, `VK_MOTO`.

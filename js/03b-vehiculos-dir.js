@@ -158,29 +158,33 @@
         ctx.fillStyle = Math.floor(t * 4) % 2 ? '#ef4444' : '#450a0a'; ctx.beginPath(); ctx.arc(rx, ry + 4, 2.5, 0, tau); ctx.fill();
         return true;
       },
+      // Escala de dibujo frente a los personajes: los coches medían poco más que una persona de alto.
+      // Solo el dibujo y la sombra; la colisión (spec.w/h) no cambia para no atascarse en carriles y aceras.
+      VK_CAR: 1.32, VK_BIG: 1.15, VK_MOTO: 1.12,
+      vk(P) { return P.moto ? this.VK_MOTO : (P.fw || 160) >= 224 ? this.VK_BIG : this.VK_CAR; },
       // Devuelve true si ha dibujado el coche; false para que el motor use el render cenital de siempre.
       draw(ctx, v, braking, tick) {
         const spec = VEHICLES[v.specKey]; if (!this.on || !spec) return false;
         const k = this.pick(v, spec); if (!k) return false;
         const im = this.atlas(k); if (!im) return false;
-        const P = DIR_VEH_PACKS[k], s = P.scale, tau = Math.PI * 2;
+        const P = DIR_VEH_PACKS[k], VK = this.vk(P), s = P.scale * VK, tau = Math.PI * 2;
         const FW = P.fw || 160, FH = P.fh || 144;
         const i = this.view(v), b = P.vb[i];
         const ca = Math.cos(v.angle), sa = Math.sin(v.angle);
         // El arte tiene cámara elevada: el suelo se ve aplastado en vertical (factor K, medido en las ruedas del 600).
         // La huella proyectada se centra en la posición física; el dibujo se apoya sobre ella y se centra en x.
-        const K = 0.45, footY = (Math.abs(sa) * spec.w / 2 + Math.abs(ca) * spec.h / 2) * K;
+        const K = 0.45, footY = (Math.abs(sa) * spec.w / 2 + Math.abs(ca) * spec.h / 2) * K * VK;
         const dx = Math.round(v.x - (b[0] + b[2]) / 2 * s), dy = Math.round(v.y + footY - b[3] * s);
         // sombra = huella proyectada (rectángulo girado y aplastado), justo bajo las ruedas
         ctx.save(); ctx.translate(v.x + 2, v.y + 2); ctx.scale(1, K); ctx.rotate(v.angle);
         ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
-        const sw = spec.w * 1.02, sh = spec.h * 1.05, r = Math.min(7, sh / 2.5);
+        const sw = spec.w * 1.02 * VK, sh = spec.h * 1.05 * VK, r = Math.min(8, sh / 2.5);
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-sw / 2, -sh / 2, sw, sh, r) : ctx.rect(-sw / 2, -sh / 2, sw, sh); ctx.fill();
         ctx.restore();
         ctx.drawImage(im, (i & 3) * FW, (i >> 2) * FH, FW, FH, dx, dy, FW * s, FH * s);
         // luces de freno: solo cuando la trasera mira a cámara
         if (braking && !P.moto && Math.sin(v.angle) < 0.3) {
-          const c = ca, sn = sa, L = spec.w * 0.42, W = spec.h * 0.32;
+          const c = ca, sn = sa, L = spec.w * 0.42 * VK, W = spec.h * 0.32 * VK;
           const rx = v.x - c * L * 0.9, ry = v.y + footY - 10 * (s / 0.36);
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255, 40, 40, 0.8)';
           ctx.beginPath(); ctx.arc(rx - sn * W, ry, 2.4, 0, tau); ctx.arc(rx + sn * W, ry, 2.4, 0, tau); ctx.fill();

@@ -212,3 +212,13 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Fondo de las peleas de bar: panorámica del usuario `assets/lucha/fondo_bar.webp` (1122x244), escala 1,22 con el suelo alineado al del combate, se desplaza con los luchadores (parallax) y el techo se completa estirando la franja superior oscurecida. Está a baja resolución: una versión al doble se vería más nítida.
 - Fondo de las peleas en la calle: `assets/lucha/fondo_calle.webp` (fachada de noche, asfalto bajo los pies, ligero desplazamiento).
 - Peleas solo en horizontal en móvil (`LuchaRot`): lucha 1 contra 1 y pelea de bandas se pausan con un aviso "GIRA EL MÓVIL PARA PELEAR" mientras el móvil esté en vertical; en Android se intenta pantalla completa + bloqueo horizontal (iPhone no lo permite); al acabar se libera. En horizontal las barras de MALA LECHE suben bajo los nombres para no quedar bajo los botones.
+
+## Escala de coches revisada (dic 2026)
+Algunos coches salían pequeños frente al resto (medido: la vista E del atlas × escala = largo en pantalla).
+Se agrandan dibujo y tamaño físico (colisión, sombra, aparcar) en la misma proporción:
+- Familiar Ranchera 47→58 (escala 0.3357→0.4143), el caso más claro
+- SEAT Panda Urbana 46→50 (0.3433→0.3732)
+- Renault 5 Copa 48→51 (0.3582→0.3806)
+- SEAT 600 44→47 y SEAT 127 48→50 (0.385)
+- Furgones Lechera y Blindado 61→66, Ambulancia 58→63
+Copia previa en `_backup/pre-escala-coches/`; parche reproducible `_backup/patch_escala_coches.py`.

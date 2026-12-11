@@ -59,7 +59,7 @@
       },
       r5copa: {
         name: 'Renault 5 Copa', sprite: 'r5copa',
-        w: 48, h: 27, accel: 235, maxSpeed: 325, turn: 3.1, grip: 0.84, driftGrip: 0.93,
+        w: 51, h: 29, accel: 235, maxSpeed: 325, turn: 3.1, grip: 0.84, driftGrip: 0.93,
         maxHp: 135, isGangCar: false, isCivilian: true, isPolice: false
       },
       dyane6: {
@@ -79,7 +79,7 @@
       },
       panda: {
         name: 'SEAT Panda Urbana', sprite: 'panda_urbana',
-        w: 46, h: 25, accel: 220, maxSpeed: 300, turn: 2.95, grip: 0.86, driftGrip: 0.93,
+        w: 50, h: 27, accel: 220, maxSpeed: 300, turn: 2.95, grip: 0.86, driftGrip: 0.93,
         maxHp: 130, isGangCar: false, isCivilian: false, isPolice: true
       },
       zeta: {
@@ -88,11 +88,11 @@
         maxHp: 175, isGangCar: false, isCivilian: false, isPolice: true
       },
       taxi: { name: 'Taxi Barcelona', sprite: 'taxi', w: 59, h: 27, accel: 225, maxSpeed: 310, turn: 2.9, grip: 0.86, driftGrip: 0.93, maxHp: 150, isGangCar: false, isCivilian: true, isPolice: false },
-      familiar: { name: 'Familiar Ranchera', sprite: 'familiar', w: 47, h: 24, accel: 195, maxSpeed: 270, turn: 2.6, grip: 0.86, driftGrip: 0.92, maxHp: 160, isGangCar: false, isCivilian: true, isPolice: false },
+      familiar: { name: 'Familiar Ranchera', sprite: 'familiar', w: 58, h: 30, accel: 195, maxSpeed: 270, turn: 2.6, grip: 0.86, driftGrip: 0.92, maxHp: 160, isGangCar: false, isCivilian: true, isPolice: false },
       santana: { name: 'Santana 4x4', sprite: 'santana', w: 57, h: 27, accel: 210, maxSpeed: 290, turn: 2.6, grip: 0.9, driftGrip: 0.94, maxHp: 210, isGangCar: true, isCivilian: false, isPolice: false },
-      lechera: { name: 'Furgón Lechera', sprite: 'lechera', w: 61, h: 30, accel: 175, maxSpeed: 250, turn: 2.1, grip: 0.87, driftGrip: 0.93, maxHp: 290, isGangCar: false, isCivilian: false, isPolice: true },
-      ambulancia: { name: 'Ambulancia Cruz Roja', sprite: 'ambulancia', w: 58, h: 27, accel: 215, maxSpeed: 300, turn: 2.6, grip: 0.86, driftGrip: 0.93, maxHp: 190, isGangCar: false, isCivilian: false, isPolice: false },
-      blindado: { name: 'Furgón Blindado', sprite: 'blindado', w: 61, h: 30, accel: 165, maxSpeed: 235, turn: 2.0, grip: 0.88, driftGrip: 0.93, maxHp: 420, isGangCar: false, isCivilian: false, isPolice: false },
+      lechera: { name: 'Furgón Lechera', sprite: 'lechera', w: 66, h: 32, accel: 175, maxSpeed: 250, turn: 2.1, grip: 0.87, driftGrip: 0.93, maxHp: 290, isGangCar: false, isCivilian: false, isPolice: true },
+      ambulancia: { name: 'Ambulancia Cruz Roja', sprite: 'ambulancia', w: 63, h: 29, accel: 215, maxSpeed: 300, turn: 2.6, grip: 0.86, driftGrip: 0.93, maxHp: 190, isGangCar: false, isCivilian: false, isPolice: false },
+      blindado: { name: 'Furgón Blindado', sprite: 'blindado', w: 66, h: 32, accel: 165, maxSpeed: 235, turn: 2.0, grip: 0.88, driftGrip: 0.93, maxHp: 420, isGangCar: false, isCivilian: false, isPolice: false },
       derbi: { name: 'Derbi Variant', sprite: 'derbi', w: 42, h: 17, accel: 240, maxSpeed: 305, turn: 3.5, grip: 0.85, driftGrip: 0.91, maxHp: 90, isGangCar: false, isCivilian: true, isPolice: false },
       bultaco: { name: 'Bultaco Sherpa', sprite: 'bultaco', w: 44, h: 19, accel: 250, maxSpeed: 315, turn: 3.4, grip: 0.85, driftGrip: 0.91, maxHp: 95, isGangCar: false, isCivilian: true, isPolice: false },
       montesa: { name: 'Montesa Cota', sprite: 'montesa', w: 44, h: 20, accel: 255, maxSpeed: 320, turn: 3.4, grip: 0.85, driftGrip: 0.91, maxHp: 95, isGangCar: false, isCivilian: true, isPolice: false },

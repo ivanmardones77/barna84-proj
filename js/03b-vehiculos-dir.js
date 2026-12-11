@@ -6,8 +6,8 @@
        y enlazarlo con su vehículo: dirPack en VEHICLES o una línea en DIR_VEH_BY_KEY. Cada atlas se descarga la primera vez que ese coche sale en pantalla.
        Si no carga, el coche se dibuja con el render cenital antiguo (spec.sprite). Comparar: #legacycars. */
     const DIR_VEH_PACKS = {
-      seat600:  { src: 'assets/vehicles/seat600_cream_8dir.webp', scale: 0.36 },
-      seat127:  { src: 'assets/vehicles/seat127_orange_8dir.webp', scale: 0.37 },
+      seat600:  { src: 'assets/vehicles/seat600_cream_8dir.webp', scale: 0.385 },
+      seat127:  { src: 'assets/vehicles/seat127_orange_8dir.webp', scale: 0.385 },
       r4l:      { src: 'assets/vehicles/renault4l_blue_8dir.webp', scale: 0.38 },
       c2cv:     { src: 'assets/vehicles/citroen2cv_burgundy_8dir.webp', scale: 0.39 },
       solara:   { src: 'assets/vehicles/talbot_solara_olive_8dir.webp', scale: 0.41 },
@@ -19,24 +19,24 @@
       // pack 03 - servicios urbanos
       taxi:     { src: 'assets/vehicles/taxi_barcelona_8dir.webp', scale: 0.4275 },
       ebro:     { src: 'assets/vehicles/ebro_delivery_8dir.webp', scale: 0.4583 },
-      ambul:    { src: 'assets/vehicles/ambulance_cruz_roja_8dir.webp', scale: 0.4143,
+      ambul:    { src: 'assets/vehicles/ambulance_cruz_roja_8dir.webp', scale: 0.4500,
                   beacon: [[80, 36], [74, 30], [80, 31], [86, 30], [80, 36], [80, 31], [80, 33], [80, 31]] },
       santana:  { src: 'assets/vehicles/santana_4x4_8dir.webp', scale: 0.4254 },
       pegaso:   { src: 'assets/vehicles/pegaso6038_tmb_8dir.webp', scale: 0.4522, fw: 256, fh: 192, px: 128, py: 116 },
       basura:   { src: 'assets/vehicles/garbage_truck_8dir.webp', scale: 0.41, fw: 256, fh: 192, px: 128, py: 116 },
       // pack 04 - especiales y deportivas
-      r5copa:   { src: 'assets/vehicles/r5copa_84_8dir.webp', scale: 0.3582 },
+      r5copa:   { src: 'assets/vehicles/r5copa_84_8dir.webp', scale: 0.3806 },
       s1430:    { src: 'assets/vehicles/seat1430_red_84_8dir.webp', scale: 0.4143 },
-      lechera:  { src: 'assets/vehicles/lechera_84_8dir.webp', scale: 0.4357 },
-      blindado: { src: 'assets/vehicles/blindado_84_8dir.webp', scale: 0.4236 },
+      lechera:  { src: 'assets/vehicles/lechera_84_8dir.webp', scale: 0.4714 },
+      blindado: { src: 'assets/vehicles/blindado_84_8dir.webp', scale: 0.4583 },
       bultaco:  { src: 'assets/vehicles/bultaco_sherpa_84_8dir.webp', scale: 0.3729 },
       montesa:  { src: 'assets/vehicles/montesa_cota_84_8dir.webp', scale: 0.3729 },
       limo:     { src: 'assets/vehicles/limousine_84_8dir.webp', scale: 0.406, fw: 224, fh: 160, px: 112, py: 98 },
       motopoli: { src: 'assets/vehicles/moto_poli_84_8dir.webp', scale: 0.356, moto: 1 },
       // pack 06 - coches antiguos actualizados y variantes del 1430
       dyane:    { src: 'assets/vehicles/dyane6_84_8dir.webp', scale: 0.40 },
-      familiar: { src: 'assets/vehicles/familiar_84_8dir.webp', scale: 0.3357 },
-      panda:    { src: 'assets/vehicles/panda_urbana_84_8dir.webp', scale: 0.3433 },
+      familiar: { src: 'assets/vehicles/familiar_84_8dir.webp', scale: 0.4143 },
+      panda:    { src: 'assets/vehicles/panda_urbana_84_8dir.webp', scale: 0.3732 },
       zeta:     { src: 'assets/vehicles/horizon_zeta_84_8dir.webp', scale: 0.4143 },
       s1430b:   { src: 'assets/vehicles/seat1430_blue_84_8dir.webp', scale: 0.4143 },
       s1430y:   { src: 'assets/vehicles/seat1430_yellow_84_8dir.webp', scale: 0.4143 },
@@ -200,8 +200,8 @@
     // Modelos nuevos con pack 2.5D. sprite = respaldo cenital si el atlas no carga.
     // w/h = huella física (colisiones), sacada del tamaño visible del arte a su escala.
     Object.assign(VEHICLES, {
-      seat600:  { name: 'SEAT 600', sprite: 'dyane6', dirPack: 'seat600', w: 44, h: 24, accel: 200, maxSpeed: 275, turn: 3.0, grip: 0.86, driftGrip: 0.93, maxHp: 120, isGangCar: false, isCivilian: true, isPolice: false },
-      seat127:  { name: 'SEAT 127', sprite: 'r5copa', dirPack: 'seat127', w: 48, h: 25, accel: 220, maxSpeed: 300, turn: 3.0, grip: 0.86, driftGrip: 0.93, maxHp: 135, isGangCar: false, isCivilian: true, isPolice: false },
+      seat600:  { name: 'SEAT 600', sprite: 'dyane6', dirPack: 'seat600', w: 47, h: 26, accel: 200, maxSpeed: 275, turn: 3.0, grip: 0.86, driftGrip: 0.93, maxHp: 120, isGangCar: false, isCivilian: true, isPolice: false },
+      seat127:  { name: 'SEAT 127', sprite: 'r5copa', dirPack: 'seat127', w: 50, h: 26, accel: 220, maxSpeed: 300, turn: 3.0, grip: 0.86, driftGrip: 0.93, maxHp: 135, isGangCar: false, isCivilian: true, isPolice: false },
       r4l:      { name: 'Renault 4L', sprite: 'dyane6', dirPack: 'r4l', w: 50, h: 26, accel: 205, maxSpeed: 285, turn: 2.8, grip: 0.85, driftGrip: 0.93, maxHp: 140, isGangCar: false, isCivilian: true, isPolice: false },
       c2cv:     { name: 'Citroën 2CV', sprite: 'dyane6', dirPack: 'c2cv', w: 51, h: 25, accel: 185, maxSpeed: 260, turn: 2.9, grip: 0.83, driftGrip: 0.92, maxHp: 115, isGangCar: false, isCivilian: true, isPolice: false },
       solara:   { name: 'Talbot Solara', sprite: 'familiar', dirPack: 'solara', w: 57, h: 27, accel: 230, maxSpeed: 320, turn: 2.7, grip: 0.87, driftGrip: 0.94, maxHp: 165, isGangCar: false, isCivilian: true, isPolice: false },

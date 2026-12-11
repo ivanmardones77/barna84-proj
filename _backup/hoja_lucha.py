@@ -25,21 +25,28 @@ hs=sorted(s[0].stop-s[0].start for s in objs if s is not None and (s[0].stop-s[0
 cutdone=False
 for i,s in enumerate(objs):
     h=s[0].stop-s[0].start
-    if h>medh*1.45:   # dos figuras pegadas en vertical: cortar por la fila más estrecha
-        m=(lab[s]==i+1); cnt=m.sum(1); lo,hi=int(h*0.3),int(h*0.75); yc=lo+int(np.argmin(cnt[lo:hi]))
-        fg[s[0].start+yc, s[1].start:s[1].stop]=False; fg[s[0].start+yc+1, s[1].start:s[1].stop]&=~m[yc+1] if yc+1<h else False; cutdone=True
+    if h>medh*1.25:   # dos figuras pegadas en vertical: cortar por la fila más estrecha
+        m=(lab[s]==i+1); cnt=m.sum(1); lo,hi=int(h*0.25),int(h*0.8); tot=m.sum()
+        for yc in sorted(range(lo,hi),key=lambda y:cnt[y])[:40]:   # probar las filas más estrechas hasta que queden dos figuras grandes
+            mm=m.copy(); mm[max(0,yc-1):yc+2]=False; l2,n2=ndimage.label(mm,structure=np.ones((3,3)))
+            if n2>=2:
+                sz=sorted(ndimage.sum(mm,l2,range(1,n2+1)),reverse=True)
+                if sz[1]>tot*0.25:
+                    fg[s[0].start+max(0,yc-1):s[0].start+yc+2, s[1].start:s[1].stop] &= ~m[max(0,yc-1):yc+2]; cutdone=True; break
 if cutdone: lab,n=ndimage.label(fg,structure=np.ones((3,3))); objs=ndimage.find_objects(lab)
 cs=[(int((lab[s]==i+1).sum()),s,i+1) for i,s in enumerate(objs)]
 cs=[c for c in cs if c[0]>150]
 big=max(c[0] for c in cs)
 frames=[c for c in cs if c[0]>=big*0.25]; extras=[c for c in cs if c[0]<big*0.25]
-frames.sort(key=lambda c:(c[1][0].start+c[1][0].stop)/2)
-rows=[];cur=[frames[0]]
-for c in frames[1:]:
-    cy=(c[1][0].start+c[1][0].stop)/2; py=np.mean([(d[1][0].start+d[1][0].stop)/2 for d in cur])
-    if cy-py>55: rows.append(cur); cur=[c]
-    else: cur.append(c)
-rows.append(cur)
+frames.sort(key=lambda c:c[1][0].start)
+rows=[]   # agrupar por solape vertical con la fila (no por centro: las poses agachadas o en salto descuadran el centro)
+for c in frames:
+    y0,y1=c[1][0].start,c[1][0].stop; best=None; bo=0
+    for r in rows:
+        ry0=min(d[1][0].start for d in r); ry1=max(d[1][0].stop for d in r); ov=min(y1,ry1)-max(y0,ry0)
+        if ov>0.45*min(y1-y0,ry1-ry0) and ov>bo: bo=ov; best=r
+    (best.append(c) if best is not None else rows.append([c]))
+rows.sort(key=lambda r:min(d[1][0].start for d in r))
 print('filas',[len(r) for r in rows],'extras',[c[0] for c in extras])
 assert len(rows)==10 and [len(r) for r in rows][1:9]==[6,4,4,2,2,3,2,3] and len(rows[0])>=4 and 3<=len(rows[9])<=8, 'la hoja no sigue el orden 4,6,4,4,2,2,3,2,3 + poder'
 if len(rows[0])>4:   # quieto con más poses: se cogen 4 repartidas

@@ -26,9 +26,9 @@
       this.cfg = cfg || {}; this.on = true; this.build();
       this.pid = CharArt.crewIdOf(Game.player.charIdx);
       this.lives = 3; this.score = 0; this.tips = 0; this.level = 0; this.fx = []; this.txt = null; this.endT = 0;
-      [`assets/lucha/${this.pid}_side.webp`, 'assets/lucha/rival_side.webp', 'assets/lucha/fondo_bar.webp', 'assets/lucha/botella.webp'].concat(CLIENT.map(c => `assets/lucha/${c}_side.webp`)).forEach(im);
+      [`assets/lucha/${this.pid}_side.webp`, 'assets/lucha/rival_side.webp', 'assets/lucha/botella.webp'].concat(['fondo', 'portada', 'barra', 'grifo', 'puerta', 'cana', 'jarra', 'vacio', 'roto', 'propina'].map(k => `assets/tapper/${k}.webp`)).concat(CLIENT.map(c => `assets/lucha/${c}_side.webp`)).forEach(im);
       this.p = { lane: 0, x: TAP, face: -1, walkT: 0, pour: 0, serveCd: 0, throwCd: 0, st: 'idle' };
-      this.nextLevel();
+      this.splash = 3; this.nextLevel();
       if (window.LuchaRot) LuchaRot.enter(); this.el.style.display = 'flex'; this.fit(); this.keys = {}; this.btn = {}; this.prev = {}; this.last = performance.now();
       requestAnimationFrame(t => this.loop(t)); return true;
     },
@@ -135,6 +135,7 @@
       if (this.txt) { this.txt.t += dt; if (this.txt.t > this.txt.ttl) this.txt = null; }
       this.fx = this.fx.filter(f => (f.t += dt) < f.ttl);
       if (this.endT) { this.endT -= dt; if (this.endT <= 0) { this.endT = 0; this.finish(this.level > 1 || this.score >= 1500); } return; }
+      if (this.splash > 0) { this.splash -= dt; if (this.pressed('serve') || this.pressed('throw')) this.splash = 0; return; }
       const p = this.p;
       // barman: cambiar de barra te lleva al grifo; andar por la barra para coger propinas y vasos
       if (this.pressed('up') && p.lane > 0) { p.lane--; p.x = TAP; sfx(500, 'triangle', 0.04, 0.03); }
@@ -202,11 +203,13 @@
     render() {
       const g = this.g, R = this.R, p = this.p; g.setTransform(R, 0, 0, R, 0, 0);
       // fondo: la sala del bar, oscurecida
-      const f = im('assets/lucha/fondo_bar.webp');
-      if (ok(f)) { const k = LH / f.naturalHeight * 1.0, w = f.naturalWidth * k; g.drawImage(f, (LW - w) / 2, 0, w, LH); } else { g.fillStyle = '#2a1a12'; g.fillRect(0, 0, LW, LH); }
-      g.fillStyle = 'rgba(12,8,6,0.55)'; g.fillRect(0, 0, LW, LH);
-      // puerta (izquierda) y grifos (derecha)
-      g.fillStyle = '#3b2414'; g.fillRect(0, 70, 46, LH - 70); g.fillStyle = '#fde68a'; g.font = 'bold 10px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillText('PUERTA', 23, 66);
+      if (this.splash > 0) return this.drawSplash(g);
+      const f = im('assets/tapper/fondo.webp');
+      if (ok(f)) g.drawImage(f, 0, 0, LW, LH); else { g.fillStyle = '#2a1a12'; g.fillRect(0, 0, LW, LH); }
+      g.fillStyle = 'rgba(12,8,6,0.28)'; g.fillRect(0, 0, LW, LH);
+      // puerta con cortina de tiras (izquierda)
+      const pu = im('assets/tapper/puerta.webp');
+      if (ok(pu)) { const h = 230, w = pu.naturalWidth * h / pu.naturalHeight; g.drawImage(pu, -10, LH - h, w, h); } else { g.fillStyle = '#3b2414'; g.fillRect(0, 70, 46, LH - 70); }
       for (let l = 0; l < LANES; l++) {
         const y = LY[l], x0 = barL(l), x1 = barR();
         // clientes y objetos detrás de la barra se dibujan antes que el mostrador (de pie al otro lado)
@@ -214,16 +217,15 @@
           let row = 0, col = ((performance.now() / 170) | 0) % 4;
           if (c.push > 0) { row = 7; col = 0; } else if (c.drink > 0) { row = 9; col = 1; } else if (c.st === 'walk' && this.pause <= 0) { row = 1; col = ((Math.abs(c.walkT) * 9) | 0) % 6; }
           this.drawChar(g, c.id, c.x, y + 4, row, col, 1);
-          if (c.thug) { g.fillStyle = '#f87171'; g.font = 'bold 10px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('💢', c.x, y - 76); }
+          if (c.thug) { g.fillStyle = '#f87171'; g.font = 'bold 10px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('💢', c.x, y - 62); }
         }
         // mostrador de madera
-        const gr = g.createLinearGradient(0, y - 6, 0, y + 16); gr.addColorStop(0, '#a16207'); gr.addColorStop(0.35, '#713f12'); gr.addColorStop(1, '#3b2008');
-        g.fillStyle = gr; g.fillRect(x0, y - 6, x1 - x0, 22); g.fillStyle = '#d9a35b'; g.fillRect(x0, y - 7, x1 - x0, 3);
-        g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x0, y + 16, x1 - x0, 5);
-        // grifo
-        g.fillStyle = '#9ca3af'; g.fillRect(TAP - 6, y - 40, 10, 34); g.fillStyle = '#fbbf24'; g.fillRect(TAP - 14, y - 46, 22, 8); g.fillStyle = '#6b7280'; g.fillRect(TAP - 2, y - 10, 12, 4);
+        this.counter(g, x0, x1, y);
+        // grifo con su barril
+        const gi = im('assets/tapper/grifo.webp');
+        if (ok(gi)) { const h = 52, w = gi.naturalWidth * h / gi.naturalHeight; g.drawImage(gi, TAP - w * 0.35, y + 14 - h, w, h); } else { g.fillStyle = '#9ca3af'; g.fillRect(TAP - 6, y - 40, 10, 34); }
         // propinas
-        for (const tp of this.tipsOn) if (tp.lane === l) { g.font = '16px sans-serif'; g.textAlign = 'center'; g.globalAlpha = tp.t > 7 ? (((tp.t * 8) | 0) % 2 ? 0.3 : 1) : 1; g.fillText('💰', tp.x, y - 8); g.globalAlpha = 1; }
+        for (const tp of this.tipsOn) if (tp.lane === l) { g.globalAlpha = tp.t > 7 ? (((tp.t * 8) | 0) % 2 ? 0.3 : 1) : 1; const pi = im('assets/tapper/propina.webp'); if (ok(pi)) { const h = 16, w = pi.naturalWidth * h / pi.naturalHeight; g.drawImage(pi, tp.x - w / 2, y - 6 - h, w, h); } else { g.font = '16px sans-serif'; g.textAlign = 'center'; g.fillText('💰', tp.x, y - 8); } g.globalAlpha = 1; }
         // cañas, vasos y litronas
         for (const m of this.mugs) if (m.lane === l) this.mug(g, m.x, y - 6, true);
         for (const e of this.empties) if (e.lane === l) this.mug(g, e.x, y - 6, false);
@@ -235,10 +237,28 @@
           this.drawChar(g, this.pid, p.x + 24, y + 26, row, col, p.face, SC * 1.05);
         }
       }
-      for (const f2 of this.fx) { const a = 1 - f2.t / f2.ttl; g.globalAlpha = a; if (f2.k === 'txt') { g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f2.txt, f2.x + 1, f2.y - f2.t * 30 + 1); g.fillStyle = f2.col; g.fillText(f2.txt, f2.x, f2.y - f2.t * 30); } else { g.fillStyle = '#d1fae5'; for (let i = 0; i < 8; i++) g.fillRect(f2.x + Math.cos(i * 0.8) * f2.t * 50, f2.y + Math.sin(i * 1.7) * f2.t * 30 + f2.t * f2.t * 60, 3, 3); } g.globalAlpha = 1; }
+      for (const f2 of this.fx) { const a = 1 - f2.t / f2.ttl; g.globalAlpha = a; const ro = im('assets/tapper/roto.webp'); if (f2.k === 'glass' && ok(ro)) { const h = 24, w = ro.naturalWidth * h / ro.naturalHeight; g.drawImage(ro, f2.x - w / 2, f2.y - h + 10 + f2.t * 30, w, h); g.globalAlpha = 1; continue; } if (f2.k === 'txt') { g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f2.txt, f2.x + 1, f2.y - f2.t * 30 + 1); g.fillStyle = f2.col; g.fillText(f2.txt, f2.x, f2.y - f2.t * 30); } else { g.fillStyle = '#d1fae5'; for (let i = 0; i < 8; i++) g.fillRect(f2.x + Math.cos(i * 0.8) * f2.t * 50, f2.y + Math.sin(i * 1.7) * f2.t * 30 + f2.t * f2.t * 60, 3, 3); } g.globalAlpha = 1; }
       this.hud(g);
     },
+    counter(g, x0, x1, y) {   // la barra de madera en tres trozos: extremo, paneles repetidos, extremo
+      const b = im('assets/tapper/barra.webp'), H = 34, top = y - 9;
+      if (!ok(b)) { g.fillStyle = '#713f12'; g.fillRect(x0, y - 6, x1 - x0, 22); return; }
+      const k = H / b.naturalHeight, cap = 70, mid0 = cap, mid1 = b.naturalWidth - cap, cw = cap * k, mw = (mid1 - mid0) * k;
+      g.drawImage(b, 0, 0, cap, b.naturalHeight, x0, top, cw, H);
+      for (let x = x0 + cw; x < x1 - cw; x += mw) { const w = Math.min(mw, x1 - cw - x); g.drawImage(b, mid0, 0, w / k, b.naturalHeight, x, top, w, H); }
+      g.drawImage(b, b.naturalWidth - cap, 0, cap, b.naturalHeight, x1 - cw, top, cw, H);
+    },
+    drawSplash(g) {
+      const pi = im('assets/tapper/portada.webp');
+      if (ok(pi)) g.drawImage(pi, 0, 0, LW, LH); else { g.fillStyle = '#2a1a12'; g.fillRect(0, 0, LW, LH); }
+      const gr = g.createLinearGradient(0, 0, 0, LH); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.4, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, LW, LH);
+      g.textAlign = 'center'; g.font = 'bold 44px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText('EL CHATO A TOPE', LW / 2 + 3, 64); g.fillStyle = '#fbbf24'; g.fillText('EL CHATO A TOPE', LW / 2, 61);
+      g.font = 'bold 13px "Share Tech Mono",monospace'; g.fillStyle = '#fde68a'; g.fillText('NOCHE DE PARTIDO · BAR EL CHATO · 1984', LW / 2, 84);
+      if (((performance.now() / 400) | 0) % 2) { g.font = 'bold 16px "Chakra Petch",sans-serif'; g.fillStyle = '#fff'; g.fillText('🍺 CAÑA PARA EMPEZAR', LW / 2, LH - 22); }
+    },
     mug(g, x, y, full) {
+      const mi = im(full ? 'assets/tapper/cana.webp' : 'assets/tapper/vacio.webp');
+      if (ok(mi)) { const h = full ? 24 : 22, w = mi.naturalWidth * h / mi.naturalHeight; g.drawImage(mi, x - w / 2, y - h + 2, w, h); return; }
       g.fillStyle = full ? 'rgba(234,179,8,0.95)' : 'rgba(200,220,230,0.45)'; g.fillRect(x - 6, y - 16, 12, 16);
       if (full) { g.fillStyle = '#fffbeb'; g.fillRect(x - 7, y - 19, 14, 5); }
       g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1.5; g.strokeRect(x - 6, y - 16, 12, 16); g.beginPath(); g.arc(x + 8, y - 8, 4, -1.3, 1.3); g.stroke();

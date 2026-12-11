@@ -9,3 +9,4 @@
 - Pago: puntos/25 (máx. 1.200 PTA) + propinas. Respeto según la ronda; fama desde la ronda 3.
 - Controles: joystick ▲▼ cambiar de barra (vuelves al grifo), ◀▶ andar · CAÑA · LITRONA. Teclado W/S, A/D, J/espacio, K. Horizontal en móvil.
 - Ajustes: toSpawn (6 + 3·ronda), velocidades de clientes y cañas, probabilidad de matón.
+- Arte nuevo (Magnific, Space «Arte del Tapper»): assets/tapper/ fondo, portada (pantalla de inicio), barra (en tres trozos), grifo, puerta, caña, jarra, vacío, roto, propina. Originales en _backup/arte_original/tapper.

@@ -43,7 +43,14 @@
   // ---------- arte ----------
   const Art = {
     side: {},
-    sideImg(id) { let im = this.side[id]; if (im === undefined) { im = this.side[id] = new Image(); im.onerror = () => { this.side[id] = null; }; im.src = `assets/lucha/${id}_side.webp`; } return im && im.complete && im.naturalWidth ? im : null; },
+    // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
+    SIDE_H: { angel: 138, merche: 110, toni: 143, paco: 141, vargas: 134, rival: 141, mudo: 128 },
+    TEST: { merche: 1, toni: 1, paco: 1, vargas: 1, rival: 1, mudo: 1 },
+    pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
+    sideImg(id) {
+      const src = this.TEST[id] && this.pruebas ? `assets/lucha/pruebas/${id}_side.webp` : `assets/lucha/${id}_side.webp`;
+      let im = this.side[src]; if (im === undefined) { im = this.side[src] = new Image(); im.onerror = () => { this.side[src] = null; }; im.src = src; } return im && im.complete && im.naturalWidth ? im : null;
+    },
     get(def) {
       if (def._art) return def._art;
       const C = CharArt, a = def.art || {}; let A = null;
@@ -382,7 +389,7 @@
     shadow(g, f) { const s = clamp(1 + f.y / 260, 0.4, 1); g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(f.x, GY + 2, 34 * s, 8 * s, 0, 0, 7); g.fill(); },
     drawF(g, f) {
       const A = Art.get(f.def), sc = A.sc, a = f.atk ? ATK[f.atk.k] : null, at = f.atk ? f.atk.t : 0;
-      const side = Art.sideImg(A.id);
+      const side = Art.sideImg(A.id); f._sh = Art.SIDE_H[A.id] || 138;
       g.save(); g.translate(f.x, GY + f.y);
       if ((f.stun > 0 || f.st === 'hit') && f.st !== 'ko') g.translate(-f.face * 3 * Math.sin(this.pt * 60), 0);
       g.scale(f.face, 1);
@@ -448,7 +455,7 @@
       else if (f.guard) { r = 4; c = 1; }
       else if (f.crouch) { r = 5; c = 1; }
       else if (f.st === 'walk') { r = 1; c = ((f.ph * 1.2) | 0) % 6; }
-      const s = BODY / 138;
+      const s = BODY / (f._sh || 138);
       g.drawImage(im, c * 160, r * 200, 160, 200, -80 * s, -190 * s, 160 * s, 200 * s);
     },
     limb(g, A, kind, a, at, y0, bh, back) {

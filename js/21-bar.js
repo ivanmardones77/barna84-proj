@@ -110,6 +110,7 @@
       this.evTick(dt);
     },
     actor(n, dt) {
+      if (n.reta) { const p = Interior.P, d = Math.hypot(p.x - n.x, p.y - n.y); if (d > 30) { this.moveTo(n, p.x, p.y, dt, 50); return; } n.mv = false; n.angle = Math.atan2(p.y - n.y, p.x - n.x); if (!this.modalOpen()) { n.reta = 0; this.retoModal(n); } return; }
       if (n.down > 0) { n.down -= dt; if (n.down <= 0) { n.st = 'leave'; n.tx = 280; n.ty = 322; n.fhp = 0; } return; }
       if (n.st === 'fight' || n.st === 'chase') return;
       if (n.st === 'leave') { this.moveTo(n, 280, 322, dt, n.sp * 1.1); return; }
@@ -126,6 +127,7 @@
 
     // ---------- peleas ----------
     pairFight() {
+      if (window.Lucha && Math.random() < 0.35) { const d = this.crowd.filter(n => n.kind === 'cl' && !n.special && n.st === 'idle' && n.al > 45).sort((a, b) => b.al - a.al)[0]; if (d) { d.reta = 1; d.st = 'walk'; this.say(d.x, d.y - 40, '¿Y TÚ QUÉ MIRAS?', '#f87171', 1.8); showToast(`💢 ${d.name} va borracho y viene a por ti…`); this.nextBrawl = rnd(50, 90); return; } }
       const c = this.crowd.filter(n => n.kind === 'cl' && !n.special && (n.st === 'idle' || n.st === 'walk') && !n.watch).sort((a, b) => b.al - a.al);
       if (c.length < 2) { this.nextBrawl = 15; return; }
       const a = c[0]; let b = null, bd = 1e9; for (const o of c) { if (o === a) continue; const d = Math.hypot(o.x - a.x, o.y - a.y); if (d < bd) { bd = d; b = o; } }
@@ -253,6 +255,7 @@
         if (n.special === 'soplon') consider(n, this.pseudo(n, '🕵️', 'ESCUCHAR 50 PTA', () => this.soplonTrato(n)));
         else if (n.special === 'rival') consider(n, this.pseudo(n, '💢', 'PLANTAR CARA', () => this.plantarCara(n)));
         else if (n.deudor) consider(n, this.pseudo(n, '💶', 'COBRAR DEUDA', () => this.cobrar(n)));
+        else if (n.al > 60 && window.Lucha) consider(n, this.pseudo(n, '🥊', 'RETAR', () => this.duel(n, this.cDef(n), 'reto')));
         else consider(n, this.pseudo(n, '💬', 'CHARLAR', () => this.charlar(n)));
       }
       return best;
@@ -265,11 +268,11 @@
       else if (blds.length) { const b = pick(blds); showToast(`🕵️ "Si buscas dinero fácil, mira en ${b.name}. A estas horas, nadie."`); } else showToast('🕵️ "Hoy no tengo nada. Vuelve mañana."');
       n.st = 'leave'; n.special = null; this.ev = null;
     },
-    plantarCara(n) { n.special = 'rival'; n.rivalFight = true; this.ev = null; n.watch = false; this.startBrawl(n, null, true); this.brawl.rival = true; n.spot = ''; },
+    plantarCara(n) { n.special = 'rival'; n.rivalFight = true; this.ev = null; n.watch = false; n.spot = ''; if (window.Lucha) return this.duel(n, Lucha.defFromPed({ role: 'rival_lt' }, { name: 'LUGARTENIENTE RIVAL' }), 'rival'); this.startBrawl(n, null, true); this.brawl.rival = true; },
     cobrar(n) {
       n.deudor = false; this.ev = null;
       if (Math.random() < 0.55) { const r = Math.round(rnd(60, 130)); Game.player.pelas += r; Game.updateHud(); showToast(`💶 ${n.name} suelta la pasta a regañadientes: +${r} PTA`); try { AudioEngine.playCash(); } catch (e) { } }
-      else { n.hpMax = 30; showToast(`🥊 ${n.name} se niega y levanta los puños…`); this.startBrawl(n, null, true); }
+      else { showToast(`🥊 ${n.name} se niega y levanta los puños…`); if (window.Lucha) return this.duel(n, this.cDef(n), 'deuda'); n.hpMax = 30; this.startBrawl(n, null, true); }
     },
     brawlMenu() {
       const B = this.brawl; if (!B || B.solo || this.modalOpen()) return;
@@ -287,12 +290,34 @@
     meterse() {
       closeModal(); const B = this.brawl; if (!B) return; const p = Interior.P;
       const tgt = Math.hypot(B.a.x - p.x, B.a.y - p.y) <= Math.hypot(B.b.x - p.x, B.b.y - p.y) ? B.a : B.b, other = tgt === B.a ? B.b : B.a;
-      other.st = 'idle'; other.wait = 3; other.fhp = 0; tgt.hpMax = 40; tgt.fhp = Math.max(25, tgt.fhp); this.brawl = { a: tgt, b: null, solo: true, t: 0, hit: 0, pIn: true, pHit: 0, hurt: 0.5, ally: 0 };
-      this.crowd.forEach(n => { n.watch = true; if (n !== tgt && n.wx === undefined) { n.wx = n.x; n.wy = n.y; } });
-      showToast('🥊 ¡Te metes en la bronca! Pulsa ACCIÓN cerca de él para pegar');
+      other.st = 'idle'; other.wait = 3; other.fhp = 0; this.brawl = null; this.crowd.forEach(n => { n.watch = false; if (n.st === 'fight') n.st = 'idle'; });
+      if (window.Lucha) return this.duel(tgt, this.cDef(tgt), 'normal');
+      tgt.hpMax = 40; tgt.fhp = 25; this.brawl = { a: tgt, b: null, solo: true, t: 0, hit: 0, pIn: true, pHit: 0, hurt: 0.5, ally: 0 }; showToast('🥊 ¡Te metes en la bronca! Pulsa ACCIÓN cerca de él para pegar');
     },
     apostar(side) {
       closeModal(); const B = this.brawl; if (!B || B.bet) return; if (!this.pay(40)) return; B.bet = { on: side === 1 ? B.a : B.b, n: 40 }; showToast(`💰 Apuestas 40 PTA por ${B.bet.on.name}`);
+    },
+
+    // ---------- duelos 1 contra 1 (22-lucha.js) ----------
+    cDef(n) { return { name: n.name, art: { npc: n._nr != null && n._nr < 16 ? n._nr : 12 }, lvl: n.al > 70 ? 'facil' : 'normal', hp: 85, specials: n.al > 70 ? [] : ['litronazo'] }; },
+    retoModal(n) {
+      this._reto = n;
+      openModal(`💢 ${n.name} TE RETA`, `<p style="margin:0">Se te planta delante oliendo a anís: <i>"${pick(['Tú y yo, fuera… no, aquí mismo.', '¿Te crees muy chulo, eh?', 'A ver si eres tan duro como dicen.'])}"</i></p>`,
+        `<button class="btn-84 btn-amber" onclick="closeModal();Bar.duel(Bar._reto,Bar.cDef(Bar._reto),'reto')">🥊 ACEPTAR</button> <button class="btn-84 btn-blue" onclick="closeModal();Bar.gallina()">🐔 PASAR</button>`);
+    },
+    gallina() { const n = this._reto; this._reto = null; if (n) { n.st = 'idle'; n.wait = 3; this.say(n.x, n.y - 38, '¡GALLINA!', '#f87171', 1.5); } try { Fama.add(-1); } catch (e) { } showToast('🐔 Todo el bar se ríe de ti (−fama)'); },
+    duel(n, def, why) {
+      if (!window.Lucha || Lucha.on) return; const P = Game.player; n.st = 'idle'; n.watch = false; n.reta = 0;
+      this.crowd.forEach(c => { if (c !== n && c.st !== 'leave' && c.st !== 'lie') { c.watch = false; c.st = 'idle'; c.wait = 3; } });
+      Lucha.start({ rival: def, venue: 'bar', onEnd: (win) => {
+        if (win) {
+          const boss = why === 'rival', r = Math.round(boss ? rnd(180, 280) : why === 'deuda' ? rnd(110, 180) : rnd(40, 90)); P.pelas += r; Game.updateHud();
+          try { Fama.add(boss ? 5 : 2, 'bar'); } catch (e) { } try { Game.addScore(boss ? 400 : 150, 'BRONCA EN EL BAR', '#fbbf24'); } catch (e) { }
+          n.st = 'lie'; n.down = 6; n.special = null; n.deudor = false; this.say(n.x, n.y - 40, '¡K.O.!', '#fbbf24', 1.6);
+          this.crowd.forEach(c => { if (c !== n && c.st !== 'leave') this.say(c.x, c.y - 38, pick(['¡OLÉ!', '¡Qué paliza!', '👏']), '#fde68a', 1.4); });
+          showToast(boss ? `☠ ¡Has tumbado al lugarteniente rival! +${r} PTA` : why === 'deuda' ? `💶 Cobras la deuda con intereses: +${r} PTA` : `🥊 Ganas la pelea y te quedas con ${r} PTA de su bolsillo`);
+        } else { n.special = null; this.knockout(); }
+      } });
     },
 
     // ---------- barra ----------
@@ -324,7 +349,7 @@
         }
       }
       openModal('🤝 LA MESA DE LA BANDA', `<p style="margin:0 0 6px">Aquí se reúne la banda. Desde esta mesa puedes fichar gente, curarla o invitarla a una ronda.</p>${rows.join('')}`,
-        `<button class="btn-84 btn-amber" onclick="Bar.rondaBanda()">🍻 Ronda de la banda · 120 PTA</button> <button class="btn-84" onclick="Bar.tablon()">📋 Tablón</button> <button class="btn-84 btn-blue" onclick="closeModal()">Cerrar</button>`);
+        `<button class="btn-84 btn-amber" onclick="Bar.rondaBanda()">🍻 Ronda de la banda · 120 PTA</button> ${window.Bandas ? '<button class="btn-84" style="border-color:#f87171;color:#fecaca" onclick="Bandas.quedada()">⚔️ QUEDADA EN EL DESCAMPADO</button> ' : ''}<button class="btn-84" onclick="Bar.tablon()">📋 Tablón</button> <button class="btn-84 btn-blue" onclick="closeModal()">Cerrar</button>`);
     },
     cure(id) { if (!this.pay(60)) return; const c = Banda.m[id], d = Banda.DEF[id]; if (!c) return; c.hp = d.hp; c.down = 0; showToast(`🩹 ${d.name} queda como nuevo`); closeModal(); this.banda(); },
     rondaBanda() {

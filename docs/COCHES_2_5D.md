@@ -179,3 +179,13 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Minijuegos (atraco a la farmacia, etc.): ya no se giran en móvil vertical; ocupan el ancho de la pantalla.
 - Interiores: zoom 1,8x (el bar 1,45x). `Interior.camClose = false` lo desactiva.
 - Nuevo `js/21-bar.js` (`Bar.off = true` lo apaga): clientela viva que se mueve, bebe, baila y se sienta; carta de bebidas con medidor de alcohol (sereno / contento / valiente / borracho; a 100 te caes y te sacan a la calle sin 60 PTA); peleas de bar (separar, apostar 40 PTA, meterse a pegar con ACCIÓN; la banda ayuda); eventos (soplón que reinicia un cooldown por 50 PTA, lugarteniente rival, deudor, partido con quiniela); mesa de la banda (fichar, curar 60 PTA, ronda 120 PTA) y tablón con objetivos.
+
+## Lucha 1 contra 1 y pelea de bandas (dic 2026)
+- `js/22-lucha.js` (`Lucha`): pantalla lateral 640x360, dos asaltos ganados, 45 s. PUÑO, PATADA (agachado: barrido), GUARDIA (o atrás), salto.
+  Poderes con la barra MALA LECHE: LITRONAZO (PODER o ↓↘→+PUÑO, 30), CABEZAZO DEL BESÒS (→+PODER, 35), GANCHO DE LA MINA (▲+PODER, 40), RUMBA DE HOSTIAS (▼+PODER con 100).
+  Jefes (☠): PORRAZO (Vargas, cazador), CADENAZO (teniente rival), ABRAZO DEL OSO (El Mudo). Niveles de IA: facil / normal / duro / jefe.
+  Dónde salta: RETAR a quinquis, rivales, tenientes y cazadores en la calle (botón de acción); un quinqui viene a retarte cada 2-3 min; en el bar: borrachos (RETAR), meterse en una bronca, plantar cara al rival, deudor que se niega.
+- `js/23-bandas.js` (`Arena`, `Bandas`): descampado cenital aparte (sin tráfico), 3 oleadas + EL TENIENTE (embestida y cadenazo en círculo). Tu banda lucha contigo (los que caen quedan heridos después). PEGAR (combo de 3), ESQUIVA, PODER (litronazo; con la barra llena, rumba). Armas en el suelo: palo, botella, cadena; bocata cura.
+  Dónde salta: "PELEA BANDAS" junto a una esquina atacada (ganar = esquina defendida; perder = esquina perdida) y "QUEDADA EN EL DESCAMPADO" en la mesa de la banda del bar (cada 4 min).
+- El mundo se pausa mientras dura cualquiera de las dos.
+- ART_SPEC para el arte de lucha: `assets/lucha/<id>_side.webp`, celdas de 160x200, pie en (80,190), mirando a la derecha, 8 columnas; filas: 0 quieto(4), 1 andar(6), 2 puño(4), 3 patada(4), 4 guardia(2), 5 agachado(2), 6 salto(3), 7 golpeado(2), 8 K.O.(3), 9 poder(4). `<id>` = angel, merche, toni, paco, vargas, rival, mudo, rubio, cazador… o npc<fila>. Si existe se usa en vez del sprite de perfil actual.

@@ -1739,7 +1739,7 @@
           mk({ id: 'escola', type: 'decor', name: 'ESCOLA PÚBLICA', tag: 'EGB', x: 312, y: 1182, w: 336, h: 100, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
           mk({ id: 'fabrica_textil', type: 'decor', name: 'FÀBRICA TÈXTIL', tag: 'TANCADA', x: 8, y: 3170, w: 160, h: 150, wall: '#4a2f24', roof: '#6b4334', neonColor: '#fdba74' }),
           // pack 21: viviendas de la franja oeste (decorado, sin puerta ni acción)
-          mk({ id: 'casa_patio', type: 'decor', name: 'CASA DEL PATI', tag: 'BESÒS', x: 8, y: 330, w: 160, h: 150, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),
+          mk({ id: 'ferreteria_clau', type: 'tienda', roofKey: 'roof_trastero', name: 'FERRETERIA EL CLAU', neon: 'EL CLAU · FERRETERÍA', tag: 'HERRAMIENTAS · ARMAS', x: 8, y: 330, w: 160, h: 150, wall: '#3b3022', roof: '#544532', neonColor: '#fb923c', doorX: 88, doorY: 505 }),
           mk({ id: 'garajes', type: 'decor', name: 'GARATGES', tag: 'LLOGUER', x: 8, y: 760, w: 160, h: 110, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#cbd5e1' }),
           mk({ id: 'casa_abandonada', type: 'decor', name: 'CASA ABANDONADA', tag: 'OKUPA', x: 8, y: 1700, w: 160, h: 170, wall: '#3f3a33', roof: '#57514c', neonColor: '#a8a29e' }),
           mk({ id: 'bloque_hormigon', type: 'decor', name: 'BLOC DE PISOS', tag: 'BELLVITGE', x: 8, y: 2180, w: 160, h: 170, wall: '#4a3f33', roof: '#6b5a48', neonColor: '#fde68a' }),

@@ -143,7 +143,7 @@
         const s = ((L.axis === 'y' ? y : x) - L.pos) * L.dir; if (s < 0 && -s < bd) { bd = -s; best = L; }
       }
       const e = this.ui();
-      if (best && !(window.Escena && Escena.active) && !G.fullMapOpen) { const z = ZONAS.find(q => q.id === best.z); e.innerHTML = '<b>🚧 ' + z.n + ' · CERRADO</b>' + this.texto(z); e.style.display = 'block'; }
+      if (best && !(window.Escena && Escena.active) && !G.fullMapOpen && !(window.Interior && Interior.on)) { const z = ZONAS.find(q => q.id === best.z); e.innerHTML = '<b>🚧 ' + z.n + ' · CERRADO</b>' + this.texto(z); e.style.display = 'block'; }
       else if (e.style.display !== 'none') e.style.display = 'none';
     },
     save() { return { o: Object.keys(this.open).filter(k => this.open[k]).map(Number) }; },

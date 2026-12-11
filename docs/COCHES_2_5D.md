@@ -174,3 +174,8 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - Cámara: se abre al haber lío (zoom -0,13 a pie, -0,05 en coche) y da un acercamiento breve (+0,12, ~0,5 s) al robar coche o fichar a alguien. Desactivable con `Game.camDyn = false`.
 - Copia previa en `_backup/pre-claridad/js`.
 - Interiores: camara 1,4x mas cerca, sigue al jugador y no se sale de la sala (`Interior.camClose = false` la desactiva).
+
+## Bar El Chato: centro de la banda + ajustes (dic 2026)
+- Minijuegos (atraco a la farmacia, etc.): ya no se giran en móvil vertical; ocupan el ancho de la pantalla.
+- Interiores: zoom 1,8x (el bar 1,45x). `Interior.camClose = false` lo desactiva.
+- Nuevo `js/21-bar.js` (`Bar.off = true` lo apaga): clientela viva que se mueve, bebe, baila y se sienta; carta de bebidas con medidor de alcohol (sereno / contento / valiente / borracho; a 100 te caes y te sacan a la calle sin 60 PTA); peleas de bar (separar, apostar 40 PTA, meterse a pegar con ACCIÓN; la banda ayuda); eventos (soplón que reinicia un cooldown por 50 PTA, lugarteniente rival, deudor, partido con quiniela); mesa de la banda (fichar, curar 60 PTA, ronda 120 PTA) y tablón con objetivos.

@@ -40,8 +40,8 @@
       fitCanvas() {
         if (!this.c) return;
         const vw = window.innerWidth, vh = window.innerHeight, dpr = window.devicePixelRatio || 1;
-        this.rot = vh > vw * 1.15;                       // móvil en vertical: se gira el minijuego
-        const cssW = this.rot ? Math.max(300, Math.min(vh - 150, vw * 0.96 * 640 / 380, 980)) : Math.max(300, Math.min(vw * 0.96, 980, (vh - 110) * 640 / 380));
+        this.rot = false;                                // en vertical ya no se gira: se ve a lo ancho de la pantalla
+        const cssW = this.rot ? Math.max(300, Math.min(vh - 150, vw * 0.96 * 640 / 380, 980)) : Math.max(240, Math.min(vw * 0.98, 980, (vh - 110) * 640 / 380));
         const cssH = cssW * 380 / 640;
         const R = Math.max(1, Math.min(3, Math.ceil(cssW * dpr / 640)));
         this.R = R; this.c.style.width = cssW + 'px'; this.c.style.height = cssH + 'px';

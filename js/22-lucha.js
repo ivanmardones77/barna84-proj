@@ -44,10 +44,11 @@
   const Art = {
     side: {},
     // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
-    SIDE_H: { angel: 138, merche: 110, toni: 128, paco: 128, vargas: 125, rival: 141, mudo: 128 },
-    TEST: { merche: 1, rival: 1, mudo: 1 },
+    SIDE_H: { angel: 138, merche: 110, toni: 128, paco: 128, vargas: 125, rival: 127, mudo: 128 },
+    TEST: { merche: 1, mudo: 1 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
-    OWN_BOTTLE: { toni: 1, paco: 1 }, ob: {},
+    OWN_BOTTLE: { toni: 1, paco: 1 }, ob: {}, WIDE9: { rival: 1 }, w9: {},
+    wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     sideImg(id) {
       const src = this.TEST[id] && this.pruebas ? `assets/lucha/pruebas/${id}_side.webp` : `assets/lucha/${id}_side.webp`;
@@ -458,6 +459,7 @@
       else if (f.crouch) { r = 5; c = 1; }
       else if (f.st === 'walk') { r = 1; c = ((f.ph * 1.2) | 0) % 6; }
       const s = BODY / (f._sh || 138);
+      if (r === 9) { const W9 = Art.wide9(Art.get(f.def).id); if (W9) { g.drawImage(W9, c * 320, 0, 320, 200, -160 * s, -190 * s, 320 * s, 200 * s); return; } }
       g.drawImage(im, c * 160, r * 200, 160, 200, -80 * s, -190 * s, 160 * s, 200 * s);
     },
     limb(g, A, kind, a, at, y0, bh, back) {

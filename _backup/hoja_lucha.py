@@ -45,9 +45,11 @@ assert [len(r) for r in rows]==[4,6,4,4,2,2,3,2,3,4], 'la hoja no sigue el orden
 def crop(c):
     s=c[1]; m=(lab[s]==c[2]); px=cut[s].copy(); px[...,3]=(px[...,3]*m).astype(np.uint8); return Image.fromarray(px,'RGBA'),m,s
 idle_h=np.median([c[1][0].stop-c[1][0].start for c in rows[0]])
-maxw=max(c[1][1].stop-c[1][1].start for r in rows for c in r)
+maxw=max(c[1][1].stop-c[1][1].start for r in rows[:9] for c in r)
+wide9=max(c[1][1].stop-c[1][1].start for c in rows[9])
 S=min(128/idle_h, 154/maxw); print('escala',round(S,3),'alto cuerpo',round(idle_h*S))
-atlas=Image.new('RGBA',(1280,2000),(0,0,0,0))
+atlas=Image.new('RGBA',(1280,2000),(0,0,0,0)); WIDE=wide9*S>154; wide=Image.new('RGBA',(1280,200),(0,0,0,0)) if WIDE else None
+if WIDE: print('fila de poder ancha: se crea _side9 (celdas 320x200, pie 160,190)')
 for r,fr in enumerate(rows):
     fr=sorted(fr,key=lambda c:c[1][1].start); base=max(c[1][0].stop for c in fr)
     for ci,c in enumerate(fr):
@@ -56,9 +58,12 @@ for r,fr in enumerate(rows):
         else: ys,xs=np.nonzero(m[:22]); ax=xs.mean()
         lift=base-s[0].stop
         im2=im.resize((max(1,round(w*S)),max(1,round(h*S))),Image.LANCZOS)
-        x=max(0,min(160-im2.width,round(80-ax*S))); y=round(190-lift*S-h*S)
-        atlas.alpha_composite(im2,(ci*160+x,r*200+max(0,y)))
+        x=round(80-ax*S) if im2.width>160 else max(0,min(160-im2.width,round(80-ax*S))); y=round(190-lift*S-h*S)
+        if r==9 and WIDE:
+            xw=max(0,min(320-im2.width,round(160-ax*S))); wide.alpha_composite(im2,(ci*320+xw,max(0,y)))
+        atlas.alpha_composite(im2.crop((max(0,-x),0,min(im2.width,160-x),im2.height)) if im2.width>160 else im2,(ci*160+max(0,x),r*200+max(0,y)))
 atlas.save(pre+'_atlas.png')
+if WIDE: wide.save(pre+'_side9.png')
 if extras:
     b,_,_=crop(max(extras,key=lambda c:c[0])); b=b.resize((round(b.width*0.8),round(b.height*0.8)),Image.LANCZOS); b.save(pre+'_bottle.png'); print('botella',b.size)
 pv=Image.new('RGBA',(1280,2000),(150,40,40,255)); pv.alpha_composite(atlas); pv.convert('RGB').resize((640,1000)).save(pre+'_preview.png')

@@ -17,7 +17,7 @@
       defTex: {},
       key0: { civil: 'char_civil_0', police: 'char_police_0', rival: 'char_rival_0', quinqui: 'char_quinqui_0' },        // char_<rol>_0 por defecto, para respetar las importaciones NB3 del jugador
       ok(im) { return !!(im && im.complete && im.naturalWidth); },
-      load(src) { const im = new Image(); im.decoding = 'async'; im.src = src; return im; },
+      load(src) { const im = warmDecode(new Image()); im.decoding = 'async'; im.src = src; return im; },
       init() {
         const cyc = { angel: 72, merche: 68, toni: 78, paco: 74 };
         this.crewIds.forEach(id => { this.crew[id] = { idle: this.load(`assets/characters/${id}_idle.webp`), walk: this.load(`assets/characters/${id}_walk.webp`), cycle: cyc[id] }; });

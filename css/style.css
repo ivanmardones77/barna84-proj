@@ -538,7 +538,9 @@
 #invBar { top: calc(var(--hudB, 130px) + 4px) !important; }
 #policeTicker { top: calc(var(--hudB, 96px) + 4px); }
 #toastBanner { top: calc(var(--hudB, 96px) + 34px); }
-#styleHud { top: calc(var(--radB, 150px) + 4px) !important; }
+#styleHud { top: calc(var(--radB, 150px) + 12px) !important; }
+#styleHud > div { display: inline-block; clear: both; float: right; padding: 1px 8px; border-radius: 10px; background: rgba(12,10,14,.55); margin-top: 2px; }
+#styleHud > div:empty { display: none; }
 
 /* móvil en vertical */
 @media (max-width: 700px) and (orientation: portrait) {

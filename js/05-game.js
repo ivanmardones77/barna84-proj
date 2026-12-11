@@ -3085,6 +3085,35 @@
        * 6. RENDERING PIPELINE
        * ========================================================================
        */
+      // Hornea un bloque de suelo (6x6 losetas) en 4 pasos: losetas (2 pasos de 3 filas), detalle y marcas/bordillos.
+      // _gcMake lo hace todo de golpe (cuando el bloque hace falta ya); la precarga por adelantado (15-precarga.js) da un paso por fotograma.
+      _gcJob(cr, cc) {
+        const CS = 6 * TILE_SIZE, cv = document.createElement('canvas'); cv.width = cv.height = CS;
+        const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+        return { cr, cc, cv, g, st: 0 };
+      },
+      _gcStep(j) {                                                      // devuelve true al terminar
+        const CH = 6, CS = CH * TILE_SIZE, { cr, cc, g } = j;
+        if (j.st < 2) {
+          const r0 = cr * CH + j.st * 3;
+          for (let r = r0; r < r0 + 3 && r <= 39; r++) {
+            const isRowRoad = this.roadTileRows.includes(r);
+            for (let c = cc * CH; c < cc * CH + CH && c <= 26; c++) {
+              const isColRoad = this.roadTileCols.includes(c);
+              let tileTex = Mundo.tile(r) || SpriteAtlas.tex.tile_panot;
+              if (isRowRoad && isColRoad) tileTex = plainCross();
+              else if (isColRoad) tileTex = SpriteAtlas.tex.tile_road_v;
+              else if (isRowRoad) tileTex = SpriteAtlas.tex.tile_road_h;
+              else if (this.vacantLots.some(lot => c >= lot.tx && c < lot.tx + lot.tw && r >= lot.ty && r < lot.ty + lot.th)) tileTex = SpriteAtlas.tex.tile_descampado;
+              { const k8 = (isRowRoad || isColRoad) ? (isRowRoad && isColRoad ? 'cross' : 'road') : (tileTex === SpriteAtlas.tex.tile_descampado ? 'lot' : 'side'); const t8 = City25.groundTile(this, c, r, k8); if (t8) tileTex = t8; }
+              g.drawImage(tileTex, (c - cc * CH) * TILE_SIZE, (r - cr * CH) * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+            }
+          }
+        } else if (j.st === 2) City25.bakeChunk(g, this, cc * CS, cr * CS, CS, 1);
+        else City25.bakeChunk(g, this, cc * CS, cr * CS, CS, 2);
+        return ++j.st >= 4;
+      },
+      _gcMake(cr, cc) { const j = this._gcJob(cr, cc); while (!this._gcStep(j)); return j.cv; },
       renderGroundTiles(ctx, w, h) {
         const halfW = (w / 2) / this.camera.zoom + TILE_SIZE;
         const halfH = (h / 2) / this.camera.zoom + TILE_SIZE;
@@ -3101,30 +3130,13 @@
         for (let cr = Math.floor(startRow / CH); cr <= Math.floor(endRow / CH); cr++) {
           for (let cc = Math.floor(startCol / CH); cc <= Math.floor(endCol / CH); cc++) {
             const key = cr * 100 + cc; let cv = this._gc[key]; this._gcU[key] = this._gcF;
-            if (!cv) {
-              cv = document.createElement('canvas'); cv.width = cv.height = CS; const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
-              for (let r = cr * CH; r < cr * CH + CH && r <= 39; r++) {
-                const isRowRoad = this.roadTileRows.includes(r);
-                for (let c = cc * CH; c < cc * CH + CH && c <= 26; c++) {
-                  const isColRoad = this.roadTileCols.includes(c);
-                  let tileTex = Mundo.tile(r) || SpriteAtlas.tex.tile_panot;
-                  if (isRowRoad && isColRoad) tileTex = plainCross();
-                  else if (isColRoad) tileTex = SpriteAtlas.tex.tile_road_v;
-                  else if (isRowRoad) tileTex = SpriteAtlas.tex.tile_road_h;
-                  else if (this.vacantLots.some(lot => c >= lot.tx && c < lot.tx + lot.tw && r >= lot.ty && r < lot.ty + lot.th)) tileTex = SpriteAtlas.tex.tile_descampado;
-                  { const k8 = (isRowRoad || isColRoad) ? (isRowRoad && isColRoad ? 'cross' : 'road') : (tileTex === SpriteAtlas.tex.tile_descampado ? 'lot' : 'side'); const t8 = City25.groundTile(this, c, r, k8); if (t8) tileTex = t8; }
-                  g.drawImage(tileTex, (c - cc * CH) * TILE_SIZE, (r - cr * CH) * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                }
-              }
-              City25.bakeChunk(g, this, cc * CS, cr * CS, CS);
-              this._gc[key] = cv;
-            }
+            if (!cv) { cv = this._gcMake(cr, cc); this._gc[key] = cv; }
             ctx.drawImage(cv, cc * CS, cr * CS, CS + 1, CS + 1);
           }
         }
         // máximo 14 bloques (~18 MB): se liberan los que llevan más tiempo sin verse
         const keys = Object.keys(this._gc);
-        if (keys.length > 14) { keys.sort((a, b) => (this._gcU[a] || 0) - (this._gcU[b] || 0)); for (let i = 0; i < keys.length - 14; i++) { if (this._gcU[keys[i]] === this._gcF) break; const cv = this._gc[keys[i]]; cv.width = cv.height = 0; delete this._gc[keys[i]]; delete this._gcU[keys[i]]; } }
+        const cap = this._gcCap || 14; if (keys.length > cap) { keys.sort((a, b) => (this._gcU[a] || 0) - (this._gcU[b] || 0)); for (let i = 0; i < keys.length - cap; i++) { if (this._gcU[keys[i]] === this._gcF) break; const cv = this._gc[keys[i]]; cv.width = cv.height = 0; delete this._gc[keys[i]]; delete this._gcU[keys[i]]; } }
       },
 
       render() {

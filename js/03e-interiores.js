@@ -17,11 +17,12 @@
         if (!i) { i = this.img[k] = new Image(); i.decoding = 'async'; i.src = (k.indexOf('p10/') === 0 ? 'assets/interior10/props/' + k.slice(4) : k.indexOf('c11/') === 0 ? 'assets/culture11/props/' + k.slice(4) : this.base + k) + '.webp'; }
         return i.complete && i.naturalWidth ? i : null;
       },
+      FLOOR_S: 0.3,                                                                   // escala de las baldosas (antes 0,42: una baldosa era casi tan grande como una persona)
       floor(ctx, kind, W, H) {
         if (!this.on()) return false;
         const im = this.im('floors/' + kind); if (!im) return false;
         const p = this.pat['f' + kind] || (this.pat['f' + kind] = ctx.createPattern(im, 'repeat'));
-        ctx.save(); ctx.scale(0.42, 0.42); ctx.fillStyle = p; ctx.fillRect(0, 0, W / 0.42 + 2, H / 0.42 + 2); ctx.restore();
+        const fs = this.FLOOR_S; ctx.save(); ctx.scale(fs, fs); ctx.fillStyle = p; ctx.fillRect(0, 0, W / fs + 2, H / fs + 2); ctx.restore();
         return true;
       },
       // pared del fondo: banda de 56 de alto sobre la sala, repetida en horizontal
@@ -87,6 +88,7 @@
       TUBES: { tienda: 1, market: 1, comisaria: 1, mercado: 1, lonja: 1, pharmacy: 1, bank: 1 },
       decor(ctx, I) {
         if (!this.on()) return;
+        this.calib(ctx, I);
         if (I.b.type === 'cine') I.room.it.forEach(it => { if (it[0] !== 'pantalla') return; const [, x, y, w, h] = it, t = Game.tick;
           ctx.fillStyle = '#1c1917'; ctx.fillRect(x - 6, y - 40, w + 12, h + 46);                                        // marco
           const g = ctx.createLinearGradient(x, 0, x + w, 0), k = 0.75 + 0.25 * Math.sin(t * 7) * Math.sin(t * 2.3);
@@ -106,17 +108,59 @@
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,230,150,0.10)'; ctx.beginPath(); ctx.ellipse(it[1] + it[3] / 2, top + 30, it[3] * 0.45, 26, 0, 0, 7); ctx.fill(); ctx.restore();
           put('lampara_billar', it[1] + it[3] / 2, top - 46, 40); });
       },
-      // caja de dibujo (se calcula una vez por mueble)
-      box(it, im) {
-        if (it._b9 && it._b9.im === im) return it._b9;
-        const [k, x, y, w, h] = it, ar = im.naturalHeight / im.naturalWidth, maxH = h + (k === 'butacas' ? 26 : 58);   // filas de butacas: bajas para que no se monten
-        let dw = w, dh = w * ar, rep = 1;
-        if (dh > maxH) {
-          dh = maxH; dw = dh / ar;
-          if (k === 'butacas' || k === 'puesto' || k === 'estante') rep = Math.max(1, Math.round(w / dw));   // módulos repetidos en fila
-          if (rep > 1) dw = w / rep;
+      // ---- calibración en vivo: abre el juego con #escala. Dentro de un local: [ y ] cambian el mueble más cercano, \\ copia la tabla
+      calib(ctx, I) {
+        if (location.hash.indexOf('escala') < 0) return;
+        if (!this._kb) {
+          this._kb = 1; this.loadK();
+          addEventListener('keydown', e => {
+            if (!Interior.on || location.hash.indexOf('escala') < 0 || !this.sel) return;
+            const k = this.sel; let d = 0;
+            if (e.key === '[') d = -0.05; else if (e.key === ']') d = 0.05; else if (e.key === '0') { delete this.K[k]; d = 1e-9; }
+            if (e.key === '\\') { const t = JSON.stringify(this.K); try { navigator.clipboard.writeText(t); } catch (x) {} console.log('ESCALA', t); showToast('Escala copiada: ' + t); return; }
+            if (!d) return;
+            if (d !== 1e-9) this.K[k] = Math.max(0.2, Math.min(3, Math.round(((this.K[k] || 1) + d) * 100) / 100));
+            this.ver++; this.saveK(); e.preventDefault(); e.stopPropagation();
+          }, true);
         }
-        return (it._b9 = { im, dw, dh, rep, x0: x + w / 2 - dw * rep / 2, y1: y + h });
+        const P = I.P; let best = null, bd = 1e9;
+        I.room.it.forEach(it => { if (!this.MAXH[it[0]]) return; const dx = it[1] + it[3] / 2 - P.x, dy = it[2] + it[4] / 2 - P.y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = it; } });
+        this.sel = best ? best[0] : null;
+        ctx.save(); ctx.font = 'bold 12px "Share Tech Mono", monospace'; ctx.textAlign = 'left'; ctx.fillStyle = '#facc15';
+        ctx.fillText(this.sel ? `ESCALA ${this.sel}: tope ${this.MAXH[this.sel]} × ${(this.K[this.sel] || 1).toFixed(2)}   [ ] cambia · 0 reinicia · \\ copia` : 'ESCALA: acércate a un mueble', 0, I.H + 44);
+        if (best) { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.strokeRect(best[1], best[2], best[3], best[4]); }
+        ctx.restore();
+      },
+      // ---- ESCALA ----
+      // Referencia: la persona dibujada en un interior mide ~49 unidades (≈ 1,70 m). Cada tipo de mueble tiene una altura
+      // máxima de dibujo (MAXH, en unidades) y, si hace falta, un multiplicador propio (K) que se ajusta en vivo con #escala.
+      // Se conserva siempre la proporción del dibujo. Si un mueble queda más estrecho que su huella, la huella se ajusta
+      // al dibujo (lo que ves es lo que choca). Los módulos (butacas, puestos, estantes, barras largas) se repiten hasta cubrir la huella.
+      MAXH: { barra: 64, mostr: 56, arm: 66, estante: 56, estanteria_vhs: 62, caja: 60, billar: 56, futbolin: 50, pinball: 50, maq: 54, maquina_tabaco: 52,
+              banco_herramientas: 50, neumaticos: 40, gato_hidraulico: 50, expositor_casetes: 56, expositor_prensa: 56, expositor_revistas: 56, expositor_vinilos: 56,
+              mesa: 52, mesa_libros: 52, perchero_ropa: 62, proyector_cine: 49, vitrina: 56, puesto: 56, celda: 72, butacas: 56, sofa: 56, cama: 62 },
+      MODULAR: { butacas: 1, puesto: 1, estante: 1, vitrina: 1, arm: 1 },
+      K: {}, ver: 1, sel: null,
+      loadK() { try { this.K = JSON.parse(localStorage.getItem('barna84_esc') || '{}') || {}; } catch (e) { this.K = {}; } },
+      saveK() { try { localStorage.setItem('barna84_esc', JSON.stringify(this.K)); } catch (e) {} },
+      // caja de dibujo (se calcula una vez por mueble y versión de escala)
+      box(it, im) {
+        if (it._b9 && it._b9.im === im && it._b9.ver === this.ver) return it._b9;
+        const [k, x, y, w, h] = it, ar = im.naturalHeight / im.naturalWidth, cap = (this.MAXH[k] || 0) * (this.K[k] || 1), maxH = h + (k === 'butacas' ? 26 : 58);
+        let dw = w, dh = w * ar, rep = 1;
+        if (cap) {
+          if (this.MODULAR[k]) {                                                    // módulos repetidos en fila hasta que la altura cabe
+            const lim = Math.min(cap, k === 'butacas' ? h + 26 : 1e9);
+            while (dw / rep * ar > lim && rep < 12) rep++;
+            dw = w / rep; dh = dw * ar;
+          } else if (dh > cap) { dh = cap; dw = dh / ar; }
+        } else if (dh > maxH) { dh = maxH; dw = dh / ar; }
+        const tw = dw * rep;
+        if (!it._fit && !this.MODULAR[k] && tw < w * 0.85 && w > 30) {             // la huella se ajusta al dibujo
+          it._fit = 1; const nw = Math.max(26, Math.round(tw + 10)); it[1] = Math.round(x + w / 2 - nw / 2); it[3] = nw;
+        }
+        const w2 = it[3];
+        return (it._b9 = { im, dw, dh, rep, ver: this.ver, x0: it[1] + w2 / 2 - dw * rep / 2, y1: y + h });
       },
       drawItem(ctx, it, im) {
         const b = this.box(it, im);
@@ -148,3 +192,5 @@
         });
       }
     };
+
+Int9.loadK();

@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const B = 'assets/atropellos/', cache = {};
-  const img = (k) => { let i = cache[k]; if (!i) { i = cache[k] = new Image(); i.decoding = 'async'; i.src = B + k + '.webp'; } return i.complete && i.naturalWidth ? i : null; };
+  const img = (k) => { let i = cache[k]; if (!i) { i = cache[k] = warmDecode(new Image()); i.decoding = 'async'; i.src = B + k + '.webp'; } return i.complete && i.naturalWidth ? i : null; };
   ['cuerpo_1', 'cuerpo_2', 'cuerpo_3', 'cuerpo_4', 'sangre_1', 'sangre_2', 'sangre_3', 'sangre_4', 'sangre_arrastre'].forEach(img);
   // cada sprite mira a la izquierda (cabeza a la izquierda) salvo la vecina
   const HEAD_LEFT = { 1: true, 2: false, 3: true, 4: true };

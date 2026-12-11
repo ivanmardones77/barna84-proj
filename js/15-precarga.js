@@ -101,3 +101,44 @@
   requestAnimationFrame(frame);
   addEventListener('keydown', e => { if (e.key === 'F3') { on = !on; e.preventDefault(); } });
 })();
+
+/* ===== Suelo por adelantado: hornea, de uno en uno y solo si el fotograma anterior fue fluido, los bloques de suelo hacia
+   los que te mueves (antes se creaban de golpe al cruzar el borde, un tirón de 10-50 ms en móvil). El tope de bloques en
+   memoria sube un poco en PC (en táctil se queda en 14 para cuidar la memoria). ===== */
+(function () {
+  let last = 0, px = null, py = null, vx = 0, vy = 0, lastDt = 16;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    const dt = t - last; last = t; lastDt = dt > 0 && dt < 400 ? dt : lastDt;
+    const G = window.Game;
+    if (!G || !G.camera || !G._gc || !G._gcMake || (typeof Interior !== 'undefined' && Interior.on) || document.hidden) { px = null; return; }
+    const coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+    if (!G._gcCap) G._gcCap = coarse ? 14 : 18;
+    const cx = G.camera.x, cy = G.camera.y;
+    if (px !== null && dt > 0 && dt < 200) { vx = vx * 0.8 + (cx - px) / dt * 1000 * 0.2; vy = vy * 0.8 + (cy - py) / dt * 1000 * 0.2; }
+    px = cx; py = cy;
+    // trabajo en marcha: un paso (de 4) por fotograma, salvo que el motor vaya muy apurado
+    if (G._gcJob0) {
+      const j = G._gcJob0;
+      if (j.sig !== G._gcS || G._gc[j.key]) { G._gcJob0 = null; }
+      else if (dt < 90) { try { if (G._gcStep(j.j)) { G._gc[j.key] = j.j.cv; G._gcU[j.key] = (G._gcF || 0) - 1; G._gcJob0 = null; } } catch (e) { G._gcJob0 = null; } return; }
+      else return;
+    }
+    if (dt > 45 || lastDt > 45) return;                                  // empezar un bloque solo si el motor no va ya apurado
+    const CS = 6 * TILE_SIZE, z = G.camera.zoom || 1, cw = G.canvas.width, ch = G.canvas.height;
+    const sp = Math.hypot(vx, vy), k = Math.min(1, 900 / Math.max(sp, 1));  // adelanto de ~0,9 s, con tope de 900 u
+    const ax = cx + vx * 0.9 * Math.min(1, k), ay = cy + vy * 0.9 * Math.min(1, k);
+    const hw = cw / 2 / z + 140, hh = ch / 2 / z + 140;
+    const cands = [];
+    for (const [ex, ey] of [[cx, cy], [ax, ay]]) {
+      const c0 = Math.max(0, Math.floor((ex - hw) / CS)), c1 = Math.min(Math.floor((26 * TILE_SIZE) / CS), Math.floor((ex + hw) / CS));
+      const r0 = Math.max(0, Math.floor((ey - hh) / CS)), r1 = Math.min(Math.floor((39 * TILE_SIZE) / CS), Math.floor((ey + hh) / CS));
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const key = r * 100 + c; if (!G._gc[key]) cands.push([Math.hypot((c + 0.5) * CS - cx, (r + 0.5) * CS - cy), r, c, key]); }
+    }
+    if (!cands.length) return;
+    cands.sort((a, b) => a[0] - b[0]);
+    const [, r, c, key] = cands[0];
+    try { G._gcJob0 = { key, sig: G._gcS, j: G._gcJob(r, c) }; G._gcStep(G._gcJob0.j); } catch (e) { G._gcJob0 = null; }
+  }
+  requestAnimationFrame(frame);
+})();

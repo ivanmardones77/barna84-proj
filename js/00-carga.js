@@ -3,6 +3,8 @@
        las pide por primera vez (GRUPO.ok(k) o GRUPO[k]). La pantalla de carga solo espera a las ya pedidas.
        Lo demás se baja poco a poco en segundo plano una vez empezada la partida (Precarga), para que al
        entrar en un local o abrir un minijuego ya esté listo. */
+    // Decodifica la imagen en cuanto llega (sin bloquear el hilo principal), para que el primer dibujo no pague el decodificado.
+    window.warmDecode = function (im) { try { im.addEventListener('load', function () { if (im.decode) im.decode().catch(function () {}); }, { once: true }); } catch (e) {} return im; };
     function lazyImages(obj, src) {
       Object.keys(src).forEach(k => {
         Object.defineProperty(obj, k, {

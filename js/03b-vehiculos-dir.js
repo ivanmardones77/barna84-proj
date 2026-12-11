@@ -101,7 +101,7 @@
       atlas(k) {
         let im = this.img[k];
         if (!im) {
-          im = this.img[k] = new Image(); im.decoding = 'async';
+          im = this.img[k] = warmDecode(new Image()); im.decoding = 'async';
           im.onload = () => this.measure(k, im);
           im.src = DIR_VEH_PACKS[k].src;
         }

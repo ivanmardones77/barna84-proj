@@ -30,6 +30,7 @@
     rumba: { s: 0.15, a: 1.2, r: 0.4, cost: 100, range: 70, dmg: 4, kb: 30, stun: 0.3, multi: 0.12, name: 'RUMBA DE HOSTIAS', arm: 1 },
     porrazo: { s: 0.22, a: 0.12, r: 0.3, cost: 25, range: 104, dmg: 13, kb: 140, stun: 0.35, stick: '#1c1917', name: 'PORRAZO' },
     cadenazo: { s: 0.2, a: 0.14, r: 0.32, cost: 25, range: 112, dmg: 12, kb: 120, stun: 0.35, low: 1, chain: 1, name: 'CADENAZO' },
+    llave: { s: 0.2, a: 0.12, r: 0.3, cost: 25, range: 96, dmg: 12, kb: 130, stun: 0.35, name: 'LLAVAZO' },
     abrazo: { s: 0.16, a: 0.14, r: 0.4, cost: 35, range: 54, dmg: 18, kb: 160, stun: 0.5, kd: 1, unblock: 1, name: 'ABRAZO DEL OSO', arm: 1 }
   };
   const LVL = {
@@ -49,7 +50,7 @@
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
     NPC_SIDE: { 0: 'bar_mujer', 1: 'bar_obrero', 2: 'bar_mujer', 3: 'bar_borracho', 8: 'bar_rival', 9: 'bar_rival', 10: 'bar_rival', 11: 'bar_rival', 12: 'bar_obrero', 13: 'bar_mujer', 14: 'bar_borracho', 15: 'bar_macarra' },
-    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1 }, ob: {}, WIDE9: { rival: 1 }, w9: {},
+    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     sideImg(id) {
@@ -69,7 +70,9 @@
   };
 
   // ---------- luchador ----------
+  const NPC_SPEC = { bar_obrero: ['llave'] };
   const mkF = (def, x, face, isP) => {
+    if (def.art && def.art.npc != null && Art.NPC_SIDE[def.art.npc] && NPC_SPEC[Art.NPC_SIDE[def.art.npc]] && (def.specials || []).length) def.specials = NPC_SPEC[Art.NPC_SIDE[def.art.npc]];
     const L = LVL[def.lvl || 'normal'], hp = Math.round((def.hp || 100) * (isP ? 1 : L.hp));
     return { def, x, y: 0, vx: 0, vy: 0, face, hp, hpMax: hp, meter: isP ? 20 : 10, st: 'idle', t: 0, atk: null, stun: 0, down: 0, inv: 0, combo: 0, lastHit: -9, isP, L, ai: { t: 0, hold: 0, dir: 0, guard: 0, crouch: 0 }, wins: 0, ph: 0, guard: false, crouch: false };
   };
@@ -394,7 +397,7 @@
     shadow(g, f) { const s = clamp(1 + f.y / 260, 0.4, 1); g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(f.x, GY + 2, 34 * s, 8 * s, 0, 0, 7); g.fill(); },
     drawF(g, f) {
       const A = Art.get(f.def), sc = A.sc, a = f.atk ? ATK[f.atk.k] : null, at = f.atk ? f.atk.t : 0;
-      const sid = A.sideId || A.id, side = Art.sideImg(sid); f._sh = Art.SIDE_H[sid] || 128;
+      const sid = A.sideId || A.id; A.id9 = sid; const side = Art.sideImg(sid); f._sh = Art.SIDE_H[sid] || 128;
       g.save(); g.translate(f.x, GY + f.y);
       if ((f.stun > 0 || f.st === 'hit') && f.st !== 'ko') g.translate(-f.face * 3 * Math.sin(this.pt * 60), 0);
       g.scale(f.face, 1);
@@ -461,7 +464,7 @@
       else if (f.crouch) { r = 5; c = 1; }
       else if (f.st === 'walk') { r = 1; c = ((f.ph * 1.2) | 0) % 6; }
       const s = BODY / (f._sh || 138);
-      if (r === 9) { const W9 = Art.wide9(Art.get(f.def).id); if (W9) { g.drawImage(W9, c * 320, 0, 320, 200, -160 * s, -190 * s, 320 * s, 200 * s); return; } }
+      if (r === 9) { const W9 = Art.wide9(Art.get(f.def).id9 || Art.get(f.def).id); if (W9) { g.drawImage(W9, c * 320, 0, 320, 200, -160 * s, -190 * s, 320 * s, 200 * s); return; } }
       g.drawImage(im, c * 160, r * 200, 160, 200, -80 * s, -190 * s, 160 * s, 200 * s);
     },
     limb(g, A, kind, a, at, y0, bh, back) {

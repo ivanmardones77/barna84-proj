@@ -345,6 +345,32 @@
       } });
     },
 
+    // ---------- banda: prueba de fuerza (El Mudo) y entrenamientos ----------
+    tcd: {},
+    memberDef(id, lvl) { const d = Banda.DEF[id]; return { name: d.name, art: { story: id }, lvl: lvl || 'normal', hp: id === 'mudo' ? 130 : 100, specials: id === 'mudo' ? ['abrazo'] : id === 'rubio' ? ['litronazo', 'cabezazo'] : ['litronazo', 'gancho'] }; },
+    pruebaFuerza(id) {
+      if (!window.Lucha || Lucha.on) return; try { closeModal(); } catch (e) { } const d = Banda.DEF[id], G = Game, P = G.player;
+      if ((this.tcd['pf_' + id] || 0) > Date.now()) return showToast(`${d.name} aún se está riendo de la última vez. Vuelve en un rato`);
+      Lucha.start({ rival: Object.assign(this.memberDef(id, 'duro'), { boss: 1, name: d.name }), venue: 'calle', onEnd: (win) => {
+        if (win) {
+          const fee = d.fee, half = Math.round(fee / 2); if (P.pelas < half) { showToast(`💪 ${d.name} te respeta, pero aún te faltan ${half - P.pelas} PTA para la mitad de su precio`); this.tcd['pf_' + id] = 0; this.pfWon = this.pfWon || {}; this.pfWon[id] = 1; return; }
+          d.fee = half; try { Banda.hire(id); } finally { d.fee = fee; } try { Fama.add(3, 'prueba de fuerza'); } catch (e) { }
+          showToast(`💪 ${d.name} se levanta del suelo y te da la mano: se une a la banda por la mitad (${half} PTA)`);
+        } else { this.tcd['pf_' + id] = Date.now() + 3 * 60 * 1000; P.hp = Math.max(20, Math.min(P.hp, 35)); G.updateHud(); showToast(`🤕 ${d.name} te ha dejado molido. Vuelve cuando estés más fuerte`); }
+      } });
+    },
+    entrenar(id) {
+      if (!window.Lucha || Lucha.on) return; try { closeModal(); } catch (e) { } const d = Banda.DEF[id], G = Game, P = G.player, hp0 = P.hp;
+      if ((this.tcd[id] || 0) > Date.now()) return showToast(`${d.name} necesita descansar un poco antes de otro asalto`);
+      this.tcd[id] = Date.now() + 2 * 60 * 1000;
+      Lucha.start({ rival: this.memberDef(id, 'normal'), venue: 'bar', rounds: 1, onEnd: (win) => {
+        P.hp = hp0; G.updateHud();
+        if (win) { try { Fama.add(1, 'entreno'); } catch (e) { } try { G.addScore(150, 'ENTRENO', '#86efac'); } catch (e) { } showToast(`🥊 Le ganas el asalto a ${d.name}. "Vas mejorando, jefe."`); }
+        else showToast(`🥊 ${d.name} te gana el asalto. "Otra vez será, jefe." (Es un entreno: no pierdes nada)`);
+        const m = this.mem[id]; if (m) this.say(m.x, m.y - 40, win ? 'Buen golpe…' : '¡Je!', '#fde68a', 1.6);
+      } });
+    },
+
     // ---------- barra ----------
     menu() {
       if (this.modalOpen()) return; const al = this.alc | 0;
@@ -368,7 +394,7 @@
         const d = Banda.DEF[id], c = Banda.m[id], ok = (typeof Fama !== 'undefined' ? Fama.v : 0) >= d.fama;
         if (c) {
           const dn = c.down > 0, pct = dn ? 0 : Math.round(100 * c.hp / d.hp), need = dn || c.hp < d.hp - 1;
-          rows.push(`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><div style="flex:1"><b>${d.name}</b> · ${d.rol}<br><small style="color:${dn ? '#f87171' : '#86efac'}">${dn ? '🚑 Herido: fuera de combate' : 'Salud ' + pct + '%'}</small></div>${need ? `<button class="btn-84 btn-green" onclick="Bar.cure('${id}')">🩹 Curar · 60 PTA</button>` : '<span style="color:#86efac">✔ a punto</span>'}</div>`);
+          rows.push(`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><div style="flex:1"><b>${d.name}</b> · ${d.rol}<br><small style="color:${dn ? '#f87171' : '#86efac'}">${dn ? '🚑 Herido: fuera de combate' : 'Salud ' + pct + '%'}</small></div>${need ? `<button class="btn-84 btn-green" onclick="Bar.cure('${id}')">🩹 Curar · 60 PTA</button>` : (window.Lucha ? `<button class="btn-84" onclick="Bar.entrenar('${id}')">🥊 Entrenar</button>` : '<span style="color:#86efac">✔ a punto</span>')}</div>`);
         } else {
           rows.push(`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><div style="flex:1"><b>${d.name}</b> · ${d.rol}<br><small style="color:#a8b3c2">Ficha: ${fmt(d.fee)} PTA${d.fama ? ' · Fama ' + d.fama + '+' : ''}</small></div>${ok ? `<button class="btn-84 btn-amber" onclick="closeModal();Banda.offer('${id}')">🤝 Hablar</button>` : '<span style="color:#f87171">⛔ aún no se fía de ti</span>'}</div>`);
         }
@@ -433,6 +459,10 @@
   const isBar = () => !Bar.off && typeof Interior !== 'undefined' && Interior.on && Interior.b && Interior.b.type === BAR;
   const boot = () => {
     if (typeof Interior === 'undefined' || typeof CharArt === 'undefined' || typeof Int9 === 'undefined' || typeof Game === 'undefined') return setTimeout(boot, 300);
+    if (typeof Banda !== 'undefined' && Banda.offer) {
+      const of = Banda.offer;
+      Banda.offer = function (id) { const r = of.apply(this, arguments); try { if (id === 'mudo' && window.Lucha && !Banda.m[id]) { const a = document.getElementById('modalActions'); if (a) a.insertAdjacentHTML('afterbegin', `<button class="btn-84" style="border-color:#f87171;color:#fecaca" onclick="Bar.pruebaFuerza('mudo')">💪 PRUEBA DE FUERZA: si le ganas, se une por la mitad${Fama.v < Banda.DEF.mudo.fama ? ' (aunque no tengas la fama)' : ''}</button> `); const b = document.getElementById('modalBody'); if (b) b.insertAdjacentHTML('beforeend', '<p style="margin:6px 0 0;color:#fca5a5"><i>Te mira de arriba abajo y hace crujir los nudillos. No dice nada, pero se entiende: "demuéstralo".</i></p>'); } } catch (e) { } return r; };
+    }
     if (typeof window.openCorruptBarModal === 'function') {
       const oc = window.openCorruptBarModal;
       window.openCorruptBarModal = function () { const r = oc.apply(this, arguments); try { if (Bar.on && !Bar.off && window.Lucha) { const a = document.getElementById('modalActions'); if (a && !a.querySelector('[data-vreta]')) a.insertAdjacentHTML('beforeend', Bar.vargasOk() ? '<button class="btn-84" data-vreta="1" style="border-color:#f87171;color:#fecaca" onclick="closeModal();Bar.vargasDuel()">🥊 RETAR A VARGAS ☠</button>' : '<button class="btn-84" data-vreta="1" disabled style="opacity:.5">🥊 Vargas aún se está recuperando</button>'); } } catch (e) { } return r; };

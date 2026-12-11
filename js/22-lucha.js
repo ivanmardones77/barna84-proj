@@ -60,7 +60,7 @@
       if (a.crew) { const s = C.atlas25(a.crew); A = { idle: s.idle, walk: s.walk, combat: s.combat, wc: 6, cw: 96, ch: 128, fx: 48, fy: 110, top: 16 }; }
       else if (a.story) { const k = a.story, se = C.SE23 && C.SE23[k]; const base = se ? `assets/character25d/${k}` : `assets/story25d/story_${k}`; A = { idle: C.load(`${base}_idle_8dir.webp`), walk: C.load(`${base}_walk_8dir.webp`), wc: 6, cw: 64, ch: 96, fx: 32, fy: 84, top: 10 }; }
       else { const row = a.npc != null ? a.npc : 8; let im = C.npc25[row]; if (!im) im = C.npc25[row] = C.load(`assets/npc25d/${C.NPC25[row]}_8dir.webp`); A = { idle: im, walk: im, idleCol: 0, wc: 4, walk0: 1, cw: 64, ch: 96, fx: 32, fy: 84, top: 10 }; }
-      A.sc = BODY / (A.fy - A.top); A.id = a.crew || a.story || ('npc' + (a.npc != null ? a.npc : 8));
+      A.sc = BODY / (A.fy - A.top); A.id = a.crew || (a.story === 'toni' ? 'toni_banda' : a.story) || ('npc' + (a.npc != null ? a.npc : 8));
       const c = COL[A.id] || def.col || ['#44403c', '#3b4a63']; A.jacket = c[0]; A.pants = c[1];
       return (def._art = A);
     }

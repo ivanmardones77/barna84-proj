@@ -173,3 +173,4 @@ Cada coche cambia cuando tiene su pack; mientras tanto se sigue viendo con su sp
 - `Game.busy` (0..1): sube con combate, ataques, muchas partículas o popups. Con busy alto: se atenúan los carteles de edificios, se oculta el aviso de zona cerrada y aparece un aro bajo el jugador para localizarlo entre la sangre.
 - Cámara: se abre al haber lío (zoom -0,13 a pie, -0,05 en coche) y da un acercamiento breve (+0,12, ~0,5 s) al robar coche o fichar a alguien. Desactivable con `Game.camDyn = false`.
 - Copia previa en `_backup/pre-claridad/js`.
+- Interiores: camara 1,4x mas cerca, sigue al jugador y no se sale de la sala (`Interior.camClose = false` la desactiva).

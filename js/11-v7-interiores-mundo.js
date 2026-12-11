@@ -177,7 +177,15 @@
       render() {
         const G = Game, ctx = G.ctx, w = G.canvas.width, h = G.canvas.height, W = this.W, H = this.H, d = this.room, p = this.P;
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#08070a'; ctx.fillRect(0, 0, w, h);
-        const z = Math.min(w / (W + 70), (h - 120) / (H + 90)), ox = (w - W * z) / 2, oy = Math.max(96, (h - H * z) / 2 + 20);
+        const zFit = Math.min(w / (W + 70), (h - 120) / (H + 90)), zf = this.camClose === false ? 1 : 1.4, z = zFit * zf;
+        let ox = (w - W * z) / 2, oy = Math.max(96, (h - H * z) / 2 + 20);
+        if (zf > 1) {   // camara mas cerca: sigue al jugador sin salirse de la sala
+          const tx = w / 2 - p.x * z, ty = h / 2 + 24 - p.y * z;
+          if (W * z > w - 20) { const lo = w - (W + 14) * z, hi = 14 * z; ox = Math.min(hi, Math.max(lo, tx)); }
+          if (H * z > h - 130) { const lo = h - (H + 14) * z, hi = 96 + 30 * z; oy = Math.min(hi, Math.max(lo, ty)); }
+          if (this.cox === undefined || this.t < 0.05) { this.cox = ox; this.coy = oy; } else { const k = Math.min(1, (G.dt || 1 / 60) * 8); this.cox += (ox - this.cox) * k; this.coy += (oy - this.coy) * k; }
+          ox = this.cox; oy = this.coy;
+        }
         ctx.save(); ctx.translate(ox, oy); ctx.scale(z, z); ctx.imageSmoothingEnabled = true;
         ctx.fillStyle = '#1c1917'; ctx.fillRect(-14, -30, W + 28, H + 44);
         const bg = V7I.ok('int_' + this.b.type) ? V7I['int_' + this.b.type] : null;

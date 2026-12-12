@@ -25,7 +25,7 @@
       if (this.on || (window.Lucha && Lucha.on) || (window.Arena && Arena.on)) return false;
       this.cfg = cfg || {}; this.on = true; this.build();
       this.pid = CharArt.crewIdOf(Game.player.charIdx);
-      this.lives = 3; this.score = 0; this.tips = 0; this.level = 0; this.fx = []; this.txt = null; this.endT = 0;
+      this.lives = 3; this.combo = 0; this.bestCombo = 0; this.shk = 0; this.hint = 9; this.golT = rnd(18, 28); this.beepT = 0; this.score = 0; this.tips = 0; this.level = 0; this.fx = []; this.txt = null; this.endT = 0;
       [`assets/lucha/${this.pid}_side.webp`, 'assets/lucha/rival_side.webp', 'assets/lucha/botella.webp'].concat(['fondo', 'portada', 'barra', 'grifo', 'puerta', 'cana', 'jarra', 'vacio', 'roto', 'propina'].map(k => `assets/tapper/${k}.webp`)).concat(CLIENT.map(c => `assets/lucha/${c}_side.webp`)).forEach(im);
       this.p = { lane: 0, x: TAP, face: -1, walkT: 0, pour: 0, serveCd: 0, throwCd: 0, st: 'idle' };
       this.splash = 3; this.nextLevel();
@@ -34,13 +34,13 @@
     },
     nextLevel() {
       this.level++; this.cust = []; this.mugs = []; this.empties = []; this.bottles = []; this.tipsOn = [];
-      this.toSpawn = 6 + this.level * 3; this.spawnT = 1.5; this.served = 0; this.pause = 2.2;
+      this.toSpawn = 6 + this.level * 3; this.total = this.toSpawn; this.rushN = 0; this.rushed = false; this.spawnT = 1.5; this.served = 0; this.pause = 2.2;
       this.say(this.level === 1 ? '¡NOCHE DE PARTIDO!' : `RONDA ${this.level}`, '#fbbf24', 2);
       this.p.lane = 1; this.p.x = TAP;
     },
     finish(win) {
       if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave();
-      try { if (this.cfg.onEnd) this.cfg.onEnd(win, { score: this.score, tips: this.tips, level: this.level }); } catch (e) { console.error(e); }
+      try { if (this.cfg.onEnd) this.cfg.onEnd(win, { score: this.score, tips: this.tips, level: this.level, combo: this.bestCombo }); } catch (e) { console.error(e); }
       try { Game.updateHud(); } catch (e) { }
     },
 
@@ -101,6 +101,22 @@
       const s = port ? Math.min(1.25, Math.max(0.85, vw / 390)) : Math.min(1, vh / 420);
       this.el.querySelectorAll('.lzone,.lact').forEach(gp => { gp.style.transform = `scale(${s.toFixed(2)})`; gp.style.transformOrigin = gp.classList.contains('lzone') ? 'left bottom' : 'right bottom'; });
     },
+    seq(a) { a.forEach(n => setTimeout(() => { if (this.on) sfx(n[0], n[1], n[2], n[3], n[4]); }, n[5] || 0)); },
+    chime() { this.seq([[880, 'sine', .1, .025, 0, 0], [1175, 'sine', .14, .02, 0, 90]]); },
+    alarm() { this.seq([[700, 'square', .09, .035, 500, 0], [500, 'square', .09, .035, 700, 110], [700, 'square', .09, .035, 500, 220]]); },
+    clink() { this.seq([[1200, 'triangle', .05, .03, 0, 0], [1700, 'triangle', .07, .025, 0, 60]]); },
+    jingle() { this.seq([[660, 'square', .08, .035, 0, 0], [880, 'square', .08, .035, 0, 80], [1320, 'square', .14, .035, 0, 160]]); },
+    fanfare() { this.seq([[523, 'square', .12, .05, 0, 0], [659, 'square', .12, .05, 0, 120], [784, 'square', .12, .05, 0, 240], [1047, 'square', .3, .05, 0, 360]]); },
+    gol() {
+      this.say('⚽ ¡GOOOL! · RESPIRA', '#fde68a', 1.6); this.shk = 0.15;
+      this.cust.forEach(c => { if (!c.gone && c.push <= 0 && c.drink <= 0) c.wait = Math.max(c.wait, 2.6); });
+      this.seq([[180, 'sawtooth', .5, .04, 260, 0], [220, 'sawtooth', .5, .04, 330, 150], [300, 'sawtooth', .6, .035, 180, 300]]);
+    },
+    award(base, x, lane) {
+      this.combo++; this.bestCombo = Math.max(this.bestCombo, this.combo);
+      const mult = Math.min(3, 1 + Math.floor(this.combo / 5) * 0.5); this.score += Math.round(base * mult);
+      if (this.combo % 5 === 0) { this.pop(x, LY[lane] - 85, 'COMBO x' + mult, '#fb923c'); this.jingle(); }
+    },
     inp(k) { return !!(this.keys[k] || this.btn[k]); },
     pressed(k) { return this.inp(k) && !this.prev[k]; },
     say(txt, col, ttl) { this.txt = { txt, col: col || '#fff', t: 0, ttl: ttl || 1.2 }; },
@@ -117,25 +133,28 @@
     // ---------- lógica ----------
     lose(why, x, lane) {
       if (this.endT) return;
-      this.lives--; this.fx.push({ k: 'glass', x, y: LY[lane] - 8, t: 0, ttl: 0.5 }); sfx(1600, 'square', 0.08, 0.05, 400); sfx(120, 'sawtooth', 0.25, 0.06, 60);
+      this.lives--; this.combo = 0; this.shk = 0.4; this.fx.push({ k: 'glass', x, y: LY[lane] - 8, t: 0, ttl: 0.5 }); sfx(1600, 'square', 0.08, 0.05, 400); sfx(120, 'sawtooth', 0.25, 0.06, 60);
       this.say(why, '#f87171', 1.4);
       // como en la recreativa: tras un fallo, la barra se vacía y se respira un momento
       this.cust.forEach(c => { if (!c.gone) { c.x = Math.min(c.x, barL(c.lane) + 20); c.wait = 1.2; } }); this.mugs = []; this.empties = []; this.bottles = []; this.pause = 1.6;
-      if (this.lives <= 0) { this.endT = 2.2; this.say('¡TE HAN ECHADO DE LA BARRA!', '#f87171', 2.2); }
+      if (this.lives <= 0) { this.seq([[440,'sawtooth',.25,.05,300,0],[330,'sawtooth',.25,.05,220,220],[220,'sawtooth',.5,.06,110,440]]); this.endT = 2.2; this.say('¡TE HAN ECHADO DE LA BARRA!', '#f87171', 2.2); }
     },
     spawn() {
       const thug = this.level >= 2 && Math.random() < Math.min(0.28, 0.1 + this.level * 0.05);
       const busy = (l) => this.cust.filter(c => c.lane === l && !c.gone && c.x < barL(l) + 70).length;
       const free = [0, 1, 2, 3].filter(l => !busy(l)); if (!free.length) return false;
       const lane = pick(free);
-      this.cust.push({ lane, x: barL(lane) - 24, id: thug ? 'rival' : pick(CLIENT), thug, st: 'walk', t: 0, wait: 0, walkT: rnd(0, 1), step: 0, sp: thug ? 26 + this.level * 2 : 14 + this.level * 2.4, drink: 0, push: 0, gone: false });
+      this.cust.push({ lane, x: barL(lane) - 24, id: thug ? 'rival' : pick(CLIENT), thug, st: 'walk', t: 0, wait: 0, walkT: rnd(0, 1), step: 0, sp: thug ? 26 + this.level * 2 : 14 + this.level * 2.4, drink: 0, push: 0, gone: false, need: (!thug && this.level >= 2 && Math.random() < Math.min(0.35, 0.12 + this.level * 0.05)) ? 2 : 1, warn: thug ? 1.4 : 0 });
+      if (thug) { this.say('¡MATÓN EN LA BARRA ' + (lane + 1) + '!', '#f87171', 1.2); this.alarm(); } else this.chime();
       return true;
     },
     update(dt) {
       if (this.txt) { this.txt.t += dt; if (this.txt.t > this.txt.ttl) this.txt = null; }
-      this.fx = this.fx.filter(f => (f.t += dt) < f.ttl);
+      this.fx = this.fx.filter(f => (f.t += dt) < f.ttl); this.shk = Math.max(0, this.shk - dt); this.beepT -= dt;
       if (this.endT) { this.endT -= dt; if (this.endT <= 0) { this.endT = 0; this.finish(this.level > 1 || this.score >= 1500); } return; }
       if (this.splash > 0) { this.splash -= dt; if (this.pressed('serve') || this.pressed('throw')) this.splash = 0; return; }
+      if (this.hint > 0) this.hint -= dt;
+      if (this.pause <= 0 && this.toSpawn + this.cust.length > 0 && (this.golT -= dt) <= 0) { this.golT = rnd(22, 34); this.gol(); }
       const p = this.p;
       // barman: cambiar de barra te lleva al grifo; andar por la barra para coger propinas y vasos
       if (this.pressed('up') && p.lane > 0) { p.lane--; p.x = TAP; sfx(500, 'triangle', 0.04, 0.03); }
@@ -149,10 +168,11 @@
       }
       if (this.pressed('throw') && p.throwCd <= 0) { p.throwCd = 0.8; this.bottles.push({ lane: p.lane, x: p.x - 24, v: 330, rot: 0 }); sfx(420, 'triangle', 0.15, 0.05, 200); }
       if (this.pause > 0) { this.pause -= dt; }
-      else if (this.toSpawn > 0) { this.spawnT -= dt; if (this.spawnT <= 0) { if (this.spawn()) this.toSpawn--; this.spawnT = Math.max(0.7, rnd(1.6, 3.0) - this.level * 0.18); } }
+      else if (this.toSpawn > 0) { this.spawnT -= dt; if (this.spawnT <= 0) { if (this.spawn()) this.toSpawn--; if (!this.rushed && this.total >= 9 && this.toSpawn <= this.total / 2) { this.rushed = true; this.rushN = 4; this.say('¡HORA PUNTA!', '#fb923c', 1.4); this.alarm(); }
+          this.spawnT = this.rushN > 0 ? (this.rushN--, Math.max(0.8, rnd(1.0, 1.5) - this.level * 0.08)) : Math.max(0.7, rnd(1.6, 3.0) - this.level * 0.18); } }
       // clientes: avanzan a tirones hacia el grifo
       for (const c of this.cust) {
-        if (c.gone) continue; c.t += dt;
+        if (c.gone) continue; c.t += dt; if (c.warn > 0) c.warn -= dt;
         if (c.push > 0) { const s = Math.min(c.push, 240 * dt); c.x -= s; c.push -= s; c.walkT -= dt; if (c.x < barL(c.lane) - 20) { c.gone = true; this.score += 50; if (Math.random() < 0.3) this.tipsOn.push({ lane: c.lane, x: rnd(barL(c.lane) + 60, TAP - 120), t: 0 }); } continue; }
         if (c.drink > 0) { c.drink -= dt; if (c.drink <= 0) { this.empties.push({ lane: c.lane, x: c.x + 16, v: 110 + this.level * 8 }); c.wait = 0.8; } continue; }
         if (this.pause > 0) continue;
@@ -162,11 +182,14 @@
         if (c.x >= TAP - 40) { this.lose(c.thug ? '¡UN MATÓN EN LA BARRA!' : '¡SE TE HA COLADO UNO!', c.x, c.lane); break; }
       }
       this.cust = this.cust.filter(c => !c.gone || false);
+      if (this.beepT <= 0 && this.cust.some(c => !c.gone && c.push <= 0 && c.x > TAP - 110)) { this.beepT = 0.45; sfx(900, 'square', 0.05, 0.025); }
       // cañas que resbalan
       for (const m of this.mugs) {
         m.x -= m.v * dt;
         const c = this.cust.filter(c => c.lane === m.lane && !c.gone && !c.thug && c.drink <= 0 && c.push <= 0 && Math.abs(c.x + 14 - m.x) < 14)[0];
-        if (c) { m.dead = true; c.push = 110 + rnd(0, 40); c.drink = 0.0001; c.drink = 1.4 + rnd(0, 0.6); this.score += 25; this.served++; sfx(700, 'triangle', 0.05, 0.03); this.pop(c.x, LY[c.lane] - 60, '🍺', '#fde68a'); }
+        if (c) { m.dead = true; sfx(700, 'triangle', 0.05, 0.03);
+          if (c.need > 1) { c.need--; c.push = 40; this.award(25, c.x, c.lane); this.pop(c.x, LY[c.lane] - 60, '¡OTRA!', '#fde68a'); }
+          else { c.push = 110 + rnd(0, 40); c.drink = 1.4 + rnd(0, 0.6); this.served++; this.award(25, c.x, c.lane); this.pop(c.x, LY[c.lane] - 60, '🍺', '#fde68a'); } }
         else if (m.x < barL(m.lane) + 4) { m.dead = true; this.lose('¡CAÑA AL SUELO!', barL(m.lane), m.lane); break; }
       }
       // al recibir la caña primero retroceden y luego beben (la orden empujar→beber está arriba)
@@ -174,7 +197,7 @@
       // vasos vacíos que vuelven
       for (const e of this.empties) {
         e.x += e.v * dt;
-        if (p.lane === e.lane && Math.abs(p.x - 20 - e.x) < 18) { e.dead = true; this.score += 100; sfx(1200, 'triangle', 0.05, 0.03); this.pop(p.x - 20, LY[e.lane] - 50, '+100', '#a7f3d0'); continue; }
+        if (p.lane === e.lane && Math.abs(p.x - 20 - e.x) < 18) { e.dead = true; this.award(100, p.x - 20, e.lane); this.clink(); this.pop(p.x - 20, LY[e.lane] - 50, '+100', '#a7f3d0'); continue; }
         if (e.x > TAP - 4) { e.dead = true; this.lose('¡VASO ROTO!', TAP, e.lane); break; }
       }
       this.empties = this.empties.filter(e => !e.dead);
@@ -184,7 +207,7 @@
         const c = this.cust.find(c => c.lane === b.lane && !c.gone && Math.abs(c.x + 14 - b.x) < 16);
         if (c) { b.dead = true; this.fx.push({ k: 'glass', x: b.x, y: LY[b.lane] - 30, t: 0, ttl: 0.4 }); sfx(1400, 'square', 0.06, 0.04);
           if (c.thug) { c.gone = true; this.score += 200; this.pop(c.x, LY[c.lane] - 70, '¡FUERA! +200', '#fca5a5'); }
-          else { c.push = 200; c.drink = 0; this.score = Math.max(0, this.score - 100); this.pop(c.x, LY[c.lane] - 70, '¡A UN CLIENTE NO! −100', '#f87171'); } }
+          else { c.push = 200; c.drink = 0; this.combo = 0; this.score = Math.max(0, this.score - 100); this.pop(c.x, LY[c.lane] - 70, '¡A UN CLIENTE NO! −100', '#f87171'); } }
         else if (b.x < barL(b.lane) - 10) b.dead = true;
       }
       this.bottles = this.bottles.filter(b => !b.dead);
@@ -192,7 +215,7 @@
       for (const tp of this.tipsOn) { tp.t += dt; if (p.lane === tp.lane && Math.abs(p.x - 20 - tp.x) < 20) { tp.got = true; const v = 25 + this.level * 10; this.tips += v; this.score += 150; sfx(1800, 'triangle', 0.08, 0.04, 2400); this.pop(tp.x, LY[tp.lane] - 50, `💰 +${v} PTA`, '#4ade80'); } }
       this.tipsOn = this.tipsOn.filter(tp => !tp.got && tp.t < 9);
       // ronda superada: no queda nadie por entrar ni en la barra
-      if (this.toSpawn <= 0 && !this.cust.length && !this.mugs.length && !this.empties.length && this.pause <= 0) { this.score += 500 * this.level; sfx(660, 'square', 0.3, 0.05, 990); this.nextLevel(); }
+      if (this.toSpawn <= 0 && !this.cust.length && !this.mugs.length && !this.empties.length && this.pause <= 0) { this.score += 500 * this.level; this.fanfare(); this.nextLevel(); }
     },
 
     // ---------- dibujo ----------
@@ -204,6 +227,7 @@
       const g = this.g, R = this.R, p = this.p; g.setTransform(R, 0, 0, R, 0, 0);
       // fondo: la sala del bar, oscurecida
       if (this.splash > 0) return this.drawSplash(g);
+      if (this.shk > 0) g.translate((Math.random() - 0.5) * this.shk * 14, (Math.random() - 0.5) * this.shk * 14);
       const f = im('assets/tapper/fondo.webp');
       if (ok(f)) g.drawImage(f, 0, 0, LW, LH); else { g.fillStyle = '#2a1a12'; g.fillRect(0, 0, LW, LH); }
       g.fillStyle = 'rgba(12,8,6,0.28)'; g.fillRect(0, 0, LW, LH);
@@ -212,12 +236,16 @@
       if (ok(pu)) { const h = 230, w = pu.naturalWidth * h / pu.naturalHeight; g.drawImage(pu, -10, LH - h, w, h); } else { g.fillStyle = '#3b2414'; g.fillRect(0, 70, 46, LH - 70); }
       for (let l = 0; l < LANES; l++) {
         const y = LY[l], x0 = barL(l), x1 = barR();
+        if (l === p.lane) { g.fillStyle = 'rgba(251,191,36,0.07)'; g.fillRect(0, y - 34, LW, 62); }
+        if (this.cust.some(c => c.lane === l && c.warn > 0)) { g.fillStyle = `rgba(239,68,68,${0.14 + 0.1 * Math.sin(performance.now() / 60)})`; g.fillRect(0, y - 34, LW, 62); }
+        if (this.cust.some(c => c.lane === l && !c.gone && c.push <= 0 && c.x > TAP - 110)) { g.font = 'bold 22px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = ((performance.now() / 150) | 0) % 2 ? '#ef4444' : '#fca5a5'; g.fillText('❗', TAP + 12, y - 48); }
         // clientes y objetos detrás de la barra se dibujan antes que el mostrador (de pie al otro lado)
         for (const c of this.cust) if (c.lane === l && !c.gone) {
           let row = 0, col = ((performance.now() / 170) | 0) % 4;
           if (c.push > 0) { row = 7; col = 0; } else if (c.drink > 0) { row = 9; col = 1; } else if (c.st === 'walk' && this.pause <= 0) { row = 1; col = ((Math.abs(c.walkT) * 9) | 0) % 6; }
           this.drawChar(g, c.id, c.x, y + 4, row, col, 1);
           if (c.thug) { g.fillStyle = '#f87171'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('💢', c.x, y - 62); }
+          if (c.need > 1) { g.font = 'bold 14px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fde68a'; g.fillText('🍺×' + c.need, c.x, y - 62); }
         }
         // mostrador de madera
         this.counter(g, x0, x1, y);
@@ -265,10 +293,12 @@
     },
     hud(g) {
       g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(0, 0, LW, 30);
-      g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fbbf24'; g.fillText('EL CHATO A TOPE', 10, 19);
-      g.fillStyle = '#e7e5e4'; g.fillText('🍺'.repeat(Math.max(0, this.lives)), 150, 19);
-      g.textAlign = 'center'; g.fillStyle = '#fde68a'; g.fillText(`RONDA ${this.level} · QUEDAN ${this.toSpawn + this.cust.length}`, LW / 2 - 10, 19);
-      g.textAlign = 'right'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.tips}`, LW - 210, 19); g.fillStyle = '#e7e5e4'; g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 140, 19);
+      g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#e7e5e4';
+      for (let i = 0; i < 3; i++) { g.globalAlpha = i < this.lives ? 1 : 0.25; g.fillText('🍺', 10 + i * 24, 20); } g.globalAlpha = 1;
+      g.fillStyle = '#fde68a'; g.fillText(`RONDA ${this.level} · QUEDAN ${this.toSpawn + this.cust.length}`, 100, 20);
+      g.textAlign = 'right'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.tips}`, LW - 190, 20); g.fillStyle = '#e7e5e4'; g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 110, 20);
+      if (this.combo >= 3) { g.textAlign = 'left'; g.font = 'bold 15px "Chakra Petch",sans-serif'; g.fillStyle = '#fb923c'; g.fillText('🔥 COMBO ' + this.combo, 10, 48); }
+      if (this.hint > 0 && this.level === 1) { g.globalAlpha = Math.min(1, this.hint); g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(40, LH - 34, LW - 80, 26); g.textAlign = 'center'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.fillStyle = '#fde68a'; g.fillText('CAÑA en el grifo · recoge los vasos vacíos · 💰 propinas · litrona SOLO a los matones', LW / 2, LH - 16); g.globalAlpha = 1; }
       if (this.txt) { const t = this.txt, a = Math.min(1, (t.ttl - t.t) * 3); g.globalAlpha = a; g.textAlign = 'center'; g.font = 'bold 26px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText(t.txt, LW / 2 + 2, 82); g.fillStyle = t.col; g.fillText(t.txt, LW / 2, 80); g.globalAlpha = 1; }
     }
   };
@@ -286,7 +316,7 @@
         P.pelas += pay; G.addRespect(Math.min(40, 5 + info.level * 5)); if (typeof Fama !== 'undefined' && info.level >= 3) Fama.add(2, 'la barra del Chato');
         if (pay) AudioEngine.playCash();
         openModal('🍺 CIERRE DE CAJA', `<p style="margin:0 0 8px"><i>El Chato:</i> "${info.level >= 4 ? 'Chaval, te quedas de encargado cuando quieras.' : info.level >= 2 ? 'No está mal. Hoy no ha volado ni un taburete.' : 'Más vasos rotos que cañas servidas. Mañana friegas tú.'}"</p>
-          <p style="margin:0;font-size:13px;color:#a8a29e">Ronda ${info.level} · ${info.score} puntos${rec ? ' · <b style="color:#fbbf24">¡RÉCORD!</b>' : ''}<br>Jornal + propinas: <b style="color:#4ade80">+${pay} PTA</b><br>🏆 Récord: ${this.best}</p>`,
+          <p style="margin:0;font-size:13px;color:#a8a29e">Ronda ${info.level} · ${info.score} puntos${rec ? ' · <b style="color:#fbbf24">¡RÉCORD!</b>' : ''}<br>Combo máx. ${info.combo || 0}<br>Jornal + propinas: <b style="color:#4ade80">+${pay} PTA</b><br>🏆 Récord: ${this.best}</p>`,
           `<button class="btn-84 btn-green" onclick="closeModal()">▶ SEGUIR</button>`);
         try { G.stat('barraChato'); G.saveGame(true); } catch (e) { }
       } });

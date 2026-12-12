@@ -58,7 +58,7 @@
           { k: 'race', pts: R5, time: 95, hud: 'VUELTA DE PRUEBA' },
           { k: 'deliver', to: 'piso', hud: 'ESCONDE EL COPA EN EL PISO FRANCO', noCops: true }],
         done: 'ÁNGEL: Ciento ochenta en la Meridiana con un coche que no es mío. Esto es lo más parecido a ser feliz que me ha pasado este año.', rw: { pelas: 900, fama: 4, resp: 40 }, flag: 'copa' },
-      { id: 'a3', t: 'EL COCHE DE LA HUIDA', req: { saga: 3 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
+      { id: 'a3', t: 'EL COCHE DE LA HUIDA', req: { step: 0 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
         intro: ['ÁNGEL: Quique, para ir a por Vargas necesito algo que aguante embestidas. Él va en un todoterreno y yo no pienso perder en una carrera.',
           'QUIQUE: Pues tráeme un Santana. Hay uno aparcado junto al Bloc Sant Ramon que no echa de menos nadie. Le meto un parachoques de camión y un motor que no es de serie.'],
         steps: [
@@ -84,7 +84,7 @@
           { k: 'mg', type: 'safe', at: 'farmacia', label: 'ABRIR\nARCHIVO', icon: '🗄️', title: '🗄️ EL ARCHIVO DEL MANCEBO', failHeat: 2, hud: 'ABRE EL ARCHIVO SIN QUE SALTE LA ALARMA' },
           { k: 'goto', to: 'piso', hud: 'VUELVE AL PISO FRANCO SIN COLA', noCops: true }],
         done: 'MERCHE: Recetas firmadas por el inspector Vargas. Con su firma de colegio de monjas. Esto vale más que la farmacia entera.', rw: { pelas: 700, fama: 4, resp: 50 }, flag: 'receta' },
-      { id: 'm3', t: 'LAS TRES GRACIAS', req: { saga: 3 }, giver: 'pension', gname: 'LOLA, EN LA PENSIÓN',
+      { id: 'm3', t: 'LAS TRES GRACIAS', req: { step: 0 }, giver: 'pension', gname: 'LOLA, EN LA PENSIÓN',
         intro: ['LOLA: Nena, han venido tres de Vargas. Dicen que si no aparece "lo suyo", la pensión arde. Y el loro les ha dicho de todo.',
           'MERCHE: Pues se acabó. Primero los saco de aquí a hostias. Y luego me cuelo en el Chato y le copio la libreta a Vargas. Si cae él, caemos todos menos nosotros.'],
         steps: [
@@ -109,7 +109,7 @@
           { k: 'multi', pts: [{ at: 'farmacia2', name: 'EL DEL PARALELO' }, { at: 'ramon', name: 'EL DE SANT RAMON' }, { at: 'fabrica', name: 'EL DE LA FÁBRICA' }], label: 'APRETAR', icon: '💢', time: 260,
             each: 350, resist: { name: 'MOROSO CON MALAS PULGAS', art: { npc: 12 }, lvl: 'facil', hp: 80, specials: [] }, hud: 'COBRA A LOS TRES MOROSOS' }],
         done: 'TONI: Mil y pico pelas que Vargas ya no va a ver. Que le vayan dando, tronco.', rw: { pelas: 0, fama: 4, resp: 60 } },
-      { id: 't3', t: 'CARA A CARA CON LOS ZETAS', req: { saga: 2 }, giver: 'bloques', gname: 'LA SEÑORA ENCARNA, DEL TERCERO',
+      { id: 't3', t: 'CARA A CARA CON LOS ZETAS', req: { step: 0 }, giver: 'bloques', gname: 'LA SEÑORA ENCARNA, DEL TERCERO',
         intro: ['TONI: Los Zetas le hacen el trabajo sucio a Vargas. Si les corto la cabeza, Vargas se queda sin brazos.', 'TONI: Voy a su local de Bellvitge. Los que estén dentro, que se aparten. El Zeta Mayor, que se quede.'],
         steps: [
           { k: 'goto', to: 'chungos', label: 'ENTRAR', icon: '🚪', hud: 'VE AL LOCAL DE LOS ZETAS (LOS CHUNGOS)' },
@@ -133,7 +133,7 @@
           { k: 'steal', veh: 'zeta', near: 'banco', hud: 'ROBA EL COCHE PATRULLA', heatOnSteal: 2 },
           { k: 'deliver', to: 'garaje', hpMin: 0.5, noCops: true, hud: 'LLÉVALO A LOS GARAJES SIN COLA' }],
         done: 'PACO: "Unidad catorce, café y porras en la calle Pujades." Escúchalos. Son como nosotros, pero con nómina.', rw: { pelas: 900, fama: 4, resp: 40 }, flag: 'emisora' },
-      { id: 'p3', t: 'EL CABO ORTEGA', req: { saga: 3 }, giver: 'parroquia', gname: 'EL CABO ORTEGA, EN LA PARROQUIA',
+      { id: 'p3', t: 'EL CABO ORTEGA', req: { step: 0 }, giver: 'parroquia', gname: 'EL CABO ORTEGA, EN LA PARROQUIA',
         intro: ['CABO ORTEGA: Paco, llevo treinta años en el cuerpo viendo a Vargas cobrar sobres. Aquí tienes lo que he ido guardando: fotos, fechas, matrículas.',
           'CABO ORTEGA: Llévaselo a Asuntos Internos, a la comisaría de distrito. A mí me conocen. A ti te van a seguir, así que despístalos antes de entrar.'],
         steps: [
@@ -154,7 +154,9 @@
       const G = Game, r = d.req || {};
       if (r.step != null && G.campaignStep < r.step) return false;
       if (r.saga != null && !(typeof Saga !== 'undefined' && Saga.on() && (Saga.s >= r.saga || Saga.ending))) return false;
-      return this.zonesOf(d).every(zoneOpen);
+      // desbloqueo total: el encargo abre por sí mismo las zonas que pisa (si no, las vallas de obras lo dejarían inalcanzable)
+      try { if (this.next() === d) this.zonesOf(d).forEach(z => { if (!zoneOpen(z) && Zonas.open) Zonas.open[z] = true; }); } catch (e) { }
+      return true;
     },
     next() { return this.list().find(d => !this.done[d.id]) || null; },
     avail() { const d = this.next(); return d && this.reqOk(d) ? d : null; },

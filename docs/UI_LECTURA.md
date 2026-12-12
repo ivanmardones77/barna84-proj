@@ -21,3 +21,4 @@ Backup previo: `_backup/pre-ui-misiones/`.
 ## Otros
 - `Interior.music` solo en cabaret: el bar El Chato ya no tiene guitarra (los clientes del bar ya no bailan).
 - `25-pulso.js`: las imágenes se precargan y decodifican al cargar el script; si aún no están, se ve «PREPARANDO LA BARRA…» en lugar del dibujo procedural (solo si falla la carga, vuelve al procedural).
+- Desbloqueo total (v83b): los 3 encargos de cada personaje abiertos desde el inicio (sin requisito de saga); cada encargo abre por sí mismo las zonas de obras que necesita.

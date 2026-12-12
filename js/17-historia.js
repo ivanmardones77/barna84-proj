@@ -25,6 +25,8 @@
       const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = (lo + hi) / 2; f.Q.value = 0.8;
       g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f); f.connect(g); g.connect(A.master); s.start(t);
     },
+    // cada personaje teclea con su propio tono: se reconoce quién habla aunque no mires
+    voz(w) { const b = ({ MERCHE: 1.4, 'ÁNGEL': 1.0, TONI: 0.78, PACO: 1.18, VARGAS: 0.58, NARRADOR: 0.9 })[w]; if (w === 'RADIO' || w === 'TELE') { this.noise(0.03, 1200, 3000, 0.02); return; } const f = 900 * (b || 1); this.tone(f + Math.random() * 120, f * 0.65, 0.035, w === 'NARRADOR' ? 'sine' : 'square', w === 'NARRADOR' ? 0.03 : 0.022); },
     play(k) {
       switch (k) {
         case 'tecla': this.tone(1500 + Math.random() * 300, 900, 0.03, 'square', 0.025); break;
@@ -48,6 +50,7 @@
   // ----- guion -----
   // cap: tarjeta de capítulo. Cada línea puede llevar s: 'sonido'. opcion: decisión que cambia algo del juego.
   // punto de interés horizontal (%) de cada ilustración: en móvil vertical la imagen se recorta y así enfoca a los personajes clave
+  const ALIAS = { zetas_in: 's2', zetas_fin: 's3', golpe_in: 's3', golpe_fin: 's4', chato_in: 's1' };   // las escenas especiales reutilizan ilustraciones
   const FOCO = { prologo: 48, s1: 62, s2: 20, s3: 55, s4: 46, fin_rey: 55, fin_costa: 45 };
   const ESCENAS = {
     prologo: {
@@ -116,6 +119,61 @@
         { w: 'MERCHE', t: 'Calla, que me emociono. Va, a por lo nuestro. Collons, que ens ho mereixem.', s: 'motor' }
       ]
     },
+    zetas_in: {
+      cap: ['MISIÓN ESPECIAL', 'EL PISO DE LOS ZETAS'], fecha: 'BARCELONA · LA MINA · DE NOCHE', lugar: 'Finca La Mina · portal', amb: 'radio',
+      lineas: [
+        { w: 'TONI', t: 'Ese es el portal. Cuarto piso. Los Zetas guardan ahí lo que les pagó Vargas por vendernos. Y yo tengo un recibo pendiente.' },
+        { w: 'MERCHE', t: 'Si subimos todos montamos un pollo. Sube uno solo, calladito, y que los demás vigilen la calle.' },
+        { w: 'PACO', t: 'En esa escalera hay un obrero con las manos como palas y otro que tira litronas. No me lo digas, lo sé por la agenda.', s: 'telefono' },
+        { w: 'NARRADOR', t: 'La Finca La Mina no tiene ascensor, tiene dueños. Y los dueños de esta noche no han invitado a nadie.' },
+        { w: 'ÁNGEL', t: 'Puño, patada y a por el jefe. Si te agarran, no tires de la manga: machaca botones y échalos fuera.', s: 'puerta' }
+      ]
+    },
+    zetas_fin: {
+      cap: ['MISIÓN ESPECIAL', 'EL SOBRE DEL TENIENTE'], fecha: 'BARCELONA · LA MINA · DE MADRUGADA', lugar: 'Finca La Mina · cuarto piso', amb: 'sirena',
+      lineas: [
+        { w: 'NARRADOR', t: 'Debajo del colchón del Teniente, entre una navaja y un calendario de la Pirelli, había un sobre con el membrete de la Jefatura.' },
+        { w: 'PACO', t: 'La letra es de Vargas. Esto es el pago, con fecha y todo. Quien lo lea sabe quién os vendió y a cuánto.', s: 'monedas' },
+        { w: 'TONI', t: 'Pues ya está. Con esto le abrimos la libreta a Vargas delante de media Barcelona.' },
+        {
+          w: 'MERCHE', t: 'Ay, madre. Pero antes decidid qué hacemos con el sobre. Que no es un cromo.', opcion: {
+            id: 'sobre', titulo: 'EL SOBRE DE VARGAS',
+            a: { t: '🔥 Quemarlo: no queremos enemigos más grandes (+3 fama)', flag: 'sobre_quemado', fx: () => { if (typeof Fama !== 'undefined') Fama.add(3, 'quemas el sobre'); } },
+            b: { t: '📨 Guardarlo para chantajear a Vargas (+300 PTA)', flag: 'sobre_guardado', fx: () => { Game.player.pelas += 300; try { Game.updateHud(); } catch (e) { } } }
+          }
+        },
+        { w: 'ÁNGEL', t: 'Sea lo que sea, que sea ya. Que se oyen sirenas.', s: 'sirena' }
+      ]
+    },
+    golpe_in: {
+      cap: ['MISIÓN ESPECIAL', 'EL GOLPE EXPRÉS'], fecha: 'BARCELONA · EL CENTRO · LA HORA DEL BOCADILLO', lugar: 'Caja de Ahorros · puerta lateral', amb: 'radio',
+      lineas: [
+        { w: 'PACO', t: 'El vigilante se va a por el bocadillo a las doce y cuarto. Tarda siete minutos. Los he cronometrado con el reloj de la farmacia.' },
+        { w: 'MERCHE', t: 'Siete minutos para abrir la caja pequeña y salir con el coche. Cinco, mejor, que luego se me quema el arroz.' },
+        { w: 'TONI', t: 'Yo conduzco. Tú, la aguja: cuando pase por lo verde, tocas. Ni antes ni después, tronco.', s: 'motor' },
+        { w: 'NARRADOR', t: 'Entrar es lo fácil. Lo caro es salir: Barcelona entera tiene prisa, y casi toda la policía también.' },
+        { w: 'ÁNGEL', t: 'Nitro para escapar, chinchetas para los que vienen detrás. Y a por el piso franco, que allí nos esperan.', s: 'frenazo' }
+      ]
+    },
+    golpe_fin: {
+      cap: ['MISIÓN ESPECIAL', 'EN EL PISO FRANCO'], fecha: 'BARCELONA · EL BESÒS · MEDIODÍA', lugar: 'Piso franco · El Besòs', amb: 'radio',
+      lineas: [
+        { w: 'RADIO', t: 'Atraco en una sucursal del Centro. Los autores han huido en un coche sin identificar. Hay quien dice que iban cantando.', s: 'radio' },
+        { w: 'MERCHE', t: 'Yo no cantaba. Iba rezando, que no es lo mismo.' },
+        { w: 'TONI', t: 'Rezar y acelerar, sí. Eso funciona más que la Seguridad Social.' },
+        { w: 'PACO', t: 'Lo de hoy ya tiene nombre en la agenda: «el golpe exprés». Quien lo pida, que traiga su propio coche.', s: 'telefono' },
+        { w: 'NARRADOR', t: 'Un atraco bien hecho dura lo que un bocadillo. Lo difícil es que nadie lo cuente a la hora del café.' }
+      ]
+    },
+    chato_in: {
+      cap: ['MISIÓN ESPECIAL', 'EL CHATO A TOPE'], fecha: 'BARCELONA · EL CENTRO · NOCHE DE SÁBADO', lugar: 'Bar El Chato · barra', amb: 'radio',
+      lineas: [
+        { w: 'VARGAS', t: 'Mira por dónde. El bar lleno y sin camarero. Tú, que tienes manos: cañas, rápido, y no me mires así.', s: 'puerta' },
+        { w: 'ÁNGEL', t: 'Hoy pago yo la primera ronda… de empujones, si tardas.' },
+        { w: 'NARRADOR', t: 'En el 84, un bar a tope se sirve a cañazos: el que llega, pide; el que pide, no espera; y el que espera, se acaba yendo.' },
+        { w: 'MERCHE', t: 'Pon la caña, tira la espuma y no dejes que se acerquen a la barra. Y las propinas, para la pensión.' }
+      ]
+    },
     fin_rey: {
       cap: ['EPÍLOGO', 'EL BARRIO ES TUYO'], fecha: 'BARCELONA · 23 DE DICIEMBRE DE 1984', lugar: 'Bar El Chato', amb: 'radio',
       lineas: [
@@ -169,13 +227,27 @@
 #escena .esc-opt{display:none;flex-direction:column;gap:8px;width:100%;max-width:760px;margin-top:10px}
 #escena .esc-opt .t{color:#fde047;letter-spacing:2px;font-size:12px}
 #escena .esc-opt button{font:inherit;font-size:clamp(13px,2.6vh,17px);text-align:left;padding:9px 12px;background:#1c1917;border:2px solid #78716c;color:#f5f5f4;border-radius:4px;cursor:pointer}
-#escena .esc-opt button:hover,#escena .esc-opt button:active{border-color:#ffb703;background:#2a2118}`;
+#escena .esc-opt button:hover,#escena .esc-opt button:active{border-color:#ffb703;background:#2a2118}
+#escena .esc-who,#escena .esc-lugar{width:100%;max-width:760px}#escena .esc-who{text-align:left}
+#escena .esc-por{width:100%;max-width:760px;display:none;margin-bottom:6px;pointer-events:none}
+#escena .esc-por img,#escena .esc-por canvas,#escena .esc-por span{display:none;width:76px;height:76px;border:2px solid var(--pc,#fbbf24);border-radius:6px;background:#0c0a0b;box-shadow:0 0 14px rgba(0,0,0,.7);object-fit:cover;object-position:top;box-sizing:border-box}
+#escena .esc-por span{align-items:center;justify-content:center;font-size:38px}
+@media (max-height:480px){#escena .esc-por img,#escena .esc-por canvas,#escena .esc-por span{width:54px;height:54px}#escena .esc-por span{font-size:28px}}
+#escena .esc-luz{position:absolute;inset:0;z-index:1;pointer-events:none;display:none;mix-blend-mode:screen;animation:escLuz 1.1s infinite}
+@keyframes escLuz{0%,100%{background:radial-gradient(ellipse at 0% 20%,rgba(239,68,68,.30),transparent 60%)}50%{background:radial-gradient(ellipse at 100% 20%,rgba(59,130,246,.30),transparent 60%)}}
+#escena .esc-flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;transition:opacity .28s}
+#escena.esc-shk .esc-img,#escena.esc-shk .esc-mid{animation:escShk .38s}
+@keyframes escShk{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}`;
       document.head.appendChild(s);
       const e = document.createElement('div'); e.id = 'escena';
       e.innerHTML = `<div class="esc-bg"><div class="esc-img"></div></div><div class="esc-shade"></div><div class="esc-bar"></div><div class="esc-top"><span class="esc-fecha"></span><button class="esc-skip">SALTAR ▸▸</button></div>
 <div class="esc-mid"><div class="esc-lugar"></div><div class="esc-who"></div><div class="esc-txt"></div><div class="esc-opt"></div><div class="esc-hint">▼ TOCA PARA SEGUIR</div></div><div class="esc-bar"></div>
 <div class="esc-cap"><div class="c1"></div><div class="c2"></div><div class="c3"></div></div>`;
       document.body.appendChild(e); this.el = e;
+      // retrato de quien habla, luces de sirena y fogonazo
+      const por = document.createElement('div'); por.className = 'esc-por'; por.innerHTML = '<img alt=""><canvas width="96" height="96"></canvas><span></span>'; const mid = e.querySelector('.esc-mid'); mid.insertBefore(por, mid.querySelector('.esc-who')); this.por = por;
+      const luz = document.createElement('div'); luz.className = 'esc-luz'; e.insertBefore(luz, e.querySelector('.esc-shade')); this.luz = luz;
+      const fl = document.createElement('div'); fl.className = 'esc-flash'; e.appendChild(fl); this.flash = fl;
       const q = (c) => e.querySelector(c);
       this.img = e.querySelector('.esc-img'); this.q = { fecha: q('.esc-fecha'), lugar: q('.esc-lugar'), who: q('.esc-who'), txt: q('.esc-txt'), hint: q('.esc-hint'), cap: q('.esc-cap'), opt: q('.esc-opt'), skip: q('.esc-skip') };
       e.addEventListener('pointerdown', (ev) => { if (ev.target.closest('.esc-skip') || ev.target.closest('.esc-opt')) return; ev.preventDefault(); this.next(); });
@@ -186,13 +258,14 @@
       const sc = ESCENAS[id]; if (!sc) { cb && cb(); return; }
       this.build(); this.cur = sc; this.id = id; this.i = -1; this.cb = cb || null; this.active = true; this.wait = false;
       this.el.style.display = 'flex'; this.q.fecha.textContent = sc.fecha; this.q.lugar.textContent = sc.lugar; this.q.who.textContent = ''; this.q.txt.textContent = ''; this.q.opt.style.display = 'none';
-      try { const im = this.img, u = 'assets/escenas/' + id + '.webp', pre = new Image(); const fx = (FOCO[id] != null ? FOCO[id] : 50) + '%'; im.style.backgroundPosition = fx + ' 50%'; im.style.transformOrigin = fx + ' 50%'; im.style.opacity = 0; pre.onload = () => { if (this.id === id) { im.style.backgroundImage = 'url(' + u + ')'; im.style.opacity = 1; } }; pre.src = u; } catch (e) {}
+      try { const im = this.img, u = 'assets/escenas/' + (ALIAS[id] || id) + '.webp', pre = new Image(); const fx = (FOCO[ALIAS[id] || id] != null ? FOCO[ALIAS[id] || id] : 50) + '%'; im.style.backgroundPosition = fx + ' 50%'; im.style.transformOrigin = fx + ' 50%'; im.style.opacity = 0; pre.onload = () => { if (this.id === id) { im.style.backgroundImage = 'url(' + u + ')'; im.style.opacity = 1; } }; pre.src = u; } catch (e) {}
+      this.luz.style.display = sc.amb === 'sirena' ? 'block' : 'none';
       try { Snd.play('bajo'); if (sc.amb) { Snd.play(sc.amb === 'sirena' ? 'estatica' : 'estatica'); } } catch (e) {}
       const c = this.q.cap; c.querySelector('.c1').textContent = sc.cap[0]; c.querySelector('.c2').textContent = sc.cap[1]; c.querySelector('.c3').textContent = sc.fecha; c.style.display = 'flex'; c.style.opacity = 1;
       this.capT = setTimeout(() => { c.style.transition = 'opacity .6s'; c.style.opacity = 0; setTimeout(() => { c.style.display = 'none'; c.style.transition = ''; }, 620); this.next(); }, 2300);
     },
     type(text) { clearInterval(this.tmr); this.txt = text; this.pos = 0; this.q.txt.textContent = ''; this.q.hint.style.visibility = 'hidden'; this.typing = true;
-      this.tmr = setInterval(() => { this.pos += 1; this.q.txt.textContent = this.txt.slice(0, this.pos); if (this.pos % 2 === 0 && this.txt[this.pos - 1] !== ' ') Snd.play('tecla'); if (this.pos >= this.txt.length) this.doneLine(); }, 28); },
+      this.tmr = setInterval(() => { this.pos += 1; this.q.txt.textContent = this.txt.slice(0, this.pos); if (this.pos % 2 === 0 && this.txt[this.pos - 1] !== ' ') Snd.voz(this.cw); if (this.pos >= this.txt.length) this.doneLine(); }, 28); },
     doneLine() { clearInterval(this.tmr); this.typing = false; this.q.txt.textContent = this.txt; Snd.play('campana'); const l = this.cur.lineas[this.i]; if (l && l.opcion) this.showOpt(l.opcion); else this.q.hint.style.visibility = 'visible'; },
     showOpt(o) {
       const box = this.q.opt; box.innerHTML = `<div class="t">${o.titulo}</div>`; box.style.display = 'flex'; this.q.hint.style.visibility = 'hidden'; this.wait = true;
@@ -206,10 +279,27 @@
       this.i++;
       const sc = this.cur; if (this.i >= sc.lineas.length) { this.end(); return; }
       const l = sc.lineas[this.i]; let t = l.t; if (l.flag && Historia.flags[l.flag] && l.t2) t = l.t2;
-      this.q.who.textContent = l.w; this.q.who.style.color = COL[l.w] || '#e7e5e4'; if (l.s) Snd.play(l.s);
+      this.cw = l.w; this.q.who.textContent = l.w; this.q.who.style.color = COL[l.w] || '#e7e5e4'; if (l.s) Snd.play(l.s);
+      this.retrato(l.w); this.efecto(l.fx || ({ disparo: 'flash', frenazo: 'shake', puerta: 'shake', bajo: 'shake' })[l.s]);
       this.type(t);
     },
-    end() { if (!this.active) return; clearInterval(this.tmr); clearTimeout(this.capT); this.active = false; this.typing = false; this.wait = false; this.q.cap.style.display = 'none'; this.el.style.display = 'none'; Snd.play('cinta'); const cb = this.cb; this.cb = null; Historia.vistas[this.id] = 1; try { cb && cb(); } catch (e) {} }
+    retrato(w) {
+      const por = this.por, im = por.querySelector('img'), cv = por.querySelector('canvas'), sp = por.querySelector('span');
+      im.style.display = cv.style.display = sp.style.display = 'none';
+      por.style.setProperty('--pc', COL[w] || '#fbbf24');
+      const id = ({ MERCHE: 'merche', 'ÁNGEL': 'angel', TONI: 'toni', PACO: 'paco' })[w];
+      if (id) { por.style.display = 'block'; im.src = 'assets/characters/' + id + '_portrait.webp'; im.style.display = 'block'; }
+      else if (w === 'VARGAS') {
+        por.style.display = 'block'; cv.style.display = 'block'; const c = cv.getContext('2d'), v = new Image(); v.onload = () => { c.clearRect(0, 0, 96, 96); c.fillStyle = '#1c1410'; c.fillRect(0, 0, 96, 96); c.imageSmoothingEnabled = false; c.drawImage(v, 55, 52, 56, 56, 0, 0, 96, 96); }; v.src = 'assets/lucha/vargas_side.webp';
+      } else if (w === 'RADIO' || w === 'TELE') { por.style.display = 'block'; sp.style.display = 'flex'; sp.textContent = w === 'RADIO' ? '📻' : '📺'; }
+      else por.style.display = 'none';
+    },
+    efecto(k) {
+      if (!k) return;
+      if (k === 'shake') { this.el.classList.remove('esc-shk'); void this.el.offsetWidth; this.el.classList.add('esc-shk'); setTimeout(() => this.el && this.el.classList.remove('esc-shk'), 420); }
+      else if (k === 'flash') { this.flash.style.transition = 'none'; this.flash.style.opacity = 0.85; void this.flash.offsetWidth; this.flash.style.transition = 'opacity .3s'; this.flash.style.opacity = 0; this.efecto('shake'); }
+    },
+    end() { if (!this.active) return; this.por && (this.por.style.display = 'none'); this.luz && (this.luz.style.display = 'none'); clearInterval(this.tmr); clearTimeout(this.capT); this.active = false; this.typing = false; this.wait = false; this.q.cap.style.display = 'none'; this.el.style.display = 'none'; Snd.play('cinta'); const cb = this.cb; this.cb = null; Historia.vistas[this.id] = 1; try { cb && cb(); } catch (e) {} }
   };
 
   // ----- historia: engancha las escenas a la campaña y a los finales -----

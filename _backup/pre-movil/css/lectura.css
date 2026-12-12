@@ -1,0 +1,95 @@
+/* ===== LECTURA Y COMODIDAD (móvil y PC) =====
+   --ui escala los textos del DOM. PC: x1.3 · pantalla táctil: x1.4. Va después de style.css y le gana a sus !important. */
+:root { --ui: 1.3; --tap: 40px; }
+@media (pointer: coarse) { :root { --ui: 1.4; --tap: 46px; } }
+@media (max-height: 430px) { :root { --ui: 1.3; } }
+
+/* --- 1. tamaños escritos en línea (style="font-size:Npx") --- */
+[style*="font-size:9px"],[style*="font-size: 9px"] { font-size: calc(9px * var(--ui)) !important; }
+[style*="font-size:10px"],[style*="font-size: 10px"] { font-size: calc(10px * var(--ui)) !important; }
+[style*="font-size:11px"],[style*="font-size: 11px"] { font-size: calc(11px * var(--ui)) !important; }
+[style*="font-size:12px"],[style*="font-size: 12px"] { font-size: calc(12px * var(--ui)) !important; }
+[style*="font-size:13px"],[style*="font-size: 13px"] { font-size: calc(13px * var(--ui)) !important; }
+[style*="font-size:14px"],[style*="font-size: 14px"] { font-size: calc(14px * var(--ui)) !important; }
+/* el 15–16 ya se lee bien: un 10 % */
+[style*="font-size:15px"],[style*="font-size: 15px"] { font-size: calc(15px * (1 + (var(--ui) - 1) * .35)) !important; }
+[style*="font-size:16px"],[style*="font-size: 16px"] { font-size: calc(16px * (1 + (var(--ui) - 1) * .35)) !important; }
+#topHud [style*="font-size:18px"] { font-size: 18px !important; }
+
+/* --- 2. HUD superior --- */
+#topHud .btn-84 { font-size: calc(10px * var(--ui)) !important; padding: 4px 9px !important; min-height: calc(var(--tap) * .8); line-height: 1.1; }
+#topHud .mono { font-size: calc(10px * var(--ui)) !important; }
+#topHud .lcd-amber, #topHud .lcd-green { font-size: calc(11px * var(--ui)) !important; }
+#topHud #hudCharName { font-size: calc(12px * var(--ui)) !important; }
+#hudDistrictName { font-size: calc(11px * var(--ui)) !important; line-height: 1.2 !important; }
+#hudStreet { font-size: calc(10px * var(--ui)) !important; }
+#hudBadges { font-size: 17px !important; letter-spacing: 2px !important; }
+#hudMissionBanner { font-size: calc(10px * var(--ui)) !important; line-height: 1.25 !important; }
+#topHud .panel-84 { padding: 8px 10px !important; }
+#topHud .panel-84:first-child { max-width: min(54vw, 430px) !important; min-width: 0 !important; }
+#topHud > .panel-84:nth-child(2) { max-width: min(36vw, 420px) !important; }
+#hudMore, #hudMain { row-gap: 5px; }
+#hudMore .btn-84, #hudMain .btn-84 { flex: 0 0 auto; }
+#hudMain .btn-84 { padding: 5px 10px !important; }
+#btnMore { min-width: calc(var(--tap) * .8); }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #topHud .btn-84, #topHud .mono { font-size: calc(10px * var(--ui)) !important; }
+  #topHud > .panel-84:first-child { flex: 1 1 calc(100% - 144px) !important; }
+  #topHud > .panel-84:nth-child(2) { max-width: calc(100% - 144px) !important; }
+  #hudBadges { font-size: 14px !important; }
+  #topHud #hudCharName { font-size: calc(11px * var(--ui)) !important; }
+}
+@media (max-width: 380px) and (orientation: portrait) { #topHud .btn-84 { font-size: calc(9px * var(--ui)) !important; padding: 3px 6px !important; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  #topHud .btn-84 { font-size: calc(9px * var(--ui)) !important; padding: 2px 7px !important; min-height: 0; }
+  #topHud .mono { font-size: calc(9px * var(--ui)) !important; }
+  #topHud .panel-84 { padding: 4px 8px !important; }
+  #topHud .panel-84:first-child { max-width: 58vw !important; }
+  #topHud > .panel-84:nth-child(2) { max-width: 31vw !important; }
+  #hudBadges { font-size: 13px !important; }
+}
+
+/* --- 3. avisos y mensajes --- */
+#toastBanner { font-size: calc(13px * var(--ui)) !important; line-height: 1.3; padding: 8px 16px !important; max-width: min(92vw, 720px); }
+#policeTicker { font-size: calc(11px * var(--ui)) !important; line-height: 1.3; }
+.aviso { font-size: calc(12px * var(--ui)) !important; line-height: 1.3; padding: 7px 10px !important; }
+#avisoStack { width: min(360px, 62vw) !important; }
+#zonaHint, #locutor { font-size: calc(12px * var(--ui)) !important; line-height: 1.35; }
+#minigameHud, #mgTitle, #mgSub { font-size: calc(12px * var(--ui)) !important; }
+#mgTitle { font-size: calc(13px * var(--ui)) !important; }
+#styleHud { font-size: calc(13px * var(--ui)) !important; }
+#invBar { font-size: calc(12px * var(--ui)) !important; }
+
+/* --- 4. ventanas y menús --- */
+#modalOverlay { padding: 10px; }
+#modalBox { max-width: min(760px, 96vw) !important; padding: 18px 20px !important; line-height: 1.5; font-size: calc(13px * var(--ui)); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#modalBox p, #modalBox li { line-height: 1.5; }
+#modalBox h2, #modalBox h3, #modalTitle { font-size: calc(15px * var(--ui)) !important; line-height: 1.25; }
+#modalBox .btn-84, #modalOverlay .btn-84 { min-height: var(--tap); padding: 8px 16px !important; font-size: calc(12px * var(--ui)) !important; margin: 3px 2px; }
+#modalBox button { min-height: var(--tap); }
+#modalBox .mono { font-size: calc(11px * var(--ui)) !important; }
+@media (max-height: 480px) { #modalBox { max-height: 94vh !important; padding: 12px 14px !important; } #modalBox .btn-84 { min-height: 38px; padding: 5px 12px !important; } }
+@media (pointer: coarse) { #modalBox { max-height: 92vh; } }
+
+/* --- 5. menú de inicio y tarjetas --- */
+.char-card .stat-row { font-size: calc(10px * var(--ui)) !important; }
+.t-btn { font-size: calc(12px * var(--ui)) !important; min-height: var(--tap); }
+.btn-84 { min-height: 32px; }
+@media (pointer: coarse) { .btn-84 { min-height: 38px; } }
+
+/* --- 6. lista de misiones --- */
+#modalBox .mono { letter-spacing: .02em; }
+
+/* --- 7. que los avisos no se pisen con el HUD ni con las ventanas --- */
+#avisoStack { top: calc(var(--hudB, 130px) + 84px) !important; left: 10px !important; }
+#toastBanner { top: calc(var(--hudB, 96px) + 8px) !important; }
+@media (max-width: 700px) and (orientation: portrait) {
+  #avisoStack { top: calc(var(--radB, 150px) + 96px) !important; width: min(300px, 70vw) !important; }
+  #toastBanner { top: calc(var(--radB, 150px) + 8px) !important; max-width: 94vw; }
+  #styleHud { top: calc(var(--radB, 150px) + 70px) !important; }
+}
+body:has(#modalOverlay[style*="flex"]) #avisoStack,
+body:has(#modalOverlay[style*="flex"]) #zonaHint,
+body:has(#modalOverlay[style*="flex"]) #locutor,
+body:has(#modalOverlay[style*="flex"]) #toastBanner { display: none !important; }

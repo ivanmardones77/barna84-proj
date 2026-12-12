@@ -98,6 +98,14 @@
       const m = UIL.mark; if (m) { const q = Game.player.inVehicle || Game.player; if (Math.hypot(q.x - m.x, q.y - m.y) < 90) UIL.mark = null; else return m; }
       return o.call(this);
     });
+    // en móvil los avisos duran menos y solo caben 2 (el CSS oculta los más viejos): no tapan la acción
+    w(Game, 'notify', function (o, ...a) {
+      const r = o.apply(this, a), box = document.getElementById('avisoStack');
+      if (box && box.lastChild && (window.innerHeight <= 480 || window.innerWidth <= 700)) {
+        const el = box.lastChild; setTimeout(() => el.classList.add('out'), 2300); setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 2900);
+      }
+      return r;
+    });
     w(Game, 'init', function (o, ...a) { UIL.mark = null; UIL.hint = true; return o.apply(this, a); });
     UIL.initMore();
     // misiones especiales con su escena: antes de la primera vez (y tras ganarla, si tiene final)

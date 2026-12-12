@@ -22,3 +22,8 @@ Backup previo: `_backup/pre-ui-misiones/`.
 - `Interior.music` solo en cabaret: el bar El Chato ya no tiene guitarra (los clientes del bar ya no bailan).
 - `25-pulso.js`: las imágenes se precargan y decodifican al cargar el script; si aún no están, se ve «PREPARANDO LA BARRA…» en lugar del dibujo procedural (solo si falla la carga, vuelve al procedural).
 - Desbloqueo total (v83b): los 3 encargos de cada personaje abiertos desde el inicio (sin requisito de saga); cada encargo abre por sí mismo las zonas de obras que necesita.
+
+## Ajuste móvil (v84)
+- Escala de textos en móvil: horizontal x1.12, vertical x1.1 (PC y tablet siguen en x1.3 / x1.4).
+- Máximo 2 avisos a la vez, que duran ~3 s; el resto de rótulos (ticker policial, zona, locutor) se ocultan mientras hay un toast.
+- Toast más pequeño y estrecho. Backup: _backup/pre-movil/

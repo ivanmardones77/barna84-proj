@@ -217,7 +217,7 @@
           let row = 0, col = ((performance.now() / 170) | 0) % 4;
           if (c.push > 0) { row = 7; col = 0; } else if (c.drink > 0) { row = 9; col = 1; } else if (c.st === 'walk' && this.pause <= 0) { row = 1; col = ((Math.abs(c.walkT) * 9) | 0) % 6; }
           this.drawChar(g, c.id, c.x, y + 4, row, col, 1);
-          if (c.thug) { g.fillStyle = '#f87171'; g.font = 'bold 10px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('💢', c.x, y - 62); }
+          if (c.thug) { g.fillStyle = '#f87171'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('💢', c.x, y - 62); }
         }
         // mostrador de madera
         this.counter(g, x0, x1, y);
@@ -237,7 +237,7 @@
           this.drawChar(g, this.pid, p.x + 24, y + 26, row, col, p.face, SC * 1.05);
         }
       }
-      for (const f2 of this.fx) { const a = 1 - f2.t / f2.ttl; g.globalAlpha = a; const ro = im('assets/tapper/roto.webp'); if (f2.k === 'glass' && ok(ro)) { const h = 24, w = ro.naturalWidth * h / ro.naturalHeight; g.drawImage(ro, f2.x - w / 2, f2.y - h + 10 + f2.t * 30, w, h); g.globalAlpha = 1; continue; } if (f2.k === 'txt') { g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f2.txt, f2.x + 1, f2.y - f2.t * 30 + 1); g.fillStyle = f2.col; g.fillText(f2.txt, f2.x, f2.y - f2.t * 30); } else { g.fillStyle = '#d1fae5'; for (let i = 0; i < 8; i++) g.fillRect(f2.x + Math.cos(i * 0.8) * f2.t * 50, f2.y + Math.sin(i * 1.7) * f2.t * 30 + f2.t * f2.t * 60, 3, 3); } g.globalAlpha = 1; }
+      for (const f2 of this.fx) { const a = 1 - f2.t / f2.ttl; g.globalAlpha = a; const ro = im('assets/tapper/roto.webp'); if (f2.k === 'glass' && ok(ro)) { const h = 24, w = ro.naturalWidth * h / ro.naturalHeight; g.drawImage(ro, f2.x - w / 2, f2.y - h + 10 + f2.t * 30, w, h); g.globalAlpha = 1; continue; } if (f2.k === 'txt') { g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f2.txt, f2.x + 1, f2.y - f2.t * 30 + 1); g.fillStyle = f2.col; g.fillText(f2.txt, f2.x, f2.y - f2.t * 30); } else { g.fillStyle = '#d1fae5'; for (let i = 0; i < 8; i++) g.fillRect(f2.x + Math.cos(i * 0.8) * f2.t * 50, f2.y + Math.sin(i * 1.7) * f2.t * 30 + f2.t * f2.t * 60, 3, 3); } g.globalAlpha = 1; }
       this.hud(g);
     },
     counter(g, x0, x1, y) {   // la barra de madera en tres trozos: extremo, paneles repetidos, extremo
@@ -253,7 +253,7 @@
       if (ok(pi)) g.drawImage(pi, 0, 0, LW, LH); else { g.fillStyle = '#2a1a12'; g.fillRect(0, 0, LW, LH); }
       const gr = g.createLinearGradient(0, 0, 0, LH); gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.4, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = gr; g.fillRect(0, 0, LW, LH);
       g.textAlign = 'center'; g.font = 'bold 44px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText('EL CHATO A TOPE', LW / 2 + 3, 64); g.fillStyle = '#fbbf24'; g.fillText('EL CHATO A TOPE', LW / 2, 61);
-      g.font = 'bold 13px "Share Tech Mono",monospace'; g.fillStyle = '#fde68a'; g.fillText('NOCHE DE PARTIDO · BAR EL CHATO · 1984', LW / 2, 84);
+      g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillStyle = '#fde68a'; g.fillText('NOCHE DE PARTIDO · BAR EL CHATO · 1984', LW / 2, 84);
       if (((performance.now() / 400) | 0) % 2) { g.font = 'bold 16px "Chakra Petch",sans-serif'; g.fillStyle = '#fff'; g.fillText('🍺 CAÑA PARA EMPEZAR', LW / 2, LH - 22); }
     },
     mug(g, x, y, full) {
@@ -265,10 +265,10 @@
     },
     hud(g) {
       g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(0, 0, LW, 30);
-      g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fbbf24'; g.fillText('EL CHATO A TOPE', 10, 19);
+      g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fbbf24'; g.fillText('EL CHATO A TOPE', 10, 19);
       g.fillStyle = '#e7e5e4'; g.fillText('🍺'.repeat(Math.max(0, this.lives)), 150, 19);
       g.textAlign = 'center'; g.fillStyle = '#fde68a'; g.fillText(`RONDA ${this.level} · QUEDAN ${this.toSpawn + this.cust.length}`, LW / 2 - 10, 19);
-      g.textAlign = 'right'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.tips}`, LW - 210, 19); g.fillStyle = '#e7e5e4'; g.font = 'bold 13px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 140, 19);
+      g.textAlign = 'right'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.tips}`, LW - 210, 19); g.fillStyle = '#e7e5e4'; g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 140, 19);
       if (this.txt) { const t = this.txt, a = Math.min(1, (t.ttl - t.t) * 3); g.globalAlpha = a; g.textAlign = 'center'; g.font = 'bold 26px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText(t.txt, LW / 2 + 2, 82); g.fillStyle = t.col; g.fillText(t.txt, LW / 2, 80); g.globalAlpha = 1; }
     }
   };

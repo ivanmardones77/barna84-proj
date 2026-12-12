@@ -43,14 +43,14 @@
   const R5 = [[720, 624], [720, 240], [1680, 240], [2160, 624], [1680, 1104], [720, 1104]];
   const DEFS = {
     angel: [
-      { id: 'a1', t: 'LA BUJÍA DEL PRIMO', req: { step: 1 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
+      { id: 'a1', t: 'LA BUJÍA DEL PRIMO', req: { step: 0 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
         intro: ['QUIQUE: Ángel, tío, que te debo una bujía y me la vas a cobrar ahora, ¿no? Pues mira: tengo un cliente que quiere un SEAT 1430 rojo. Entero. Sin un rasguño.',
           'ÁNGEL: ¿Y el cliente no tiene concesionario, o qué?', 'QUIQUE: El cliente tiene prisa y pocas preguntas. Tráelo a los garajes y te llevas 600 pelas. Con un arañazo, ni una.'],
         steps: [
           { k: 'steal', veh: 'seat1430', near: [1680, 240], hud: 'ROBA EL SEAT 1430 ROJO' },
           { k: 'deliver', to: 'garaje', hpMin: 0.75, time: 150, hud: 'LLÉVALO A LOS GARAJES SIN UN RASGUÑO' }],
         done: 'QUIQUE: ¡Como nuevo! Así da gusto, primo. Esto con la Seat no lo hacen ni los de la cadena de montaje.', rw: { pelas: 600, fama: 3, resp: 30 } },
-      { id: 'a2', t: 'EL COPA DE LOS ZETAS', req: { step: 3 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
+      { id: 'a2', t: 'EL COPA DE LOS ZETAS', req: { step: 0 }, giver: 'garaje', gname: 'QUIQUE, EL PRIMO DE LA SEAT',
         intro: ['QUIQUE: Los Zetas me dejaron un Renault 5 Copa para afinarlo. Los mismos Zetas que os han vendido con Vargas, ¿eh?',
           'ÁNGEL: ¿Me estás diciendo lo que creo que me estás diciendo?', 'QUIQUE: Te digo que alguien tiene que probarlo. Una vuelta rápida por el Besòs y luego lo escondes en el piso franco. Que no se diga que no lo has rodado.'],
         steps: [
@@ -69,14 +69,14 @@
         bonus: 'Cuando persigas a Vargas tendrás 30 segundos más para pararlo.' }
     ],
     merche: [
-      { id: 'm1', t: 'EL PLAZO DE LA PENSIÓN', req: { step: 1 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
+      { id: 'm1', t: 'EL PLAZO DE LA PENSIÓN', req: { step: 0 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
         intro: ['LOLA (por teléfono): Nena, que ha venido otra vez el del banco. Con corbata. Ya sabes que los de corbata no traen nada bueno.',
           'MERCHE: Mama, tranquila. Que el plazo lo pago yo. Dame un rato.', 'MERCHE: Tres radiocasetes y la pensión respira. Pero sin que me vea la pasma, que si me pillan, mi madre se muere del disgusto antes que del banco.'],
         steps: [
           { k: 'tirones', n: 3, time: 200, heatMax: 3, hud: 'TRES TIRONES SIN LLAMAR LA ATENCIÓN' },
           { k: 'goto', to: 'piso', hud: 'VUELVE AL PISO FRANCO' }],
         done: 'MERCHE: Plazo pagado. El del banco se ha ido con la corbata entre las piernas. Ostres, qué gusto.', rw: { pelas: 300, fama: 3, resp: 40 }, flag: 'plazo' },
-      { id: 'm2', t: 'LA RECETA DE VARGAS', req: { step: 3 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
+      { id: 'm2', t: 'LA RECETA DE VARGAS', req: { step: 0 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
         intro: ['MERCHE: El mancebo de la farmacia era de Vargas. Y Vargas firma las recetas raras con su nombre, que es muy chulo él.',
           'MERCHE: Si me cuelo y saco esas recetas, tenemos con qué apretarle. Pero entrar sin ruido: ni calentón, ni pasma cerca. Que soy La Gata, no un elefante.'],
         steps: [
@@ -96,14 +96,14 @@
         bonus: 'Al final de la historia, la copia de la libreta te dará un buen pellizco extra.' }
     ],
     toni: [
-      { id: 't1', t: 'MI BLOQUE, MIS NORMAS', req: { step: 1 }, giver: 'bloques', gname: 'LA SEÑORA ENCARNA, DEL TERCERO',
+      { id: 't1', t: 'MI BLOQUE, MIS NORMAS', req: { step: 0 }, giver: 'bloques', gname: 'LA SEÑORA ENCARNA, DEL TERCERO',
         intro: ['ENCARNA: Toni, hijo, hay un chaval de los Zetas vendiendo porquería en el portal. Delante de los críos.',
           'TONI: ¿En MI bloque? Señora Encarna, súbase a casa y ponga la tele. Que esto va a durar poco.'],
         steps: [
           { k: 'goto', to: 'bloques', label: '¡FUERA DE\nMI BLOQUE!', icon: '🥊', hud: 'BAJA AL PORTAL DE LOS BLOQUES' },
           { k: 'fight', at: 'bloques', rival: { name: 'CAMELLO DE LOS ZETAS', art: { npc: 9 }, lvl: 'normal', hp: 100, specials: ['litronazo'] }, hud: 'ÉCHALE DEL BLOQUE' }],
         done: 'TONI: Y que se lo cuente a sus jefes. En La Mina mando yo, tronco. Encarna, ya puede bajar a por el pan.', rw: { pelas: 500, fama: 4, resp: 50 } },
-      { id: 't2', t: 'LO QUE VARGAS NO COBRARÁ', req: { step: 3 }, giver: 'billares', gname: 'EL CHATO VIEJO, EN LOS BILLARES',
+      { id: 't2', t: 'LO QUE VARGAS NO COBRARÁ', req: { step: 0 }, giver: 'billares', gname: 'EL CHATO VIEJO, EN LOS BILLARES',
         intro: ['TONI: Vargas tenía media barriada apuntada en su libreta. Gente que le debe pasta.', 'TONI: Pues ahora me la deben a mí. Tres morosos, una vuelta, y el que se ponga chulo, se come la barra del bar.'],
         steps: [
           { k: 'multi', pts: [{ at: 'farmacia2', name: 'EL DEL PARALELO' }, { at: 'ramon', name: 'EL DE SANT RAMON' }, { at: 'fabrica', name: 'EL DE LA FÁBRICA' }], label: 'APRETAR', icon: '💢', time: 260,
@@ -119,14 +119,14 @@
         bonus: 'Sin los Zetas, Vargas huirá con menos policía detrás.' }
     ],
     paco: [
-      { id: 'p1', t: 'LA AGENDA', req: { step: 1 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
+      { id: 'p1', t: 'LA AGENDA', req: { step: 0 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
         intro: ['PACO: Si Vargas nos ha dejado tirados, hay que saber con quién podemos contar. Tres llamadas, tres cabinas. Que desde la del piso franco escucha hasta el portero.',
           'PACO: Y rapidito, que las monedas de cinco duros no crecen en los árboles.'],
         steps: [
           { k: 'multi', pts: [{ at: 'sagrada', name: 'CABINA DE LA SAGRADA FAMÍLIA' }, { at: 'fabrica', name: 'CABINA DE LA FÁBRICA' }, { at: 'billares', name: 'CABINA DE LOS BILLARES' }], label: 'LLAMAR', icon: '📞', time: 220,
             lines: ['PACO: ¿Mari? Soy yo. Sí, el de la boda de tu prima. Necesito un favor…', 'PACO: Cabo, cuánto tiempo. No, no he hecho nada. Todavía.', 'PACO: Rubio, ¿sigues con el Seat? Pues no lo vendas, que igual hace falta.'], hud: 'HAZ LAS TRES LLAMADAS' }],
         done: 'PACO: Agenda al día. Un primo, un cuñado y un cabo retirado. Con eso se monta un país.', rw: { pelas: 450, fama: 3, resp: 30 } },
-      { id: 'p2', t: 'PINCHAR LA EMISORA', req: { step: 3 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
+      { id: 'p2', t: 'PINCHAR LA EMISORA', req: { step: 0 }, giver: 'piso', gname: 'LA CABINA DEL PISO FRANCO',
         intro: ['PACO: Mi cuñado el de la Telefónica dice que con la radio de un Zeta podemos escuchar a la pasma. Lo que dice Vargas, a quién manda y dónde.',
           'PACO: Hay uno aparcado junto a la Caja de Ahorros. Lo cogemos, lo llevamos a los garajes y mi cuñado hace el resto. Eso sí: cuando arranques, te van a buscar.'],
         steps: [

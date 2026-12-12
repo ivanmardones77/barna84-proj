@@ -308,7 +308,7 @@
           g.fillStyle = '#fafafa'; g.fillRect(h.x - 4, h.y - 1, 8, 3); g.fillStyle = '#1c1917'; g.fillRect(h.x - 8, h.y + 6, 16, 3);
         }
       }
-      for (const w of this.warns) { const b = ((performance.now() / 160) | 0) % 2; g.fillStyle = 'rgba(239,68,68,0.16)'; g.fillRect(w.x - LANE_W / 2, 0, LANE_W, H); g.fillStyle = b ? '#facc15' : '#ef4444'; g.beginPath(); g.moveTo(w.x, 66); g.lineTo(w.x - 17, 98); g.lineTo(w.x + 17, 98); g.closePath(); g.fill(); g.fillStyle = '#000'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText('!', w.x, 95); g.font = 'bold 10px "Chakra Petch",sans-serif'; g.fillStyle = '#fff'; g.fillText('CONTRAMANO', w.x, 114); }
+      for (const w of this.warns) { const b = ((performance.now() / 160) | 0) % 2; g.fillStyle = 'rgba(239,68,68,0.16)'; g.fillRect(w.x - LANE_W / 2, 0, LANE_W, H); g.fillStyle = b ? '#facc15' : '#ef4444'; g.beginPath(); g.moveTo(w.x, 66); g.lineTo(w.x - 17, 98); g.lineTo(w.x + 17, 98); g.closePath(); g.fill(); g.fillStyle = '#000'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText('!', w.x, 95); g.font = 'bold 13px "Chakra Petch",sans-serif'; g.fillStyle = '#fff'; g.fillText('CONTRAMANO', w.x, 114); }
       for (const k of this.cops) if (k.type === 'ram' && (k.st === 'aim' || k.st === 'lunge') && k.spin <= 0) { const b = ((performance.now() / 110) | 0) % 2; g.fillStyle = b ? 'rgba(239,68,68,0.3)' : 'rgba(239,68,68,0.15)'; g.fillRect(k.lx - LANE_W / 2 + 4, 60, LANE_W - 8, H); }
     },
     drawTint(g) {
@@ -374,7 +374,7 @@
       if (this.lines.length) { g.fillStyle = '#fff'; for (const l of this.lines) { g.globalAlpha = l.a; g.fillRect(l.x, l.y - l.l, 1.5, l.l); } g.globalAlpha = 1; }
       if (this.boost > 0) { g.fillStyle = 'rgba(56,189,248,0.6)'; for (let i = 0; i < 4; i++) g.fillRect(this.px - 8 + rnd(-3, 3), PY + 30 + i * 8, 5, 10 + rnd(0, 8)); g.fillRect(this.px + 4 + rnd(-3, 3), PY + 30, 5, 14); }
       if (this.hp < 40) { g.fillStyle = `rgba(80,80,80,${0.3 + Math.random() * 0.3})`; g.beginPath(); g.arc(this.px + rnd(-6, 6), PY - 30 + rnd(-4, 4), 7 + rnd(0, 5), 0, 7); g.fill(); }
-      for (const f of this.fx) { const a = 1 - f.t / f.ttl; g.globalAlpha = a; if (f.k === 'sp') { g.fillStyle = f.col; g.fillRect(f.x, f.y, 2.5, 2.5); } else if (f.k === 'txt') { g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f.txt, f.x + 1, f.y - f.t * 40 + 1); g.fillStyle = f.col; g.fillText(f.txt, f.x, f.y - f.t * 40); } else { g.fillStyle = '#fbbf24'; g.beginPath(); g.arc(f.x, f.y, 10 + f.t * 60, 0, 7); g.fill(); } g.globalAlpha = 1; }
+      for (const f of this.fx) { const a = 1 - f.t / f.ttl; g.globalAlpha = a; if (f.k === 'sp') { g.fillStyle = f.col; g.fillRect(f.x, f.y, 2.5, 2.5); } else if (f.k === 'txt') { g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillStyle = '#000'; g.fillText(f.txt, f.x + 1, f.y - f.t * 40 + 1); g.fillStyle = f.col; g.fillText(f.txt, f.x, f.y - f.t * 40); } else { g.fillStyle = '#fbbf24'; g.beginPath(); g.arc(f.x, f.y, 10 + f.t * 60, 0, 7); g.fill(); } g.globalAlpha = 1; }
       // destello azul de las sirenas por detrás
       if (this.cops.some(k => k.spin <= 0)) { const on = ((performance.now() / 200) | 0) % 2; const gr = g.createLinearGradient(0, H, 0, H - 160); gr.addColorStop(0, on ? 'rgba(59,130,246,0.25)' : 'rgba(239,68,68,0.2)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, H - 160, W, 160); }
       this.drawTint(g); this.drawLights(g);
@@ -383,16 +383,16 @@
     },
     hud(g) {
       g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(0, 0, W, 54);
-      g.font = 'bold 12px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.loot} PTA`, 8, 16);
+      g.font = 'bold 15px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#4ade80'; g.fillText(`💰 ${this.loot} PTA`, 8, 16);
       g.fillStyle = '#fde68a'; g.fillText(`ESTILO ${this.style}`, 8, 32); if (this.combo > 1) { g.fillStyle = '#fbbf24'; g.fillText(`×${this.combo}`, 104, 32); }
       g.textAlign = 'right'; g.fillStyle = '#e7e5e4'; g.fillText('★'.repeat(this.heat) + '☆'.repeat(Math.max(0, 5 - this.heat)), W - 8, 16);
       g.fillStyle = '#fca5a5'; g.fillText(`📌 ${this.pins}`, W - 8, 32);
       // barras: coche, nitro, distancia
       g.fillStyle = '#3f1d1d'; g.fillRect(150, 8, 100, 7); g.fillStyle = this.hp > 40 ? '#22c55e' : '#ef4444'; g.fillRect(150, 8, 100 * clamp(this.hp / 100, 0, 1), 7);
       g.fillStyle = '#0c2a3a'; g.fillRect(150, 19, 100, 5); g.fillStyle = '#38bdf8'; g.fillRect(150, 19, this.nitro, 5);
-      g.font = '9px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillStyle = '#a8a29e'; g.fillText('COCHE · NITRO', 200, 34);
+      g.font = '12px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillStyle = '#a8a29e'; g.fillText('COCHE · NITRO', 200, 34);
       g.fillStyle = '#292524'; g.fillRect(8, 42, W - 16, 6); g.fillStyle = '#4ade80'; g.fillRect(8, 42, (W - 16) * clamp(this.dist / GOAL, 0, 1), 6);
-      g.fillStyle = '#fff'; g.font = '10px sans-serif'; g.fillText('🏠', W - 12, 50); g.fillText('🚗', 8 + (W - 22) * clamp(this.dist / GOAL, 0, 1) + 6, 50);
+      g.fillStyle = '#fff'; g.font = '13px sans-serif'; g.fillText('🏠', W - 12, 50); g.fillText('🚗', 8 + (W - 22) * clamp(this.dist / GOAL, 0, 1) + 6, 50);
       if (this.txt) { const t = this.txt, a = Math.min(1, (t.ttl - t.t) * 3); g.globalAlpha = a; g.textAlign = 'center'; g.font = 'bold 22px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText(t.txt, W / 2 + 2, 172); g.fillStyle = t.col; g.fillText(t.txt, W / 2, 170); g.globalAlpha = 1; }
     },
     drawCaja(g) {
@@ -400,7 +400,7 @@
       g.fillStyle = c.flash > 0 ? '#3b0d0d' : '#14110f'; g.fillRect(0, 0, W, H);
       const al = ((performance.now() / 300) | 0) % 2 && c.alarm < 6; g.fillStyle = al ? 'rgba(239,68,68,0.25)' : 'rgba(0,0,0,0)'; g.fillRect(0, 0, W, H);
       g.textAlign = 'center'; g.fillStyle = '#fbbf24'; g.font = 'bold 20px "Chakra Petch",sans-serif'; g.fillText('LA CAJA FUERTE', cx, 80);
-      g.font = '12px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e'; g.fillText('Toca cuando la aguja pase por lo verde', cx, 104);
+      g.font = '15px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e'; g.fillText('Toca cuando la aguja pase por lo verde', cx, 104);
       // puerta de la caja
       g.fillStyle = '#57534e'; g.fillRect(cx - 150, cy - 150, 300, 300); g.strokeStyle = '#292524'; g.lineWidth = 6; g.strokeRect(cx - 150, cy - 150, 300, 300);
       g.fillStyle = '#44403c'; g.beginPath(); g.arc(cx, cy, r + 14, 0, 7); g.fill();
@@ -411,7 +411,7 @@
       g.fillStyle = '#a8a29e'; g.beginPath(); g.arc(cx, cy, 14, 0, 7); g.fill();
       for (let i = 0; i < 3; i++) { g.fillStyle = i < c.hits ? '#4ade80' : '#292524'; g.beginPath(); g.arc(cx - 40 + i * 40, cy + 180, 12, 0, 7); g.fill(); g.strokeStyle = '#78716c'; g.lineWidth = 2; g.stroke(); }
       g.font = 'bold 26px "Share Tech Mono",monospace'; g.fillStyle = c.alarm < 5 ? '#f87171' : '#fde68a'; g.fillText(`🚨 ${Math.max(0, c.alarm).toFixed(1)}`, cx, cy + 240);
-      g.font = '11px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e'; g.fillText('Cuanto mejor la abras, más botín y menos pasma', cx, cy + 266);
+      g.font = '14px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e'; g.fillText('Cuanto mejor la abras, más botín y menos pasma', cx, cy + 266);
       if (this.txt) { const t = this.txt, a = Math.min(1, (t.ttl - t.t) * 3); g.globalAlpha = a; g.font = 'bold 26px "Chakra Petch",sans-serif'; g.fillStyle = t.col; g.fillText(t.txt, cx, 150); g.globalAlpha = 1; }
     }
   };
@@ -420,7 +420,7 @@
   // ---------- la misión en el mapa: la sucursal de la Caja (puerta lateral) ----------
   const Mision = {
     best: 0, n: 0, cd: 0, spot: null,
-    req() { return Game.campaignStep >= 2; },
+    req() { return true; },
     where() { if (this.spot) return this.spot; const b = Game.buildings.find(o => o.id === 'banco_central'); let x = b ? b.x + b.w - 30 : 1100, y = b ? b.y + b.h + 20 : 975; for (let d = 0; d < 200 && Game.collidesWorld(x, y, 14); d += 8) x += 8; return (this.spot = { x, y }); },
     offer() {
       openModal('🚗 EL GOLPE EXPRÉS', `<p style="margin:0 0 8px">La puerta de atrás de la Caja se queda sin vigilante a la hora del bocadillo. Entras, revientas la caja pequeña y sales <b>pitando hasta el piso franco</b>.</p>

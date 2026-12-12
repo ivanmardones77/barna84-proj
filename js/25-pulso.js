@@ -7,14 +7,20 @@
   'use strict';
   const SRC = ['assets/mg/pulso_00.webp', 'assets/mg/pulso_01.webp', 'assets/mg/pulso_02.webp', 'assets/mg/pulso_03.webp', 'assets/mg/pulso_04.webp'];
   const HAND = [[330, 135], [385, 155], [275, 165], [300, 300], [300, 300]];   // dónde están las manos agarradas en cada escena
-  let IM = null;
+  let IM = null, FAIL = false;
   const ok = (i) => IM && IM[i] && IM[i].complete && IM[i].naturalWidth;
+  // precarga (se pide al arrancar y se decodifica): al abrir el pulso el arte ya está listo
+  const load = () => { if (IM) return; IM = SRC.map(s => { const im = new Image(); im.onerror = () => { FAIL = true; }; if (window.warmDecode) warmDecode(im); im.src = s; return im; }); };
+  load();
   const boot = () => {
     if (typeof MG === 'undefined' || !MG.drw_pulso) return setTimeout(boot, 300);
     const old = MG.drw_pulso;
     MG.drw_pulso = function (g, S) {
-      if (!IM) IM = SRC.map(s => { const im = new Image(); im.src = s; return im; });
-      if (!ok(0) || !ok(1) || !ok(2)) return old.call(this, g, S);   // sin arte cargado: el dibujo anterior
+      load();
+      if (!ok(0) || !ok(1) || !ok(2)) {
+        if (FAIL) return old.call(this, g, S);                       // solo si el arte falla de verdad: el dibujo anterior
+        g.fillStyle = '#000'; g.fillRect(0, 0, 640, 380); this.gtxt && this.gtxt(g, 'PREPARANDO LA BARRA...', 320, 190, 16, '#a8a29e'); return;   // mientras llega: fondo negro, no el dibujo hecho con código
+      }
       const t = this.now ? this.now() : performance.now() / 1000;
       const sh = S.tap > 0 ? 2.5 : 0, ox = sh ? (Math.random() - 0.5) * sh * 2 : 0, oy = sh ? (Math.random() - 0.5) * sh : 0;
       g.fillStyle = '#000'; g.fillRect(0, 0, 640, 380);

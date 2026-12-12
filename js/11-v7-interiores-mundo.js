@@ -133,7 +133,7 @@
       enter(b) {
         const G = Game, P = G.player, d = this.defs()[b.type]; if (!d) return false; Int9.extra(d, b.type);
         if (b.type === 'comisaria' && P.calenton >= 4) { showToast('🚓 Entrar ahí con esa búsqueda es entregarte. Mejor no'); return true; }
-        this.on = true; this.b = b; this.room = d; this.t = 0; this.music = b.type === 'corrupt_bar' || b.type === 'cabaret';
+        this.on = true; this.b = b; this.room = d; this.t = 0; this.music = b.type === 'cabaret';   // el bar El Chato ya no tiene música de guitarra
         this.seen = P.calenton >= 1 && Garaje.seen(P.x, P.y, 300);
         this.P = { x: this.W / 2, y: this.H - 30, angle: -Math.PI / 2, walkPhase: 0, vx: 0, vy: 0 };
         d.it.forEach(it => { const spr = V7I.ok('mueble_' + it[0]) ? V7I['mueble_' + it[0]] : null; if (!spr || it[4] > it[3] * 1.3) return; const th = it[3] / (spr.naturalWidth / spr.naturalHeight); if (th > it[4]) it[4] = Math.min(th, it[4] * 2.2, this.H - it[2] - 60); });

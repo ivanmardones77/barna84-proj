@@ -406,7 +406,7 @@
     prop(g, o) {
       const cam = this.cam, sx = o.x - cam;
       if (sx < -220 || sx > LW + 220) return;
-      if (o.k === 'puerta') { g.fillStyle = '#4a2f1d'; g.fillRect(sx - 30, GY - 150, 60, 130); g.strokeStyle = '#2a1a10'; g.lineWidth = 3; g.strokeRect(sx - 30, GY - 150, 60, 130); g.fillStyle = '#c9a227'; g.beginPath(); g.arc(sx + 20, GY - 84, 3, 0, 7); g.fill(); g.font = 'bold 9px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillStyle = '#e7d7a8'; g.fillText(`${1 + (o.n >> 1)}º ${'ABCD'[o.n % 4]}`, sx, GY - 158); }
+      if (o.k === 'puerta') { g.fillStyle = '#4a2f1d'; g.fillRect(sx - 30, GY - 150, 60, 130); g.strokeStyle = '#2a1a10'; g.lineWidth = 3; g.strokeRect(sx - 30, GY - 150, 60, 130); g.fillStyle = '#c9a227'; g.beginPath(); g.arc(sx + 20, GY - 84, 3, 0, 7); g.fill(); g.font = 'bold 12px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillStyle = '#e7d7a8'; g.fillText(`${1 + (o.n >> 1)}º ${'ABCD'[o.n % 4]}`, sx, GY - 158); }
       else if (o.k === 'buzon') { g.fillStyle = '#5b4a2c'; g.fillRect(sx - 34, GY - 128, 68, 46); g.fillStyle = '#2b2116'; for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g.fillRect(sx - 30 + i * 22, GY - 124 + j * 22, 18, 18); this.propImg(g, 'assets/interior10/props/fluorescente.webp', o.x, 46, 34, 1); }
       else if (o.k === 'ventana') {
         const f = im('assets/lucha/fondo_calle.webp'); g.save(); g.beginPath(); g.rect(sx - 46, GY - 210, 92, 92); g.clip();
@@ -455,20 +455,20 @@
     hud(g) {
       const p = this.p, S = this.S;
       g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, LW, 34);
-      g.font = 'bold 11px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fbbf24';
+      g.font = 'bold 14px "Chakra Petch",sans-serif'; g.textAlign = 'left'; g.fillStyle = '#fbbf24';
       const nm = ((PROTAGONISTS[Game.player.charIdx] || {}).name || 'TÚ').replace(/"/g, '');
       g.fillText(nm, 10, 13);
       g.fillStyle = '#3f1d1d'; g.fillRect(10, 17, 170, 8); g.fillStyle = p.hp / p.hpMax > 0.35 ? '#22c55e' : '#ef4444'; g.fillRect(10, 17, 170 * clamp(p.hp / p.hpMax, 0, 1), 8);
       g.fillStyle = '#1c1917'; g.fillRect(10, 27, 120, 4); g.fillStyle = '#f59e0b'; g.fillRect(10, 27, 120 * p.meter / 100, 4);
-      g.textAlign = 'center'; g.fillStyle = '#e7e5e4'; g.font = 'bold 12px "Chakra Petch",sans-serif'; g.fillText(S.name, LW / 2, 14);
-      g.font = '11px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e';
+      g.textAlign = 'center'; g.fillStyle = '#e7e5e4'; g.font = 'bold 15px "Chakra Petch",sans-serif'; g.fillText(S.name, LW / 2, 14);
+      g.font = '14px "Share Tech Mono",monospace'; g.fillStyle = '#a8a29e';
       g.fillText(S.boss ? 'ACABA CON EL TENIENTE' : (this.killed >= S.quota ? '➡ ADELANTE' : `ZETAS ${this.killed}/${S.quota}`), LW / 2, 28);
-      g.textAlign = 'right'; g.font = 'bold 13px "Share Tech Mono",monospace'; g.fillStyle = this.time < 30 ? '#f87171' : '#fde68a'; g.fillText(`⏱ ${Math.ceil(this.time)}`, LW - 76, 15);
-      g.fillStyle = '#e7e5e4'; g.font = '11px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 76, 28);
+      g.textAlign = 'right'; g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillStyle = this.time < 30 ? '#f87171' : '#fde68a'; g.fillText(`⏱ ${Math.ceil(this.time)}`, LW - 76, 15);
+      g.fillStyle = '#e7e5e4'; g.font = '14px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 76, 28);
       if (this.combo > 1) { g.textAlign = 'left'; g.fillStyle = '#fbbf24'; g.font = 'bold 14px "Chakra Petch",sans-serif'; g.fillText(`${this.combo} GOLPES`, 196, 28); }
       if (!S.boss && this.killed >= S.quota && ((performance.now() / 300) | 0) % 2) { g.fillStyle = '#fde68a'; g.font = 'bold 26px "Chakra Petch",sans-serif'; g.textAlign = 'right'; g.fillText('➡', LW - 14, GY - 140); }
-      if (this.boss && this.boss.hp > 0) { const b = this.boss; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(LW / 2 - 150, LH - 26, 300, 18); g.fillStyle = '#7f1d1d'; g.fillRect(LW / 2 - 146, LH - 22, 292, 10); g.fillStyle = '#ef4444'; g.fillRect(LW / 2 - 146, LH - 22, 292 * clamp(b.hp / ETYPE.boss.hp, 0, 1), 10); g.fillStyle = '#fff'; g.font = 'bold 10px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('EL TENIENTE DE LOS ZETAS', LW / 2, LH - 29); }
-      if (p.grab) { g.fillStyle = '#fde68a'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('¡MACHACA BOTONES! ' + '▮'.repeat(p.mash) + '▯'.repeat(Math.max(0, 7 - p.mash)), LW / 2, 56); }
+      if (this.boss && this.boss.hp > 0) { const b = this.boss; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(LW / 2 - 150, LH - 26, 300, 18); g.fillStyle = '#7f1d1d'; g.fillRect(LW / 2 - 146, LH - 22, 292, 10); g.fillStyle = '#ef4444'; g.fillRect(LW / 2 - 146, LH - 22, 292 * clamp(b.hp / ETYPE.boss.hp, 0, 1), 10); g.fillStyle = '#fff'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('EL TENIENTE DE LOS ZETAS', LW / 2, LH - 29); }
+      if (p.grab) { g.fillStyle = '#fde68a'; g.font = 'bold 16px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('¡MACHACA BOTONES! ' + '▮'.repeat(p.mash) + '▯'.repeat(Math.max(0, 7 - p.mash)), LW / 2, 56); }
       if (this.txt) { const t = this.txt, a = Math.min(1, (t.ttl - t.t) * 3); g.globalAlpha = a; g.textAlign = 'center'; g.font = 'bold 24px "Chakra Petch",sans-serif'; g.fillStyle = '#000'; g.fillText(t.txt, LW / 2 + 2, 112); g.fillStyle = t.col; g.fillText(t.txt, LW / 2, 110); g.globalAlpha = 1; }
     }
   };
@@ -477,7 +477,7 @@
   // ---------- la misión en el mapa: el piso franco de los Zetas en la Finca La Mina ----------
   const Mision = {
     done: 0, cd: 0, spot: null, tries: 0,
-    req() { return Game.campaignStep >= 3; },
+    req() { return true; },
     where() { if (this.spot) return this.spot; const b = Game.buildings.find(o => o.id === 'mina_balcones'); let x = b ? b.x + b.w / 2 : 2015, y = b ? b.y + b.h + 20 : 560; for (let d = 0; d < 200 && Game.collidesWorld(x, y, 14); d += 8) y += 8; return (this.spot = { x, y }); },
     offer() {
       const first = !this.done;

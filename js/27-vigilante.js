@@ -23,16 +23,19 @@
   // ---------- tramos del nivel ----------
   const SEGS = [
     { name: 'LA CALLE · FINCA LA MINA', kind: 'calle', len: 1500, quota: 9, max: 3, mix: ['grab', 'grab', 'throw', 'brute'] },
-    { name: 'EL PORTAL Y LA ESCALERA', kind: 'escalera', len: 1300, quota: 10, max: 3, mix: ['grab', 'throw', 'brute', 'grab'] },
-    { name: 'EL PASILLO DEL PISO', kind: 'pasillo', len: 1400, quota: 12, max: 4, mix: ['grab', 'brute', 'throw', 'brute', 'grab'] },
-    { name: 'EL SALÓN · EL TENIENTE', kind: 'salon', len: LW, quota: 0, max: 2, boss: true, mix: ['grab', 'throw'] }
+    { name: 'EL PORTAL Y LA ESCALERA', kind: 'escalera', len: 1300, quota: 10, max: 3, mix: ['grab', 'throw', 'brute', 'knife'] },
+    { name: 'EL PASILLO DEL PISO', kind: 'pasillo', len: 1400, quota: 12, max: 4, mix: ['grab', 'brute', 'knife', 'throw', 'brute', 'knife', 'grab'] },
+    { name: 'EL SALÓN · EL TENIENTE', kind: 'salon', len: LW, quota: 0, max: 2, boss: true, mix: ['grab', 'throw', 'knife'] }
   ];
   const ETYPE = {
     grab: { id: 'bar_macarra', hp: 2, sp: 96, name: 'MACARRA' },
     brute: { id: 'bar_obrero', hp: 4, sp: 66, name: 'OBRERO DE LOS ZETAS' },
     throw: { id: 'bar_borracho', hp: 2, sp: 80, name: 'BORRACHO' },
+    knife: { id: 'bar_macarra', hp: 2, sp: 110, name: 'NAVAJERO' },
     boss: { id: 'rival', hp: 26, sp: 84, name: 'EL TENIENTE' }
   };
+  const WP = { bottle: { n: 'BOTELLA', mult: 2, uses: 1 }, stool: { n: 'TABURETE', mult: 3, uses: 1 }, bat: { n: 'BATE', mult: 2.2, uses: 3 } };
+  const BUFK = ['up', 'punch', 'kick', 'power'];
   const PSTAT = { angel: { hp: 100, sp: 128, dmg: 1 }, merche: { hp: 90, sp: 142, dmg: 1 }, toni: { hp: 130, sp: 118, dmg: 1.4 }, paco: { hp: 95, sp: 124, dmg: 1 } };
 
   const V = {
@@ -42,7 +45,8 @@
       this.cfg = cfg || {}; this.on = true; this.build();
       const G = Game, id = CharArt.crewIdOf(G.player.charIdx), st = PSTAT[id] || PSTAT.angel;
       this.pid = id; this.pst = st;
-      this.p = { x: 90, y: 0, vy: 0, face: 1, st: 'idle', t: 0, hp: st.hp, hpMax: st.hp, meter: 30, atk: null, inv: 0, grab: null, mash: 0, walkT: 0, hitDone: false };
+      this.p = { x: 90, y: 0, vy: 0, face: 1, st: 'idle', t: 0, hp: st.hp, hpMax: st.hp, meter: 30, atk: null, inv: 0, grab: null, mash: 0, walkT: 0, hitDone: false, chain: 0, chainT: 0, weapon: null };
+      this.items = []; this.freeze = 0; this.shake = 0; this.slowT = 0; this.bufT = {};
       this.seg = -1; this.score = 0; this.time = 210; this.ko = 0; this.fx = []; this.proj = []; this.en = []; this.txt = null; this.done = 0; this.fade = 0; this.won = false; this.combo = 0; this.comboT = 0;
       [`assets/lucha/${id}_side.webp`, 'assets/lucha/bar_macarra_side.webp', 'assets/lucha/bar_obrero_side.webp', 'assets/lucha/bar_borracho_side.webp', 'assets/lucha/rival_side.webp', 'assets/lucha/rival_side9.webp', 'assets/lucha/fondo_calle.webp',
         'assets/lucha/botella.webp', 'assets/lucha/bar_borracho_botella.webp', `assets/lucha/${id}_botella.webp`].forEach(im);
@@ -60,9 +64,14 @@
     nextSeg() {
       this.seg++; const s = SEGS[this.seg]; this.S = s; this.spawned = 0; this.killed = 0; this.spawnT = 1.4; this.cam = 0; this.camMin = 0;
       this.p.x = 80; this.p.y = 0; this.p.vy = 0; this.p.grab = null; this.p.st = 'idle'; this.en = []; this.proj = [];
-      this.props = this.mkProps(s); this.boss = null; this.bossT = s.boss ? 1.6 : 0;
+      this.props = this.mkProps(s); this.items = this.mkItems(s); this.boss = null; this.bossT = s.boss ? 1.6 : 0;
       this.say(s.name, '#fbbf24', 2.2);
     },
+    mkItems(s) {   // armas del entorno: botellas, taburetes y bates tirados por el piso
+      if (s.boss) return [{ k: 'bottle', x: 180 }, { k: 'stool', x: 440 }];
+      const L = []; for (let i = 0; i < 2; i++) L.push({ k: pick(['bottle', 'stool', 'bat']), x: rnd(260, s.len - 200) }); return L;
+    },
+    take(k) { if (this.bufT[k] > 0) { this.bufT[k] = 0; return true; } return false; },
     mkProps(s) {   // decorado de cada tramo, con posición fija para que no "salte" al volver
       const L = [], n = Math.ceil(s.len / 260) + 2;
       for (let i = 0; i < n; i++) {
@@ -142,7 +151,10 @@
       if (!this.on) return;
       const dt = Math.min(0.05, (t - this.last) / 1000 || 0.016); this.last = t;
       if (window.LuchaRot && LuchaRot.wait()) { this.keys = {}; this.btn = {}; requestAnimationFrame(tt => this.loop(tt)); return; }
-      this.update(dt); this.render();
+      for (const k of BUFK) { if (this.pressed(k)) this.bufT[k] = 0.2; else if (this.bufT[k] > 0) this.bufT[k] -= dt; }
+      this.shake = Math.max(0, this.shake - dt * 28);
+      if (this.freeze > 0) this.freeze -= dt; else { let sd = dt; if (this.slowT > 0) { this.slowT -= dt; sd *= 0.35; } this.update(sd); }
+      this.render();
       ['left', 'right', 'up', 'down', 'punch', 'kick', 'power'].forEach(k => this.prev[k] = this.inp(k));
       requestAnimationFrame(tt => this.loop(tt));
     },
@@ -168,7 +180,7 @@
     },
     updPlayer(dt) {
       const p = this.p, S = this.S, st = this.pst;
-      p.t += dt; if (p.inv > 0) p.inv -= dt;
+      p.t += dt; if (p.inv > 0) p.inv -= dt; if (p.chainT > 0) p.chainT -= dt;
       if (p.st === 'ko') { if (p.t > 2.2 && !this.done) { this.won = false; this.done = 0.6; } return; }
       if (p.st === 'hit') { p.x += p.kb * dt; p.kb *= 0.86; if (p.t > 0.34) p.st = 'idle'; this.bound(p); return; }
       if (p.grab) {   // agarrado: machacar para soltarse
@@ -182,10 +194,10 @@
       if (p.atk) {
         p.atk.t += dt; const A = p.atk;
         if (!A.hitDone && A.t >= A.a0 && A.t <= A.a1) this.pHit(A);
-        if (A.t >= A.end) { p.atk = null; p.st = air ? 'jump' : 'idle'; }
+        if (A.t >= A.end) { if (A.k === 'punch' && !A.air) p.chainT = 0.55; p.atk = null; p.st = air ? 'jump' : 'idle'; }
       }
       // gravedad
-      if (air) { p.vy += GRAV * dt; p.y += p.vy * dt; if (p.y >= 0) { p.y = 0; p.vy = 0; if (p.atk && p.atk.air) p.atk = null; } }
+      if (air) { p.vy += GRAV * dt; p.y += p.vy * dt; if (p.y >= 0) { if (p.vy > 300) this.fx.push({ k: 'dust', x: p.x, y: -2, t: 0, ttl: 0.35 }); p.y = 0; p.vy = 0; if (p.atk && p.atk.air) p.atk = null; } }
       const crouch = this.inp('down') && !air;
       let mv = 0;
       if (!p.atk || air) { if (this.inp('left')) mv -= 1; if (this.inp('right')) mv += 1; }
@@ -194,18 +206,23 @@
       p.x += mv * st.sp * dt * (air ? 0.9 : 1);
       this.bound(p);
       if (!p.atk) {
-        if (this.pressed('up') && !air) { p.vy = -560; p.y = -1; sfx(240, 'sine', 0.12, 0.04, 380); }
-        else if (this.pressed('punch')) p.atk = air ? this.mkAtk('kick', true) : (crouch ? this.mkAtk('low') : this.mkAtk('punch'));
-        else if (this.pressed('kick')) p.atk = air ? this.mkAtk('kick', true) : (crouch ? this.mkAtk('low') : this.mkAtk('kick'));
-        else if (this.pressed('power')) { if (p.meter >= 35) { p.meter -= 35; p.atk = this.mkAtk('power'); } else this.say('SIN MALA LECHE', '#a8a29e', 0.6); }
+        if (this.take('up') && !air) { p.vy = -560; p.y = -1; sfx(240, 'sine', 0.12, 0.04, 380); }
+        else if (this.take('punch')) p.atk = air ? this.mkAtk('kick', true) : (crouch ? this.mkAtk('low') : this.mkAtk('punch'));
+        else if (this.take('kick')) p.atk = air ? this.mkAtk('kick', true) : (crouch ? this.mkAtk('low') : this.mkAtk('kick'));
+        else if (this.take('power')) { if (p.meter >= 35) { p.meter -= 35; p.atk = this.mkAtk('power'); } else this.say('SIN MALA LECHE', '#a8a29e', 0.6); }
       }
+      if (!p.weapon && !air) for (let i = 0; i < this.items.length; i++) { const it = this.items[i]; if (Math.abs(it.x - p.x) < 24) { p.weapon = { k: it.k, uses: WP[it.k].uses }; this.items.splice(i, 1); this.say(WP[it.k].n + ' · ¡ÚSALA!', '#fde68a', 0.9); sfx(520, 'square', 0.08, 0.04, 780); break; } }
       p.st = p.atk ? p.atk.k : (air ? 'jump' : (crouch ? 'crouch' : (mv ? 'walk' : 'idle')));
       if (mv && !air) p.walkT += dt;
     },
     mkAtk(k, air) {
       const T = { punch: { a0: 0.07, a1: 0.16, end: 0.26, range: 54, dmg: 1, h: 'high' }, kick: { a0: 0.12, a1: 0.24, end: 0.38, range: 72, dmg: 1.5, h: 'high' }, low: { a0: 0.06, a1: 0.16, end: 0.28, range: 56, dmg: 1, h: 'low' }, power: { a0: 0.22, a1: 0.24, end: 0.42, range: 0, dmg: 0, h: 'high' } }[k];
       const A = Object.assign({ k, t: 0, hitDone: false, air: !!air }, T); if (air) { A.a0 = 0.02; A.a1 = 0.5; A.end = 0.55; A.range = 64; A.dmg = 1.5; A.h = 'any'; }
-      sfx(k === 'kick' ? 180 : 260, 'square', 0.06, 0.035, 120);
+      const p = this.p;
+      if (k === 'punch' && !air) { p.chain = p.chainT > 0 ? (p.chain % 3) + 1 : 1; if (p.chain === 3) { A.fin = true; A.dmg = 1.8; A.a0 = 0.1; A.a1 = 0.2; A.end = 0.4; A.range = 62; } }
+      if (p.weapon && !air && (k === 'punch' || k === 'kick' || k === 'low')) { const W = WP[p.weapon.k]; A.dmg *= W.mult; A.range += 14; A.w = p.weapon.k; if (A.w === 'stool') { A.a0 = 0.16; A.a1 = 0.28; A.end = 0.5; } if (W.mult >= 2.2) A.fin = true; }
+      if (air) A.fin = true;
+      sfx(A.fin ? 140 : (k === 'kick' ? 180 : 260), A.fin ? 'sawtooth' : 'square', A.fin ? 0.09 : 0.06, 0.035, 90);
       return A;
     },
     pHit(A) {
@@ -213,23 +230,27 @@
       if (A.k === 'power') { A.hitDone = true; this.proj.push({ x: p.x + p.face * 30, y: -64, vx: p.face * 360, own: 'p', img: `assets/lucha/${this.pid}_botella.webp`, rot: 0, h: 'high' }); sfx(420, 'triangle', 0.15, 0.05, 200); return; }
       let any = false;
       for (const e of this.en) {
-        if (e.hp <= 0 || e.st === 'ko') continue;
+        if (e.hp <= 0 || e.st === 'ko' || e.st === 'down') continue;
         const dx = (e.x - p.x) * p.face; if (dx < -8 || dx > A.range + 18) continue;
         if (e.type === 'boss' && e.st === 'guard' && e.face === -p.face) { this.fx.push({ k: 'blk', x: e.x - e.face * 14, y: -70, t: 0, ttl: 0.2 }); sfx(900, 'square', 0.05, 0.03); any = true; continue; }
-        this.hurt(e, A.dmg * this.pst.dmg, p.face); any = true; if (!A.air) break;
+        this.hurt(e, A.dmg * this.pst.dmg, p.face, false, A.fin); any = true; if (!A.air) break;
       }
-      if (any) A.hitDone = true;
+      if (any) { A.hitDone = true; if (A.w && p.weapon) { p.weapon.uses--; if (p.weapon.uses <= 0) { this.fx.push({ k: 'glass', x: p.x + p.face * 40, y: -70, t: 0, ttl: 0.35 }); this.say(WP[p.weapon.k].n + ' ROTA', '#a8a29e', 0.8); sfx(1400, 'square', 0.06, 0.04); p.weapon = null; } } }
     },
-    hurt(e, dmg, dir, release) {
+    hurt(e, dmg, dir, release, fin) {
+      if (e.type === 'boss') dmg = Math.min(dmg, 1.6);   // las armas no despachan al jefe de tres golpes
       e.hp -= dmg; e.st = 'hit'; e.t = 0; e.kb = dir * (release ? 220 : 120); e.atkT = 0; if (e === this.p.grab) this.p.grab = null;
       this.p.meter = Math.min(100, this.p.meter + 8); this.combo++; this.comboT = 1.4; this.score += 50 * Math.min(5, this.combo);
       this.fx.push({ k: 'hit', x: e.x - dir * 6, y: -78 + rnd(-10, 14), t: 0, ttl: 0.22 }); sfx(130 + Math.random() * 40, 'sawtooth', 0.08, 0.06, 60);
-      if (e.hp <= 0) { e.st = 'ko'; e.t = 0; this.ko++; this.killed++; this.score += e.type === 'boss' ? 5000 : 200; if (e.type === 'boss') { this.say('¡EL TENIENTE, AL SUELO!', '#fbbf24', 2.4); sfx(90, 'sawtooth', 0.6, 0.08, 40); } }
+      this.freeze = Math.max(this.freeze, fin ? 0.1 : dmg >= 1.5 ? 0.065 : 0.045); this.shake = Math.max(this.shake, fin ? 5 : 2.2); this.fx.push({ k: 'ring', x: e.x, y: -78, t: 0, ttl: 0.25 });
+      if (fin) sfx(70, 'sine', 0.18, 0.09, 40);
+      if (fin && e.hp > 0 && e.type !== 'boss') { e.st = 'down'; e.t = 0; e.kb = dir * 280; }
+      if (e.hp <= 0) { e.st = 'ko'; e.t = 0; this.ko++; this.killed++; this.score += e.type === 'boss' ? 5000 : 200; if (e.type === 'brute' && Math.random() < 0.35) this.items.push({ k: 'bat', x: e.x }); if (e.type === 'boss') { this.slowT = 1; this.shake = 10; this.say('¡EL TENIENTE, AL SUELO!', '#fbbf24', 2.4); sfx(90, 'sawtooth', 0.6, 0.08, 40); } }
     },
     pDamage(dmg, dir) {
       const p = this.p; if (p.inv > 0 || p.st === 'ko') return;
       p.hp -= dmg; p.grab = null; p.atk = null; p.st = 'hit'; p.t = 0; p.kb = dir * 150; p.inv = 0.7; p.y = 0; p.vy = 0; this.combo = 0;
-      this.fx.push({ k: 'hit', x: p.x, y: -80, t: 0, ttl: 0.22 }); sfx(110, 'sawtooth', 0.1, 0.07, 50);
+      this.fx.push({ k: 'hit', x: p.x, y: -80, t: 0, ttl: 0.22 }); sfx(110, 'sawtooth', 0.1, 0.07, 50); this.freeze = Math.max(this.freeze, 0.08); this.shake = Math.max(this.shake, 6);
       if (p.hp <= 0) this.pDie();
     },
     pDie() { const p = this.p; p.hp = 0; p.st = 'ko'; p.t = 0; p.grab = null; this.say('K.O.', '#f87171', 2.4); },
@@ -256,6 +277,7 @@
       for (const e of this.en) {
         e.t += dt;
         if (e.st === 'ko') { e.x += (e.kb || 0) * dt; e.kb = (e.kb || 0) * 0.9; continue; }
+        if (e.st === 'down') { e.x += e.kb * dt; e.kb *= 0.9; if (e.t > 0.85) { e.st = 'walk'; e.cd = 0.8; } continue; }
         if (e.st === 'hit') { e.x += e.kb * dt; e.kb *= 0.85; if (e.t > 0.32) { e.st = 'walk'; e.cd = Math.max(e.cd, 0.4); } continue; }
         const dx = p.x - e.x, ad = Math.abs(dx); if (e.st !== 'atk' && e.st !== 'grab') e.face = dx >= 0 ? 1 : -1;
         e.cd -= dt;
@@ -265,7 +287,9 @@
           else if (e.cd <= 0 && !p.grab && p.inv <= 0 && p.y > -30 && p.st !== 'ko' && p.st !== 'hit') { e.st = 'grab'; p.grab = e; p.mash = 0; p.atk = null; this.say('¡TE HAN AGARRADO! MACHACA', '#fde68a', 1.2); }
           else e.st = 'idle';
         } else if (e.type === 'brute' || e.type === 'boss') {
-          const boss = e.type === 'boss';
+          const boss = e.type === 'boss', rage = boss && e.hp <= 13;
+          if (rage && !e.rage) { e.rage = true; this.say('¡EL TENIENTE SE ENFADA!', '#f87171', 1.6); this.shake = Math.max(this.shake, 8); sfx(70, 'sawtooth', 0.5, 0.08, 40); }
+          const spd = e.sp * (rage ? 1.3 : 1);
           if (e.st === 'atk') {
             const A = e.atk; A.t += dt;
             if (!A.hit && A.t >= A.a0 && A.t <= A.a1) {
@@ -273,17 +297,30 @@
               const dodge = (A.h === 'high' && p.st === 'crouch') || (A.h === 'low' && p.y < -30);
               if (pd > -10 && pd < A.range && !dodge) { A.hit = true; this.pDamage(A.dmg, e.face); }
             }
-            if (A.t >= A.end) { e.st = 'idle'; e.cd = boss ? rnd(0.5, 1.1) : rnd(0.9, 1.6); }
+            if (A.mv && A.t >= A.a0 && A.t <= A.a1) e.x += e.face * A.mv * dt;
+            if (A.t >= A.end) { e.st = 'idle'; e.cd = (boss ? rnd(0.5, 1.1) : rnd(0.9, 1.6)) * (rage ? 0.6 : 1); }
             continue;
           }
           if (boss && e.st === 'guard') { if (e.t > 0.6) e.st = 'idle'; continue; }
           if (boss && p.atk && !p.atk.air && ad < 90 && Math.random() < 0.025) { e.st = 'guard'; e.t = 0; continue; }
-          const want = boss ? (e.cd <= 0 && ad < 150 ? (ad > 80 ? 'chain' : 'punch') : null) : (e.cd <= 0 && ad < 62 ? 'punch' : null);
+          const want = boss ? (e.cd <= 0 && rage && ad > 150 && ad < 360 ? 'lunge' : (e.cd <= 0 && ad < 150 ? (ad > 80 ? 'chain' : 'punch') : null)) : (e.cd <= 0 && ad < 62 ? 'punch' : null);
           if (want) {
             e.st = 'atk'; e.t = 0;
+            if (want === 'lunge') { e.atk = { k: 'chain', t: 0, a0: 0.45, a1: 0.85, end: 1.1, range: 44, dmg: 13, h: 'low', mv: 320 }; this.say('¡EMBESTIDA! ¡SALTA!', '#fca5a5', 0.8); } else
             e.atk = want === 'chain' ? { k: 'chain', t: 0, a0: 0.5, a1: 0.66, end: 0.95, range: 150, dmg: 14, h: 'high' } : { k: 'punch', t: 0, a0: boss ? 0.28 : 0.42, a1: boss ? 0.4 : 0.56, end: boss ? 0.62 : 0.85, range: boss ? 70 : 66, dmg: boss ? 11 : 12, h: Math.random() < 0.3 ? 'low' : 'high' };
             if (want === 'chain') this.say('¡CADENAZO! ¡AGÁCHATE!', '#fca5a5', 0.8);
-          } else if (ad > (boss ? 60 : 48)) { e.x += e.face * e.sp * dt; e.st = 'walk'; e.walkT += dt; }
+          } else if (ad > (boss ? 60 : 48)) { e.x += e.face * spd * dt; e.st = 'walk'; e.walkT += dt; }
+          else e.st = 'idle';
+        } else if (e.type === 'knife') {
+          if (e.st === 'atk') {
+            const A = e.atk; A.t += dt;
+            if (A.t >= A.a0 && A.t <= A.a1) { e.x += e.face * A.mv * dt; if (!A.hit && Math.abs(p.x - e.x) < 28 && p.y > -30 && p.st !== 'ko') { A.hit = true; this.pDamage(A.dmg, e.face); } }
+            if (A.t >= A.end) { e.st = 'idle'; e.cd = rnd(1.1, 2); }
+            continue;
+          }
+          if (e.cd <= 0 && ad > 70 && ad < 200) { e.st = 'atk'; e.t = 0; e.atk = { k: 'dash', t: 0, a0: 0.5, a1: 0.85, end: 1.05, dmg: 10, mv: 290, h: 'low' }; sfx(900, 'triangle', 0.1, 0.03, 1300); }
+          else if (ad > 120) { e.x += e.face * e.sp * dt; e.st = 'walk'; e.walkT += dt; }
+          else if (ad < 70) { e.x -= e.face * e.sp * 0.6 * dt; e.st = 'walk'; e.walkT -= dt; }
           else e.st = 'idle';
         } else if (e.type === 'throw') {
           if (ad > 230 || !e.in) { e.x += e.face * e.sp * dt; e.st = 'walk'; e.walkT += dt; }
@@ -308,7 +345,7 @@
             if (!dodge && p.inv <= 0) { b.dead = true; this.pDamage(8, Math.sign(b.vx)); this.fx.push({ k: 'glass', x: b.x, y: b.y, t: 0, ttl: 0.35 }); sfx(1400, 'square', 0.05, 0.03); }
           }
         } else {
-          for (const e of this.en) if (e.hp > 0 && e.st !== 'ko' && Math.abs(e.x - b.x) < 24) { b.dead = true; this.hurt(e, 2 * this.pst.dmg, Math.sign(b.vx)); this.fx.push({ k: 'glass', x: b.x, y: b.y, t: 0, ttl: 0.35 }); break; }
+          for (const e of this.en) if (e.hp > 0 && e.st !== 'ko' && e.st !== 'down' && Math.abs(e.x - b.x) < 24) { b.dead = true; this.hurt(e, 2 * this.pst.dmg, Math.sign(b.vx)); this.fx.push({ k: 'glass', x: b.x, y: b.y, t: 0, ttl: 0.35 }); break; }
         }
         if (b.x < this.cam - 60 || b.x > this.cam + LW + 60) b.dead = true;
       }
@@ -324,7 +361,7 @@
       if (st === 'crouch') return [5, 0];
       if (st === 'jump') return [6, o.vy < -150 ? 0 : (o.vy < 150 ? 1 : 2)];
       if (st === 'hit') return [7, o.t < 0.15 ? 0 : 1];
-      if (st === 'ko') return [8, Math.min(2, (o.t / 0.18) | 0)];
+      if (st === 'ko' || st === 'down') return [8, Math.min(2, (o.t / 0.18) | 0)];
       if (st === 'guard') return [4, 0];
       if (st === 'grabbed') return [7, ((performance.now() / 120) | 0) % 2];
       if (st === 'grab') return [4, 1];
@@ -418,6 +455,16 @@
       else if (o.k === 'sofa') this.propImg(g, 'assets/interior09/furniture/sofa.webp', o.x, GY - 14, 62, 1);
       else if (o.k === 'mesa') { this.propImg(g, 'assets/interior09/furniture/mesa.webp', o.x, GY - 14, 72, 1); this.propImg(g, 'assets/interior10/props/radiocasete.webp', o.x, GY - 66, 24, 1); }
     },
+    drawItem(g, k, x, y, rot, face, ground) {
+      if (x < -40 || x > LW + 40) return;
+      g.save(); g.translate(x, y);
+      if (ground) { const b = Math.sin(performance.now() / 260) * 3; g.fillStyle = '#fde68a'; g.beginPath(); g.moveTo(-6, -46 + b); g.lineTo(6, -46 + b); g.lineTo(0, -38 + b); g.fill(); g.rotate(k === 'bat' ? 1.35 : 0); }
+      else g.rotate(rot);
+      if (k === 'bottle') { g.fillStyle = '#166534'; g.fillRect(-4, -20, 8, 20); g.fillRect(-2, -30, 4, 10); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-2, -18, 2, 12); }
+      else if (k === 'stool') { g.fillStyle = '#92400e'; g.fillRect(-13, -26, 26, 6); g.strokeStyle = '#78350f'; g.lineWidth = 3; g.beginPath(); g.moveTo(-9, -20); g.lineTo(-12, 0); g.moveTo(9, -20); g.lineTo(12, 0); g.moveTo(0, -20); g.lineTo(0, 0); g.stroke(); }
+      else { g.fillStyle = '#a16207'; g.fillRect(-3, -40, 6, 40); g.fillStyle = '#ca8a04'; g.fillRect(-4, -40, 8, 14); }
+      g.restore();
+    },
     drawFG(g) {   // primer plano, más rápido que la cámara: farolas, columnas y barandillas en sombra
       const S = this.S, par = 1.35, step = S.kind === 'calle' ? 420 : 360;
       g.save();
@@ -439,16 +486,22 @@
     render() {
       const g = this.g, R = this.R, p = this.p, S = this.S;
       g.setTransform(R, 0, 0, R, 0, 0); g.imageSmoothingEnabled = true;
+      if (this.shake > 0) g.translate(rnd(-1, 1) * this.shake, rnd(-1, 1) * this.shake * 0.6);
       this.drawBG(g);
+      for (const it of this.items) this.drawItem(g, it.k, it.x - this.cam, GY - 4, 0, 1, true);
       // personajes ordenados (los KO detrás)
       const L = this.en.slice().sort((a, b) => (a.st === 'ko') - (b.st === 'ko')).reverse();
       for (const e of L) if (e.st === 'ko') this.drawChar(g, e.id, e, false);
       for (const e of L) if (e.st !== 'ko' && e !== p.grab) this.drawChar(g, e.id, e, false);
       this.drawChar(g, this.pid, p, true);
+      if (p.weapon && p.st !== 'ko') { const A = p.atk, ang = A && A.w ? p.face * (-1.3 + 2.5 * clamp(A.t / A.end, 0, 1)) : p.face * 0.45; this.drawItem(g, p.weapon.k, p.x - this.cam + p.face * 22, GY + p.y - 72, ang, p.face, false); }
+      for (const e of this.en) if (e.st === 'atk' && e.atk && e.atk.t < e.atk.a0 && e.hp > 0 && ((e.atk.t * 12) | 0) % 2 === 0) { const x = e.x - this.cam; g.fillStyle = '#ef4444'; g.font = 'bold 24px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('!', x, GY - 168); }
       if (p.grab) this.drawChar(g, p.grab.id, p.grab, false);
       for (const b of this.proj) { const i = im(b.img), x = b.x - this.cam, y = GY + b.y; g.save(); g.translate(x, y); g.rotate(b.rot * Math.sign(b.vx)); if (ok(i)) { const k = 18 / i.naturalHeight; g.drawImage(i, -i.naturalWidth * k / 2, -9, i.naturalWidth * k, 18); } else { g.fillStyle = '#166534'; g.fillRect(-4, -9, 8, 18); } g.restore(); }
       for (const f of this.fx) { const x = f.x - this.cam, y = GY + f.y, a = 1 - f.t / f.ttl; g.save(); g.globalAlpha = a; if (f.k === 'hit') { g.fillStyle = '#fff7cc'; g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 6 : 18 * (0.6 + f.t * 3), ang = i * Math.PI / 5; g.lineTo(x + Math.cos(ang) * r, y + Math.sin(ang) * r); } g.fill(); } else if (f.k === 'blk') { g.strokeStyle = '#93c5fd'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 14 + f.t * 40, 0, 7); g.stroke(); } else { g.fillStyle = '#86efac'; for (let i = 0; i < 6; i++) g.fillRect(x + Math.cos(i) * f.t * 60, y + Math.sin(i * 2) * f.t * 40, 3, 3); } g.restore(); }
+      for (const f of this.fx) { const x = f.x - this.cam, y = GY + f.y, k = f.t / f.ttl; if (f.k === 'ring') { g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#fff'; g.lineWidth = 3 * (1 - k) + 1; g.beginPath(); g.arc(x, y, 8 + k * 30, 0, 7); g.stroke(); g.restore(); } else if (f.k === 'dust') { g.save(); g.globalAlpha = 0.5 * (1 - k); g.fillStyle = '#d6d3d1'; for (let i = -1; i <= 1; i += 2) { g.beginPath(); g.arc(x + i * (8 + k * 26), y - 4 - k * 6, 5 + k * 7, 0, 7); g.fill(); } g.restore(); } }
       this.drawFG(g);
+      g.setTransform(R, 0, 0, R, 0, 0);
       this.hud(g);
       if (this.fade > 0) { g.fillStyle = `rgba(0,0,0,${clamp(1 - Math.abs(this.fade - 0.5) * 2, 0, 1)})`; g.fillRect(0, 0, LW, LH); }
     },
@@ -465,6 +518,7 @@
       g.fillText(S.boss ? 'ACABA CON EL TENIENTE' : (this.killed >= S.quota ? '➡ ADELANTE' : `ZETAS ${this.killed}/${S.quota}`), LW / 2, 28);
       g.textAlign = 'right'; g.font = 'bold 16px "Share Tech Mono",monospace'; g.fillStyle = this.time < 30 ? '#f87171' : '#fde68a'; g.fillText(`⏱ ${Math.ceil(this.time)}`, LW - 76, 15);
       g.fillStyle = '#e7e5e4'; g.font = '14px "Share Tech Mono",monospace'; g.fillText(String(this.score).padStart(6, '0'), LW - 76, 28);
+      if (p.weapon) { g.textAlign = 'left'; g.fillStyle = '#fde68a'; g.font = 'bold 15px "Chakra Petch",sans-serif'; g.fillText(WP[p.weapon.k].n + ' ×' + p.weapon.uses, 10, 50); }
       if (this.combo > 1) { g.textAlign = 'left'; g.fillStyle = '#fbbf24'; g.font = 'bold 14px "Chakra Petch",sans-serif'; g.fillText(`${this.combo} GOLPES`, 196, 28); }
       if (!S.boss && this.killed >= S.quota && ((performance.now() / 300) | 0) % 2) { g.fillStyle = '#fde68a'; g.font = 'bold 26px "Chakra Petch",sans-serif'; g.textAlign = 'right'; g.fillText('➡', LW - 14, GY - 140); }
       if (this.boss && this.boss.hp > 0) { const b = this.boss; g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(LW / 2 - 150, LH - 26, 300, 18); g.fillStyle = '#7f1d1d'; g.fillRect(LW / 2 - 146, LH - 22, 292, 10); g.fillStyle = '#ef4444'; g.fillRect(LW / 2 - 146, LH - 22, 292 * clamp(b.hp / ETYPE.boss.hp, 0, 1), 10); g.fillStyle = '#fff'; g.font = 'bold 13px "Chakra Petch",sans-serif'; g.textAlign = 'center'; g.fillText('EL TENIENTE DE LOS ZETAS', LW / 2, LH - 29); }

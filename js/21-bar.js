@@ -34,6 +34,8 @@
     pay(n) { const P = Game.player; if (P.pelas < n) { showToast(`Te faltan ${n - P.pelas} PTA`); return false; } P.pelas -= n; try { AudioEngine.playCash(); } catch (e) { } Game.updateHud(); return true; },
     heal(n) { const P = Game.player; P.hp = Math.min(P.maxHp, P.hp + n); },
     allies() { const out = []; if (typeof Banda === 'undefined') return out; for (const id in Banda.DEF) { const c = Banda.m[id]; if (c && !(c.down > 0)) out.push(id); } return out; },
+    shake(n) { this.shk = Math.max(this.shk || 0, n); },
+    shakeTick(dt) { if (!(this.shk > 0)) return; this.shk = Math.max(0, this.shk - dt * 30); const c = Game.canvas; if (c) c.style.translate = this.shk > 0.15 ? `${(rnd(-1, 1) * this.shk).toFixed(1)}px ${(rnd(-1, 1) * this.shk * 0.6).toFixed(1)}px` : ''; },
     thud() { try { AudioEngine.playOneShot(rnd(90, 150), 'square', 0.07, 0.03, 60); } catch (e) { } },
 
     // ---------- ciclo de vida ----------
@@ -47,7 +49,7 @@
     },
     stop() {
       this.on = false; this.brawl = null; this.ev = null; this.crowd = []; this.fx = []; this.mem = {};
-      try { Game.canvas.style.filter = ''; Game.canvas.style.transform = ''; } catch (e) { }
+      try { Game.canvas.style.filter = ''; Game.canvas.style.transform = ''; Game.canvas.style.translate = ''; } catch (e) { }
     },
     mk() {
       return { kind: 'cl', x: 280, y: 296, angle: -Math.PI / 2, walkPhase: 0, role: pick(['civil', 'quinqui', 'civil', 'quinqui']), al: rnd(0, 35), tx: 280, ty: 280, wait: 2, st: 'walk', spot: '', sp: rnd(34, 46), down: 0, fhp: 0, ph: rnd(0, 6), name: pick(NOMBRES), mv: false };
@@ -90,7 +92,7 @@
         if (!Interior.solid(nx, p.y, 9)) p.x = nx; if (!Interior.solid(p.x, ny, 9)) p.y = ny;
       }
       if (this.alc >= 100) { this.passOut(); return; }
-      this.screenFx();
+      this.screenFx(); this.shakeTick(dt);
       // fx
       this.fx = this.fx.filter(f => (f.t += dt) < f.ttl);
       // miembros de la banda
@@ -144,14 +146,24 @@
     },
     brawlTick(dt) {
       const B = this.brawl, G = Game, P = G.player, p = Interior.P, a = B.a, b = B.b; B.t += dt;
+      if (B.frz > 0) { B.frz -= dt; return; }   // parada de imagen al impactar
       // los luchadores se acercan
       if (b) { if (Math.hypot(a.x - b.x, a.y - b.y) > 22) { this.moveTo(a, b.x, b.y, dt, 55); this.moveTo(b, a.x, a.y, dt, 55); } else { a.mv = b.mv = false; a.angle = Math.atan2(b.y - a.y, b.x - a.x); b.angle = a.angle + Math.PI; } }
-      if (B.solo) { if (Math.hypot(a.x - p.x, a.y - p.y) > 24) this.moveTo(a, p.x, p.y, dt, 58); else { a.mv = false; a.angle = Math.atan2(p.y - a.y, p.x - a.x); } }
+      if (B.solo) { if (B.wind > 0 || B.stun > 0) a.mv = false; else if (Math.hypot(a.x - p.x, a.y - p.y) > 24) this.moveTo(a, p.x, p.y, dt, 58); else { a.mv = false; a.angle = Math.atan2(p.y - a.y, p.x - a.x); } }
       B.hit -= dt;
       if (B.hit <= 0 && !B.solo && b) { B.hit = rnd(0.45, 0.8); const v = Math.random() < 0.5 ? a : b, w = v === a ? b : a; w.fhp -= rnd(2, 4.2); this.say((a.x + b.x) / 2 + rnd(-8, 8), (a.y + b.y) / 2 - 30, pick(['¡PAM!', '¡ZAS!', '💢', '¡TOMA!']), '#fde68a', 0.8); this.thud(); }
       if (B.pIn) {
         const tgt = a; B.hurt -= dt;
-        if (B.hurt <= 0 && Math.hypot(tgt.x - p.x, tgt.y - p.y) < 32) { B.hurt = rnd(0.9, 1.3); const d = rnd(3, 6) * (this.alc >= 40 && this.alc < 65 ? 0.7 : 1); P.hp -= d; this.say(p.x, p.y - 40, '-' + Math.round(d), '#f87171', 0.8); this.thud(); G.updateHud(); }
+        B.stun = Math.max(0, (B.stun || 0) - dt); const dist = Math.hypot(tgt.x - p.x, tgt.y - p.y);
+        if (!B.items) { B.items = []; for (let i = 0; i < 2; i++) for (let t = 0; t < 12; t++) { const x = p.x + rnd(-80, 80), y = p.y + rnd(-45, 45); if (!Interior.solid(x, y, 8) && x > 30 && x < W - 30 && y > 100 && y < H - 30) { B.items.push({ k: i ? 'taburete' : 'botella', x, y }); break; } } }
+        if (!B.w) for (let i = 0; i < B.items.length; i++) { const it = B.items[i]; if (Math.hypot(it.x - p.x, it.y - p.y) < 18) { B.w = { k: it.k }; B.items.splice(i, 1); this.say(p.x, p.y - 42, it.k === 'botella' ? '🍾 ¡BOTELLA!' : '🪑 ¡TABURETE!', '#fde68a', 1); this.thud(); break; } }
+        if (B.wind > 0) {   // el rival arma el golpe: si te apartas, falla y se queda vendido
+          B.wind -= dt;
+          if (B.wind <= 0) {
+            if ((B.stun || 0) <= 0 && dist < 40) { B.hurt = rnd(0.9, 1.3); const d = rnd(3, 6) * (this.alc >= 40 && this.alc < 65 ? 0.7 : 1); P.hp -= d; this.say(p.x, p.y - 40, '-' + Math.round(d), '#f87171', 0.8); this.thud(); this.shake(4); B.frz = 0.06; G.updateHud(); }
+            else { this.say(tgt.x, tgt.y - 36, '¡FALLÓ!', '#86efac', 0.8); B.hurt = rnd(0.7, 1); B.stun = 0.7; }
+          }
+        } else if (B.hurt <= 0 && (B.stun || 0) <= 0 && dist < 44) { B.wind = 0.45; this.say(tgt.x, tgt.y - 42, '❗', '#ef4444', 0.55); try { AudioEngine.playOneShot(700, 'triangle', 0.08, 0.03, 1000); } catch (e) { } }
         const al = this.allies().length; if (al) { B.ally += dt; if (B.ally > 0.5) { B.ally = 0; tgt.fhp -= 2.2 * al; this.say(tgt.x + rnd(-10, 10), tgt.y - 34, pick(['¡PAM!', '¡ZAS!']), '#86efac', 0.7); } }
         if (P.hp <= 18) { this.knockout(); return; }
       }
@@ -164,8 +176,15 @@
       const tgt = B.a; p.angle = Math.atan2(tgt.y - p.y, tgt.x - p.x);
       if (Math.hypot(tgt.x - p.x, tgt.y - p.y) > 40) { this.say(p.x, p.y - 36, 'acércate', '#a8a29e', 0.7); return; }
       if (this.alc >= 65 && Math.random() < 0.4) { this.say(p.x, p.y - 36, '¡ups!', '#fbbf24', 0.8); return; }
-      const d = rnd(7, 11) * (this.alc >= 40 && this.alc < 65 ? 1.3 : 1); tgt.fhp -= d; this.say(tgt.x, tgt.y - 34, pick(['¡PUM!', '¡ZAS!', '¡TOMA!']), '#fde68a', 0.7); this.thud();
-      tgt.x += Math.cos(p.angle) * 3; tgt.y += Math.sin(p.angle) * 3; if (Interior.solid(tgt.x, tgt.y, 6)) { tgt.x -= Math.cos(p.angle) * 3; tgt.y -= Math.sin(p.angle) * 3; }
+      let d = rnd(7, 11) * (this.alc >= 40 && this.alc < 65 ? 1.3 : 1);
+      B.pc = (Interior.t - (B.pLast || -9) < 0.9) ? (B.pc || 0) + 1 : 1; B.pLast = Interior.t;
+      let txt = pick(['¡PUM!', '¡ZAS!', '¡TOMA!']), kb = 3, fin = false;
+      if ((B.stun || 0) > 0) { d *= 1.3; txt = '¡CONTRAGOLPE!'; }
+      if (B.w) { d *= B.w.k === 'taburete' ? 2.6 : 2; txt = B.w.k === 'taburete' ? '¡TABURETAZO!' : '¡BOTELLAZO!'; fin = true; this.say(tgt.x, tgt.y - 52, '💥', '#fde68a', 0.5); B.w = null; }
+      else if (B.pc >= 3) { d *= 1.8; txt = '¡COMBO!'; fin = true; B.pc = 0; }
+      tgt.fhp -= d; this.say(tgt.x, tgt.y - 34, txt, fin ? '#fbbf24' : '#fde68a', fin ? 0.9 : 0.7); this.thud();
+      B.frz = fin ? 0.1 : 0.04; this.shake(fin ? 5 : 2); if (fin) { kb = 12; B.stun = 0.9; B.wind = 0; try { AudioEngine.playOneShot(70, 'sine', 0.18, 0.08, 40); } catch (e) { } }
+      tgt.x += Math.cos(p.angle) * kb; tgt.y += Math.sin(p.angle) * kb; if (Interior.solid(tgt.x, tgt.y, 6)) { tgt.x -= Math.cos(p.angle) * kb; tgt.y -= Math.sin(p.angle) * kb; }
     },
     endBrawl(loser) {
       const B = this.brawl, P = Game.player, G = Game; this.brawl = null;
@@ -444,6 +463,8 @@
     },
     drawFx(ctx) {
       this.drawTablon(ctx);
+      const B = this.brawl; if (B && B.items) { ctx.save(); ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; B.items.forEach(it => { const bob = Math.sin(this.t * 4 + it.x) * 1.5; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(it.x, it.y + 4, 8, 3, 0, 0, 7); ctx.fill(); ctx.fillText(it.k === 'botella' ? '🍾' : '🪑', it.x, it.y + bob); }); ctx.restore(); }
+      if (B && B.w) { const q = Interior.P; ctx.save(); ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(B.w.k === 'botella' ? '🍾' : '🪑', q.x + 12, q.y - 18); ctx.restore(); }
       ctx.save(); ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
       this.fx.forEach(f => { const k = f.t / f.ttl, y = f.y - f.up * k, w = ctx.measureText(f.txt).width + 10; ctx.globalAlpha = 1 - Math.pow(k, 3); ctx.fillStyle = 'rgba(12,10,9,.82)'; ctx.fillRect(f.x - w / 2, y - 11, w, 15); ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x, y); });
       ctx.restore();

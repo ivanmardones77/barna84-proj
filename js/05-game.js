@@ -2233,10 +2233,10 @@
         if (this.player.calenton > 0) {
           const px = this.player.inVehicle ? this.player.inVehicle.x : this.player.x;
           const py = this.player.inVehicle ? this.player.inVehicle.y : this.player.y;
-          const copNear = this.vehicles.some(v => v.isPoliceAI && Math.hypot(v.x - px, v.y - py) < 520);
+          const copNear = this.vehicles.some(v => v.isPoliceAI && Math.hypot(v.x - px, v.y - py) < (window.Dif ? Dif.copR() : 520));
           if (!copNear) {
             const decayMult = char.id === 'paco' ? 2.0 : (0.7 + char.stats.chuleria * 0.08);
-            this.player.calenton = Math.max(0, this.player.calenton - dt * 0.085 * decayMult);
+            this.player.calenton = Math.max(0, this.player.calenton - dt * 0.085 * decayMult * (window.Dif ? Dif.decay() : 1));
           }
         }
 
@@ -2595,7 +2595,7 @@
             if (v.backoff > 0) v.backoff -= dt;
 
             // pierde el rastro
-            if (toP > 800 || px < -80) { v.lostT = (v.lostT || 0) + dt; if (v.lostT > 8) { v.gone = true; continue; } } else v.lostT = 0;
+            if (toP > (window.Dif ? Dif.lostD() : 800) || px < -80) { v.lostT = (v.lostT || 0) + dt; if (v.lostT > (window.Dif ? Dif.lostT() : 8)) { v.gone = true; continue; } } else v.lostT = 0;
 
             if (zone.id === 'friendly' && Math.random() < dt * 0.35 && toP < 460) {
               this.neighborBarricades.push({ x: v.x + Math.cos(v.angle) * 60, y: v.y + Math.sin(v.angle) * 60, life: 9.0 });
@@ -2651,7 +2651,7 @@
             v.angle += Math.max(-turnRate * dt, Math.min(turnRate * dt, angleDiff));
 
             const lvl = Math.min(5, Math.ceil(this.player.calenton));
-            let target = Math.min(spec.maxSpeed * 0.85, 140 + lvl * 20) * slowMult;
+            let target = Math.min(spec.maxSpeed * 0.85, 140 + lvl * 20) * slowMult * (window.Dif ? Dif.copSpeed() : 1);
             if (Math.abs(angleDiff) > 0.8) target *= 0.55;
             if (centerBlocked) target *= 0.45;
             if (carAhead) target *= 0.35;
@@ -2766,7 +2766,7 @@
               if ((v.hitCd || 0) <= 0) {
                 const rel = Math.min(1.6, 0.4 + Math.hypot(pv.vx, pv.vy) / 220);
                 v.hp -= (isAvia ? 32 : 10) * rel;
-                if (v.isPoliceAI) { v.hitCd = 0.9; v.backoff = 0.8; pv.hp -= 2.5 * rel; }
+                if (v.isPoliceAI) { v.hitCd = 0.9; v.backoff = 0.8; pv.hp -= 2.5 * rel * (window.Dif ? Dif.dmg() : 1); }
                 else { v.hitCd = 0.45; pv.hp -= (isAvia ? 2 : 6) * rel; }
                 this.spawnSparks((pv.x + v.x) / 2, (pv.y + v.y) / 2, 4, pushAng, 1.2);
                 AudioEngine.playMelee();
@@ -2874,7 +2874,7 @@
                 p.shootCd = p.role === 'police' ? 1.05 : 1.25;
                 this.bullets.push({
                   x: p.x, y: p.y, vx: Math.cos(ang) * 430, vy: Math.sin(ang) * 430,
-                  life: 0.65, fromPlayer: false, damage: p.role === 'rival_lt' ? 16 : 12
+                  life: 0.65, fromPlayer: false, damage: p.role === 'rival_lt' ? 16 : 12 * (p.role === 'police' && window.Dif ? Dif.dmg() : 1)
                 });
               }
               return;

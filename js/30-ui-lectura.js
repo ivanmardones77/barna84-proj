@@ -52,6 +52,7 @@
         else { t = 'HISTORIA'; b = ''; }
       } catch (e) { }
       let h = this.row('📖', t, b, st);
+      try { if (window.Dif) h += `<div class="mono" style="margin:-2px 0 8px;font-size:12px;color:#a8a29e">🚔 Mano dura de la policía: <b style="color:#fbbf24">${Dif.label()}</b> · sube con tu nivel, tu fama y la historia.</div>`; } catch (e) { }
       try {
         const F = (window.Historia && Historia.flags) || {}, dec = [];
         if (F.reparto === 'pension') dec.push('pagaste el plazo de la pensión'); else if (F.reparto === 'banda') dec.push('repartiste con el barrio');

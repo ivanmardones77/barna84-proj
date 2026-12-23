@@ -55,7 +55,7 @@
       requestAnimationFrame(t => this.loop(t)); return true;
     },
     finish(win) {
-      if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave();
+      if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave(); for (const k in IMG) delete IMG[k];
       const P = Game.player; P.hp = clamp(Math.round(this.p.hp / this.p.hpMax * P.maxHp), win ? 25 : 15, P.maxHp);
       try { if (this.cfg.onEnd) this.cfg.onEnd(win, { score: this.score, ko: this.ko, time: Math.round(this.time) }); } catch (e) { console.error(e); }
       try { Game.updateHud(); } catch (e) { }

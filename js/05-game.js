@@ -7,9 +7,6 @@
       timeOfDay: 'DAY',
       darkness: 0,
       clock: 0,
-      weather: 'CLEAR',
-      rainAmt: 0,
-      weatherTimer: 90,
       damageFlash: 0,
       crashCd: 0,
       saveTimer: 0,
@@ -140,7 +137,7 @@
           DAY: '☀️ DÍA SOLEADO EN BARCELONA',
           SUNSET: '🌅 ATARDECER DORADO EN EL EXTRARRADIO',
           NIGHT: '🌙 NOCHE EN BARNA (FAROS Y NEONES)',
-          AUTO: '⏱ CICLO DÍA/NOCHE Y LLUVIA AUTOMÁTICOS'
+          AUTO: '⏱ CICLO DÍA/NOCHE AUTOMÁTICO'
         };
         showToast(labels[this.timeOfDay]);
       },
@@ -536,16 +533,6 @@
         this.damageFlash = Math.max(this.damageFlash, power * 0.3);
       },
 
-      setWeather(w, quiet) {
-        this.weather = w;
-        AudioEngine.setRain(w === 'RAIN');
-        const btn = document.getElementById('btnWeather');
-        if (btn) btn.textContent = w === 'RAIN' ? '🌧 ON' : '🌧 OFF';
-        if (!quiet) showToast(w === 'RAIN' ? '🌧 Empieza a llover: menos agarre y más oscuridad' : '⛅ Escampa');
-      },
-
-      toggleWeather() { this.setWeather(this.weather === 'RAIN' ? 'CLEAR' : 'RAIN'); },
-
       updateEnvironment(dt) {
         let target = 0;
         if (this.timeOfDay === 'SUNSET') target = 0.5;
@@ -557,14 +544,8 @@
           else if (ph < 0.75) target = 1;
           else if (ph < 0.90) target = 1 - (ph - 0.75) / 0.15;
           else target = 0;
-          this.weatherTimer -= dt;
-          if (this.weatherTimer <= 0) {
-            this.weatherTimer = 90 + Math.random() * 120;
-            if (Math.random() < 0.45) this.setWeather(this.weather === 'RAIN' ? 'CLEAR' : 'RAIN');
-          }
         }
         this.darkness += (target - this.darkness) * Math.min(1, dt * (this.timeOfDay === 'AUTO' ? 20 : 2.5));
-        this.rainAmt += ((this.weather === 'RAIN' ? 1 : 0) - this.rainAmt) * Math.min(1, dt * 0.8);
         if (this.damageFlash > 0) this.damageFlash = Math.max(0, this.damageFlash - dt * 1.4);
         if (this.crashCd > 0) this.crashCd -= dt;
       },
@@ -579,7 +560,7 @@
             campaignStep: this.campaignStep, hasPharmacyStash: this.hasPharmacyStash, hasBankLootM4: this.hasBankLootM4,
             corners: this.turfCorners.filter(c => c.conquered).map(c => c.id),
             stats: PROTAGONISTS.map(c => ({ id: c.id, stats: c.stats, maxHp: c.maxHp })),
-            timeOfDay: this.timeOfDay, weather: this.weather, clock: this.clock
+            timeOfDay: this.timeOfDay, clock: this.clock
           };
           localStorage.setItem(SAVE_KEY, JSON.stringify(data));
           if (!silent) showToast('💾 Partida guardada');
@@ -623,29 +604,12 @@
           });
           if (d.timeOfDay) { this.timeOfDay = d.timeOfDay; this.syncTimeButton(); }
           this.clock = d.clock || 0;
-          if (d.weather) this.setWeather(d.weather, true);
           this.updateHud();
           return true;
         } catch (e) { return false; }
       },
 
       renderOverlays(ctx, w, h) {
-        // Lluvia
-        if (this.rainAmt > 0.03) {
-          ctx.save();
-          ctx.strokeStyle = `rgba(190, 210, 240, ${0.38 * this.rainAmt})`;
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          const n = Math.round(170 * this.rainAmt);
-          for (let i = 0; i < n; i++) {
-            const sx = (i * 131.7) % w;
-            const sy = ((i * 57.3) + this.tick * (820 + (i % 5) * 70)) % (h + 40) - 20;
-            ctx.moveTo(sx, sy); ctx.lineTo(sx - 5, sy + 17);
-          }
-          ctx.stroke();
-          ctx.restore();
-        }
-
         const px = this.player.inVehicle ? this.player.inVehicle.x : this.player.x;
         const py = this.player.inVehicle ? this.player.inVehicle.y : this.player.y;
 
@@ -2059,32 +2023,9 @@
         this.updateTraffic(dt, px, py);
       },
 
-      buildPuddles() {
-        this.puddles = [];
-        let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-        this.roadTileCols.forEach(c => { for (let i = 0; i < 10; i++) this.puddles.push({ x: c * TILE_SIZE + 16 + rnd() * (TILE_SIZE - 32), y: rnd() * WORLD_H, rx: 12 + rnd() * 16, ry: 6 + rnd() * 7 }); });
-        this.roadTileRows.forEach(r => { for (let i = 0; i < 10; i++) this.puddles.push({ x: rnd() * WORLD_SIZE, y: r * TILE_SIZE + 16 + rnd() * (TILE_SIZE - 32), rx: 12 + rnd() * 16, ry: 6 + rnd() * 7 }); });
-      },
-
-      renderPuddles(ctx) {
-        if (this.rainAmt < 0.12) return;
-        if (!this.puddles) this.buildPuddles();
-        const a = Math.min(1, this.rainAmt * 1.4);
-        this.puddles.forEach(p => {
-          if (Math.abs(p.x - this.camera.x) > 900 || Math.abs(p.y - this.camera.y) > 650) return;
-          ctx.fillStyle = `rgba(18, 30, 52, ${a * 0.5})`;
-          ctx.beginPath(); ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = `rgba(150, 180, 220, ${a * 0.16})`;
-          ctx.beginPath(); ctx.ellipse(p.x - p.rx * 0.2, p.y - p.ry * 0.25, p.rx * 0.6, p.ry * 0.4, 0, 0, Math.PI * 2); ctx.fill();
-          const rp = ((this.tick * 0.9 + p.x * 0.013) % 1);
-          ctx.strokeStyle = `rgba(200, 220, 255, ${a * 0.35 * (1 - rp)})`; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.ellipse(p.x, p.y, p.rx * rp, p.ry * rp, 0, 0, Math.PI * 2); ctx.stroke();
-        });
-      },
-
       renderColorFx(w, h, sx, sy) {
         const ctx = this.ctx, z = this.camera.zoom, cam = this.camera;
-        const eff = Math.min(1, this.darkness + this.rainAmt * 0.28);
+        const eff = this.darkness;
         const inView = (x, y, m = 300) => Math.abs(x - cam.x) < w / 2 / z + m && Math.abs(y - cam.y) < h / 2 / z + m;
         const glow = (x, y, r, rgb, a) => {
           const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -2113,13 +2054,6 @@
           this.buildings.forEach(b => {
             if (!inView(b.x + b.w / 2, b.y + b.h / 2, 400)) return;
             glow(b.x + b.w / 2, b.y + b.h - 6, Math.max(b.w * 0.6, 130), hex2rgb(b.neonColor), 0.1 + 0.26 * eff);
-          });
-        }
-        if (this.rainAmt > 0.2 && eff > 0.15) {
-          this.streetlights.forEach(sl => {
-            if (!inView(sl.x, sl.y)) return;
-            ctx.save(); ctx.translate(sl.x, sl.y + 26); ctx.scale(1, 2.3);
-            glow(0, 0, 38, '255,170,80', 0.34 * this.rainAmt * eff); ctx.restore();
           });
         }
         (this.flashLights || []).forEach(f => glow(f.x, f.y, f.r, f.color, 0.75 * f.life / f.max));
@@ -3011,7 +2945,6 @@
 
         if (!City25.ownMarkings()) this.renderRoadMarkings(ctx);
         this.renderStations(ctx);
-        this.renderPuddles(ctx);
         // Persistent Skid & Scorch Marks
         this.skidMarks.forEach(s => {
           if (s.isScorch) {
@@ -3359,7 +3292,7 @@
       },
 
       renderDynamicLighting(w, h, shakeX, shakeY) {
-        const eff = Math.min(1, this.darkness + this.rainAmt * 0.28);
+        const eff = this.darkness;
         if (eff < 0.02) return;
         const lctx = this.lightCtx;
         lctx.globalCompositeOperation = 'source-over';

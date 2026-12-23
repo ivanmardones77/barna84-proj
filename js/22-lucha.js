@@ -58,7 +58,7 @@
     hasSheet(row) { const id = this.NPC_SIDE[row]; return !!(id && this.sideImg(id)); },
     sideImg(id) {
       const src = this.TEST[id] && this.pruebas ? `assets/lucha/pruebas/${id}_side.webp` : `assets/lucha/${id}_side.webp`;
-      let im = this.side[src]; if (im === undefined) { im = this.side[src] = new Image(); im.onerror = () => { this.side[src] = null; }; im.src = src; } return im && im.complete && im.naturalWidth ? im : null;
+      let im = this.side[src]; if (im === undefined) { im = this.side[src] = CharArt.load(src); im.onerror = () => { this.side[src] = null; }; } return im && im.complete && im.naturalWidth ? im : null;
     },
     get(def) {
       if (def._art) return def._art;
@@ -123,6 +123,7 @@
       this.say(this.round === 3 ? 'ASALTO FINAL' : 'ASALTO ' + this.round, '#fbbf24', 1.2);
     },
     finish(win) {
+      Art.side = {}; Art.fondos = {}; Art.w9 = {};      // soltar las hojas (10 MB cada una en memoria)
       const cb = this.cfg.onEnd, info = { stats: this.stats, rounds: [this.P.wins, this.E.wins], boss: !!(this.cfg.rival && this.cfg.rival.boss) };
       this.on = false; if (this.el) this.el.style.display = 'none'; Rot.leave();
       try { if (cb) cb(win, info); } catch (e) { console.error(e); }

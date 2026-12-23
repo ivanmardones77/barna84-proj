@@ -10,7 +10,6 @@
       volume: 1.0,
       master: null,
       vibrate: true,
-      rainSrc: null,
       ambSrc: null,
 
       startAmbience() {
@@ -71,14 +70,12 @@
           btn.textContent = '🔊';
           if (Game.player.inVehicle) this.startRadio();
           showToast('Sonido activado');
-          if (Game.weather === 'RAIN') this.setRain(true);
         } else {
           btn.textContent = '🔇';
           Conduccion.calla();
           this.stopSiren();
           this.stopRadio();
           this.stopAmbience();
-          this.setRain(false);
         }
       },
 
@@ -124,29 +121,6 @@
       setVolume(v) {
         this.volume = Math.max(0, Math.min(1, v));
         if (this.master && this.ctx) this.master.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
-      },
-
-      setRain(on) {
-        if (!on || !this.enabled) {
-          if (this.rainSrc) { try { this.rainSrc.stop(); } catch (e) {} this.rainSrc = null; }
-          return;
-        }
-        if (this.rainSrc) return;
-        try {
-          this.init();
-          const len = this.ctx.sampleRate * 2;
-          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const d = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-          const src = this.ctx.createBufferSource();
-          src.buffer = buf; src.loop = true;
-          const f = this.ctx.createBiquadFilter();
-          f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.55;
-          const g = this.ctx.createGain(); g.gain.value = 0.055;
-          src.connect(f); f.connect(g); g.connect(this.master);
-          src.start();
-          this.rainSrc = src;
-        } catch (e) {}
       },
 
       playCrash(power = 0.5) {

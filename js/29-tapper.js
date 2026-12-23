@@ -39,7 +39,7 @@
       this.p.lane = 1; this.p.x = TAP;
     },
     finish(win) {
-      if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave();
+      if (!this.on) return; this.on = false; this.el.style.display = 'none'; if (window.LuchaRot) LuchaRot.leave(); for (const k in IMG) delete IMG[k];
       try { if (this.cfg.onEnd) this.cfg.onEnd(win, { score: this.score, tips: this.tips, level: this.level, combo: this.bestCombo }); } catch (e) { console.error(e); }
       try { Game.updateHud(); } catch (e) { }
     },

@@ -60,7 +60,7 @@
       this.say('¡PISA A FONDO!', '#4ade80', 1.4);
     },
     finish(win) {
-      if (!this.on) return; this.on = false; this.el.style.display = 'none';
+      if (!this.on) return; this.on = false; this.el.style.display = 'none'; for (const k in IMG) delete IMG[k];
       try { AudioEngine.updateSiren && AudioEngine.updateSiren(false); } catch (e) { }
       try { if (this.cfg.onEnd) this.cfg.onEnd(win, { loot: win ? (this.loot || 0) : 0, style: this.style || 0, dist: Math.round(this.dist || 0), hp: Math.round(this.hp || 0), nm: this.nm || 0, pinched: this.pinched || 0, slip: Math.round(this.slipT || 0) }); } catch (e) { console.error(e); }
       try { Game.updateHud(); } catch (e) { }

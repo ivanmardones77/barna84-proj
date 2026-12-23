@@ -55,7 +55,6 @@
     deltas() { const S = Game.stats || {}, out = []; REACT.forEach(r => { const d = (S[r.k] || 0) - (this.last[r.k] || 0); if (d > 0) out.push([d, r]); }); Object.assign(this.last, S); return out; },
     mundo(station) {                                             // noticias según el estado del mundo
       const G = Game, P = G.player, o = [];
-      if (G.weather === 'RAIN') o.push('Llueve en Barcelona, para variar. Paraguas, prudencia y cuidado con los charcos del Paral·lel.');
       if (G.timeOfDay === 'NIGHT') o.push('A estas horas solo circulan taxis, camareros y gente con prisas. Y alguno con malas pulgas.');
       if (P.calenton >= 3) o.push('Tensión policial en la ciudad. Se recomienda mantener la calma. Y no salir de casa, si es posible.');
       if (typeof Fama !== 'undefined' && Fama.stars() >= 3) o.push('Un nombre empieza a sonar en el hampa. Esta emisora no lo dice, por si acaso.');

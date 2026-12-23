@@ -36,12 +36,11 @@
     if (acc < 4000) return;                                           // ventanas de 4 s
     const avg = acc / n; acc = 0; n = 0;
     bad = avg > 29 ? bad + 1 : 0;
-    if (bad >= (step ? 1 : 2) && step < 3) {                                       // 8 s seguidos por debajo de ~35 fps
+    if (bad >= (step ? 1 : 2) && step < 2) {                                       // 8 s seguidos por debajo de ~35 fps
       bad = 0; step++;
       try {
         if (step === 1) { Game.suave = 'low'; if (Lux.q > 0) { Lux.q = 0; Lux.sync(); } }
-        else if (step === 2) Game.sinFiltro = true;      // sin GPU, el viñeteado y el tinte a pantalla completa son lo siguiente más caro
-        else if (Game.weather === 'RAIN') Game.setWeather('CLEAR');
+        else Game.sinFiltro = true;      // sin GPU, el viñeteado y el tinte a pantalla completa son lo siguiente más caro
       } catch (e) {}
     }
   }
@@ -94,7 +93,7 @@
     const p = (typeof Game !== 'undefined' && Game.player) ? (Game.player.inVehicle || Game.player) : { x: 0, y: 0 };
     el.textContent = (1000 / avg).toFixed(0) + ' fps  medio ' + avg.toFixed(1) + ' ms  peor ' + mx.toFixed(0) + ' ms\n' +
       'lógica ' + (nU ? tU / nU : 0).toFixed(1) + ' ms  dibujo ' + (nR ? tR / nR : 0).toFixed(1) + ' ms  luz ' + (nL ? tL / nL : 0).toFixed(1) + ' ms\n' +
-      'x ' + Math.round(p.x) + ' y ' + Math.round(p.y) + '  ' + (Game.timeOfDay || '') + ' ' + (Game.weather || '') + ' luz q' + (typeof Lux !== 'undefined' ? Lux.q : '?') + '\n' +
+      'x ' + Math.round(p.x) + ' y ' + Math.round(p.y) + '  ' + (Game.timeOfDay || '') + ' luz q' + (typeof Lux !== 'undefined' ? Lux.q : '?') + '\n' +
       'coches ' + (Game.vehicles ? Game.vehicles.length : 0) + '  peatones ' + (Game.peds ? Game.peds.length : 0);
     fr = []; tU = tR = tL = 0; nU = nR = nL = 0;
   }
@@ -113,7 +112,7 @@
     const G = window.Game;
     if (!G || !G.camera || !G._gc || !G._gcMake || (typeof Interior !== 'undefined' && Interior.on) || document.hidden) { px = null; return; }
     const coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
-    if (!G._gcCap) G._gcCap = coarse ? 14 : 18;
+    if (!G._gcCap) G._gcCap = coarse ? 14 : 40;
     const cx = G.camera.x, cy = G.camera.y;
     if (px !== null && dt > 0 && dt < 200) { vx = vx * 0.8 + (cx - px) / dt * 1000 * 0.2; vy = vy * 0.8 + (cy - py) / dt * 1000 * 0.2; }
     px = cx; py = cy;

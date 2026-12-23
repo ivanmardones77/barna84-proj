@@ -597,7 +597,7 @@
       drawShore(ctx, x0, x1, y0, y1, tick) {
         if (!this.shoreReady(ctx)) return false;
         const ax = Math.max(2592, x0), bx = Math.min(4022, x1); if (bx <= ax) return true;
-        this._shMax = Math.max(4, Math.floor(y1 / 512) - Math.floor(y0 / 512) + 2);      // siempre más que las visibles: si no, se rehornean en cada fotograma
+        this._shMax = Math.max(CargaTotal.on ? 8 : 4, Math.floor(y1 / 512) - Math.floor(y0 / 512) + 2);      // siempre más que las visibles: si no, se rehornean en cada fotograma
         for (let k = Math.max(0, Math.floor(y0 / 512)); k <= Math.min(7, Math.floor(y1 / 512)); k++) {
           const c = this.shoreBake(ctx, k), ty = Math.max(y0, k * 512), by = Math.min(y1, k * 512 + 512);
           if (by > ty) ctx.drawImage(c, ax - 2592, ty - k * 512, bx - ax, by - ty, ax, ty, bx - ax, by - ty);

@@ -115,7 +115,7 @@
       i.st = clamp(st, -1, 1); i.gas = !!(K.KeyW || K.ArrowUp || T.buttons.gas); i.fre = !!(K.KeyS || K.ArrowDown || T.buttons.brake); i.hb = (!!K.Space || T.buttons.drift) && !(S.isPolice && T.buttons.drift && !K.Space); i.ayuda = true;
       if (v.boost > 0) i.gas = i.gas || !i.fre;
       const vol = 0.85 + ch.stats.volante * 0.03, terr = G.terrainMul(v.x, v.y), tm = terr < 1 ? Math.max(terr, F.campo) : 1, e = this._e || (this._e = {});
-      e.top = vol * tm * (this.carreraMul || 1); e.grip = (1 - 0.32 * G.rainAmt) * (tm < 1 ? 0.75 : 1); e.terr = tm < 1 ? 0.8 : 1;
+      e.top = vol * tm * (this.carreraMul || 1); e.grip = tm < 1 ? 0.75 : 1; e.terr = tm < 1 ? 0.8 : 1;
       this.paso(v, i, dt, e);
       P.steerVisual += (v.st * 0.42 - P.steerVisual) * Math.min(1, dt * 14);
       const gol = this.mover(v, dt, true), sp = hyp(v.vx, v.vy);
@@ -250,7 +250,7 @@
       // atascado: marcha atrás girando al revés
       v.tAt = sp < 18 && v.atras <= 0 ? (v.tAt || 0) + dt : 0; v.atras = (v.atras || 0) - dt; if (v.tAt > 0.7) { v.tAt = 0; v.atras = 0.9; v.nAt = (v.nAt || 0) + 1; }
       if (v.atras > 0) { i.gas = false; i.fre = true; i.hb = false; i.st = -i.st || 0.6; v.tRev = 1; } else if (sp > 90) v.nAt = 0;
-      this.paso(v, i, dt, { top: o.top || 1, grip: 1 - 0.25 * G.rainAmt, terr: 1 });
+      this.paso(v, i, dt, { top: o.top || 1, grip: 1, terr: 1 });
       const gol = this.mover(v, dt, false); if (gol > 90) { v.hp -= gol * 0.03; v.susp = -0.6; if (G.nearP(v.x, v.y, 500)) { G.spawnSparks(v.x + ca * 22, v.y + sa * 22, 7, v.angle + Math.PI, 1.3); AudioEngine.playCrash(gol / 700); } }
       if (v.roce > 0) v.roce -= dt; this.efectos(v, dt, false);
     },
@@ -320,10 +320,9 @@
         } else if (!v.mk) v.mk = pt;
         if (Math.random() < dt * (tierra ? 26 : 30) * S) { const q = pt.length > 2 && Math.random() < 0.5 ? 2 : 0; this.humo(pt[q], pt[q + 1], tierra ? 2 : 0, 10 + 8 * S, 0.55 + S * 0.5, v.vx * 0.12, v.vy * 0.12); }
       } else v.mk = null;
-      if (Game.rainAmt > 0.3 && sp > 110 && Math.random() < dt * 22) this.humo(v.x - Math.cos(v.angle) * F.w * 0.7, v.y - Math.sin(v.angle) * F.w * 0.4, 3, 9, 0.4, -v.vx * 0.05, -v.vy * 0.05);
       if (v.boost > 0 && v === Game.player.inVehicle) { const c = Math.cos(v.angle), s = Math.sin(v.angle); Game.particles.push({ x: v.x - c * F.w * 0.8, y: v.y - s * F.w * 0.42 - 6, vx: v.vx * 0.5 - c * 60, vy: v.vy * 0.5 - s * 60, life: 0.22, color: 'rgba(255,150,50,0.9)', size: 26, glow: true }); }
     },
-    COL: ['226,226,230', '150,150,155', '176,140,96', '196,214,232'],
+    COL: ['226,226,230', '150,150,155', '176,140,96'],
     humo(x, y, c, r, life, vx, vy) { if (this.H.length > 110) this.H.shift(); this.H.push({ x, y, c, r, l: life, m: life, vx: (vx || 0) + (Math.random() - 0.5) * 22, vy: (vy || 0) + (Math.random() - 0.5) * 16 - 8 }); },
     sprHumo(c) { let s = this.spr[c]; if (s) return s; s = this.spr[c] = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), q = g.createRadialGradient(32, 32, 2, 32, 32, 31), k = this.COL[c]; q.addColorStop(0, `rgba(${k},.55)`); q.addColorStop(0.55, `rgba(${k},.24)`); q.addColorStop(1, `rgba(${k},0)`); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return s; },
     suelo(ctx) {     // marcas, agrupadas por tono para dibujar en pocos trazos
@@ -366,7 +365,7 @@
       let rp = clamp((rel - R[m] * 0.72) / (R[m + 1] - R[m] * 0.72), 0.08, 1); if (this.camb > 0) rp *= 0.6; if (v.sl > 0.3 && i.gas) rp = Math.min(1, rp + 0.2); this.rpm = (this.rpm || 0) + (rp - (this.rpm || 0)) * Math.min(1, dt * 14);
       const A = AudioEngine; if (!A.enabled || !A.ctx) return this.calla(); const S = this.nodos(), T = this.TONO[ficha(v).snd], t = A.ctx.currentTime, fr = T[0] + (T[1] - T[0]) * this.rpm; S.mudo = false;
       S.a.frequency.setTargetAtTime(fr, t, 0.03); S.b.frequency.setTargetAtTime(fr / 2, t, 0.03); S.f.frequency.setTargetAtTime(170 + 620 * this.rpm * (i.gas ? 1 : 0.5) * T[2], t, 0.05); S.g.gain.setTargetAtTime((i.gas ? 0.052 : 0.03) * (0.7 + this.rpm * 0.4), t, 0.05);
-      const sl = v.z > 0 ? 0 : clamp(v.sl || 0, 0, 1) * (1 - 0.6 * Game.rainAmt); S.chi.gain.setTargetAtTime(sl > 0.2 ? sl * 0.13 : 0.0001, t, 0.05); S.chf.frequency.setTargetAtTime(900 + sl * 420 + rel * 200, t, 0.08);
+      const sl = v.z > 0 ? 0 : clamp(v.sl || 0, 0, 1); S.chi.gain.setTargetAtTime(sl > 0.2 ? sl * 0.13 : 0.0001, t, 0.05); S.chf.frequency.setTargetAtTime(900 + sl * 420 + rel * 200, t, 0.08);
       S.aire.gain.setTargetAtTime(clamp(rel, 0, 1) * clamp(rel, 0, 1) * 0.05 + 0.0001, t, 0.1); S.roce.gain.setTargetAtTime(v.roce > 0 ? 0.07 : 0.0001, t, 0.03);
     },
 

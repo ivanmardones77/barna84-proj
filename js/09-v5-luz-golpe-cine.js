@@ -11,15 +11,13 @@
 
     /* ---------- LUX: mapa de luz con sombras, sirenas, rayos y asfalto mojado ---------- */
     const Lux = {
-      q: 2, L: null, T: null, bolt: 0, boltCd: 10, names: ['CLÁSICA', 'BAJA', 'ALTA'],
+      q: 2, L: null, T: null, names: ['CLÁSICA', 'BAJA', 'ALTA'],
       cycle() { this.q = (this.q + 1) % 3; this.sync(); showToast('💡 Iluminación: ' + this.names[this.q]); try { localStorage.setItem('barna84_lux', this.q); } catch (e) {} },
       sync() { const b = document.getElementById('btnLux'); if (b) b.textContent = '💡 ' + this.names[this.q]; },
-      amb(eff, rain) {
+      amb(eff) {
         const day = [255, 255, 255], sun = [238, 172, 132], night = [30, 36, 72];
         const a = eff < 0.5 ? day : sun, b = eff < 0.5 ? sun : night, t = eff < 0.5 ? eff / 0.5 : (eff - 0.5) / 0.5;
         let c = [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t);
-        if (rain > 0) c = [c[0] * (1 - 0.2 * rain), c[1] * (1 - 0.15 * rain), c[2] * (1 - 0.06 * rain)];
-        if (this.bolt > 0) { const f = this.bolt > 0.27 ? 1 : (this.bolt > 0.2 ? 0.15 : Math.min(0.85, this.bolt / 0.2)); c = c.map((v, i) => v + ([225, 232, 255][i] - v) * f); }
         return c.map(v => Math.round(v));
       },
       rad(g, x, y, r, rgb, a) {
@@ -49,14 +47,14 @@
       active(G, v) { return v === G.player.inVehicle || v.isPoliceAI || (v.isCivilTraffic && !v.stopped) || Math.hypot(v.vx || 0, v.vy || 0) > 8; },
       render(G, w, h, sx, sy) {
         if (this.q === 0) return false;
-        const eff = Math.min(1, G.darkness + G.rainAmt * 0.2);
-        if (eff < 0.03 && this.bolt <= 0) return true;
+        const eff = G.darkness;
+        if (eff < 0.03) return true;
         const s = this.q === 2 ? 0.5 : 0.34, W = Math.ceil(w * s), H = Math.ceil(h * s);
         if (!this.L) { this.L = document.createElement('canvas'); this.T = document.createElement('canvas'); }
         if (this.L.width !== W || this.L.height !== H) { this.L.width = this.T.width = W; this.L.height = this.T.height = H; }
         const g = this.L.getContext('2d'), tg = this.T.getContext('2d'), cam = G.camera, z = cam.zoom * s;
         const ox = (w / 2 + sx) * s - cam.x * z, oy = (h / 2 + sy) * s - cam.y * z;
-        const amb = this.amb(eff, G.rainAmt);
+        const amb = this.amb(eff);
         g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${amb})`; g.fillRect(0, 0, W, H);
         g.setTransform(z, 0, 0, z, ox, oy); g.globalCompositeOperation = 'lighter';
         const k = v5clamp((eff - 0.08) / 0.5, 0, 1), vw = w / 2 / cam.zoom, vh = h / 2 / cam.zoom;
@@ -110,32 +108,12 @@
         if (Heli.on) this.rad(g, Heli.sx, Heli.sy, 150, '235,240,255', 1);
         const ctx = G.ctx;
         ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(this.L, 0, 0, W, H, 0, 0, w, h); ctx.restore(); ctx.imageSmoothingEnabled = false;
-        // haces visibles y reflejos en el asfalto mojado
-        const wet = G.rainAmt * k;
+        // haces visibles
         ctx.save(); ctx.translate(w / 2 + sx, h / 2 + sy); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-cam.x, -cam.y); ctx.globalCompositeOperation = 'lighter';
-        if (k > 0.2 && pv) { const hw = VEHICLES[pv.specKey].w / 2; this.cone(ctx, pv.x + Math.cos(pv.angle) * hw, pv.y + Math.sin(pv.angle) * hw, pv.angle, 300, 0.33, '255,240,200', 0.1 * k + 0.07 * wet); }
-        if (wet > 0.12) {
-          const streak = (x, y, ang, sxk, syk, r, rgb, a) => { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sxk, syk); this.rad(ctx, 0, 0, r, rgb, a); ctx.restore(); };
-          G.vehicles.forEach(v => {
-            if (!inV(v.x, v.y, 200) || !this.active(G, v)) return;
-            const fx = Math.cos(v.angle), fy = Math.sin(v.angle);
-            streak(v.x + fx * 95, v.y + fy * 95, v.angle, 3, 0.55, 34, '255,236,190', 0.3 * wet);
-            streak(v.x - fx * 62, v.y - fy * 62, v.angle, 2.2, 0.5, 22, '255,40,30', 0.34 * wet);
-            if (v.sirenOn) streak(v.x, v.y + 40, 0, 1, 2.6, 46, Math.floor(tk * 9) % 2 ? '255,40,40' : '60,130,255', 0.3 * wet);
-          });
-          blds.forEach(b => streak(b.x + b.w / 2, b.y + b.h + 44, 0, 1, 1.9, Math.max(46, b.w * 0.3), hex2rgb(b.neonColor), 0.26 * wet));
-        }
+        if (k > 0.2 && pv) { const hw = VEHICLES[pv.specKey].w / 2; this.cone(ctx, pv.x + Math.cos(pv.angle) * hw, pv.y + Math.sin(pv.angle) * hw, pv.angle, 300, 0.33, '255,240,200', 0.1 * k); }
         ctx.restore();
         return true;
       },
-      frame(dt) {
-        const G = Game;
-        if (this.bolt > 0) this.bolt -= dt;
-        if (G.rainAmt > 0.6 && G.darkness > 0.35) {
-          this.boltCd -= dt;
-          if (this.boltCd <= 0) { this.boltCd = 9 + Math.random() * 16; this.bolt = 0.36; setTimeout(() => Rumba.thunder(), 350 + Math.random() * 500); }
-        }
-      }
     };
     try { if (matchMedia('(pointer:coarse)').matches) Lux.q = 1; } catch (e) {}
     try { const lq = localStorage.getItem('barna84_lux'); if (lq !== null) Lux.q = v5clamp(+lq || 0, 0, 2); } catch (e) {}
@@ -641,7 +619,6 @@
       clap(t, v) { this.burst(t, v, 1500, 1.1, 0.05); this.burst(t + 0.011, v * 0.8, 1900, 1.3, 0.06); },
       tone(freq, t, dur, v, type, slide) { const c = AudioEngine.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g); g.connect(this.g); o.start(t); o.stop(t + dur + 0.02); },
       strum(ch, t, v, up) { const ns = up ? ch.slice(1).reverse() : ch; ns.forEach((m, i) => this.pluck(m, t + i * 0.013, v * (up ? 0.6 : 1) * (0.85 + Math.random() * 0.3))); },
-      thunder() { if (!AudioEngine.enabled || !this.ensure()) return; const c = AudioEngine.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; f.type = 'lowpass'; f.frequency.setValueAtTime(420, t); f.frequency.exponentialRampToValueAtTime(60, t + 2.2); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 2.4); s.connect(f); f.connect(g); g.connect(AudioEngine.master); s.start(t); s.stop(t + 2.5); },
       sched(st, t, heat, zone) {
         const bar = Math.floor(st / 16) % 4, s = st % 16, ch = this.CH[zone][bar], root = ch[0] - 12, mar = zone === 'mar';
         const D = [0, 6, 10], U = [3, 8, 13];
@@ -678,7 +655,7 @@
     /* ---------- pegamento con el motor ---------- */
     const V5 = {
       update(dt) { City.update(dt); Golpe.update(dt); Heli.update(dt); },
-      frame(dt) { Lux.frame(dt); Cine.frame(dt); Rumba.frame(dt); },
+      frame(dt) { Cine.frame(dt); Rumba.frame(dt); },
       context() { return Golpe.context() || City.context(); },
       renderGround(ctx) { City.renderGround(ctx); Golpe.renderGround(ctx); },
       renderWorld(ctx) { City.renderWorld(ctx); Golpe.renderWorld(ctx); },

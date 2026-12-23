@@ -1553,6 +1553,7 @@
       },
 
       infraction(kind, fine, heat, txt) {
+        if (Calle.race) return;      // en carrera no hay semáforos que valgan
         this.infrCd = this.infrCd || {};
         if ((this.infrCd[kind] || 0) > this.tick) return;
         this.infrCd[kind] = this.tick + 7;
@@ -2141,6 +2142,7 @@
             ctx.stroke(); ctx.restore();
           }
         }
+        if (this.sinFiltro) return;
         const vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.38, w / 2, h / 2, Math.max(w, h) * 0.78);
         vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(8,6,14,${0.4 + 0.2 * eff})`);
         ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
@@ -2231,12 +2233,9 @@
 
         // Heat decay scaled by Paco's "Agenda" / Chulería
         if (this.player.calenton > 0) {
-          const px = this.player.inVehicle ? this.player.inVehicle.x : this.player.x;
-          const py = this.player.inVehicle ? this.player.inVehicle.y : this.player.y;
-          const copNear = this.vehicles.some(v => v.isPoliceAI && Math.hypot(v.x - px, v.y - py) < (window.Dif ? Dif.copR() : 520));
-          if (!copNear) {
+          if (!Conduccion.cerca()) {
             const decayMult = char.id === 'paco' ? 2.0 : (0.7 + char.stats.chuleria * 0.08);
-            this.player.calenton = Math.max(0, this.player.calenton - dt * 0.085 * decayMult * (window.Dif ? Dif.decay() : 1));
+            this.player.calenton = Math.max(0, this.player.calenton - dt * 0.085 * decayMult * (Conduccion.escondido() ? 1.8 : 1) * (window.Dif ? Dif.decay() : 1));
           }
         }
 
@@ -2269,7 +2268,6 @@
           this.updatePlayerDriving(dt, char);
         } else {
           this.updatePlayerFoot(dt);
-          AudioEngine.updateEngineRpm(false, 0);
         }
 
         // Predictive Look-Ahead Camera (shifts 90-120px ahead of velocity vector)
@@ -2277,18 +2275,16 @@
         const py = this.player.inVehicle ? this.player.inVehicle.y : this.player.y;
         const vx = this.player.inVehicle ? this.player.inVehicle.vx : this.player.vx * 0.25;
         const vy = this.player.inVehicle ? this.player.inVehicle.vy : this.player.vy * 0.25;
-        const speed = Math.hypot(vx, vy);
-
-        const lookAheadFactor = this.player.inVehicle ? 0.36 : 0.15;
-        this.camera.x += (px + vx * lookAheadFactor - this.camera.x) * Math.min(1, dt * 6.5);
-        this.camera.y += (py + vy * lookAheadFactor - this.camera.y) * Math.min(1, dt * 6.5);
+        let zCoche = 1;
+        if (this.player.inVehicle) zCoche = Conduccion.camara(dt, this);
+        else { this.camera.x += (px + vx * 0.15 - this.camera.x) * Math.min(1, dt * 6.5); this.camera.y += (py + vy * 0.15 - this.camera.y) * Math.min(1, dt * 6.5); }
         // la cámara se para en el borde del mapa: nunca se ve el vacío negro
         const chw = this.canvas.width / 2 / this.camera.zoom, chh = this.canvas.height / 2 / this.camera.zoom, lim = (v, a, b) => a > b ? (a + b) / 2 : Math.max(a, Math.min(b, v));
         this.camera.x = lim(this.camera.x, -1536 + chw, 4128 - chw); this.camera.y = lim(this.camera.y, chh, 3840 - chh);
-        let targetZoom = this.player.inVehicle ? Math.max(0.84, 1.0 - speed / 2100) : (Vivo.sit ? 0.74 : 1.05);
+        let targetZoom = this.player.inVehicle ? zCoche : (Vivo.sit ? 0.74 : 1.05);
         if (this.camDyn !== false) {   // camara dinamica: se abre en peleas/persecuciones para ver quien te ataca y da un pequeno acercamiento al robar coche o fichar
           this.camKick = (this.camKick || 0) * Math.max(0, 1 - dt * 2.4);
-          targetZoom += (this.camKick || 0) - (this.busy || 0) * (this.player.inVehicle ? 0.05 : 0.13);
+          targetZoom += (this.camKick || 0) - (this.busy || 0) * (this.player.inVehicle ? 0 : 0.13);
         }
         this.camera.zoom += (targetZoom - this.camera.zoom) * Math.min(1, dt * 4);
 
@@ -2481,92 +2477,7 @@
         else this.player.vy = 0;
       },
 
-      updatePlayerDriving(dt, char) {
-        const v = this.player.inVehicle;
-        const spec = VEHICLES[v.specKey];
-        const drifting = (!!this.keys['Space'] || TouchInput.buttons.drift) && !spec.isPolice;
-
-        const volanteFactor = 0.85 + char.stats.volante * 0.035;
-        const speed = Math.hypot(v.vx, v.vy);
-        const topSpeed = spec.maxSpeed * volanteFactor * this.terrainMul(v.x, v.y);
-        const speedRatio = Math.min(1, speed / topSpeed);
-
-        let steerInput = TouchInput.dx;
-        if (this.keys['KeyD'] || this.keys['ArrowRight']) steerInput += 1;
-        if (this.keys['KeyA'] || this.keys['ArrowLeft']) steerInput -= 1;
-        steerInput = Math.max(-1, Math.min(1, steerInput));
-
-        const targetSteerVis = steerInput * 0.42;
-        this.player.steerVisual += (targetSteerVis - this.player.steerVisual) * Math.min(1, dt * 14);
-
-        if (speed > 10) {
-          const fwdSign = (v.vx * Math.cos(v.angle) + v.vy * Math.sin(v.angle)) >= -5 ? 1 : -1;
-          const speedSensitivity = 1.0 - speedRatio * 0.34;
-          const lowSpeedRamp = Math.min(1, speed / 65);
-          const turnMult = drifting ? 1.32 : 1.0;
-          v.angle += steerInput * spec.turn * speedSensitivity * lowSpeedRamp * turnMult * fwdSign * dt;
-        }
-
-        let thrust = 0;
-        if (this.keys['KeyW'] || this.keys['ArrowUp'] || TouchInput.buttons.gas) thrust += spec.accel * volanteFactor;
-        if (this.keys['KeyS'] || this.keys['ArrowDown'] || TouchInput.buttons.brake) thrust -= spec.accel * 0.65;
-        if (v.fuel !== undefined && v.fuel <= 0) thrust = Math.min(0, thrust);
-
-        v.vx += Math.cos(v.angle) * thrust * dt;
-        v.vy += Math.sin(v.angle) * thrust * dt;
-
-        const fx = Math.cos(v.angle), fy = Math.sin(v.angle);
-        const rx = -fy, ry = fx;
-        const fwdSpeed = v.vx * fx + v.vy * fy;
-        const latSpeed = v.vx * rx + v.vy * ry;
-
-        const baseGrip = drifting ? spec.driftGrip : spec.grip;
-        const grip = baseGrip + (1 - baseGrip) * 0.35 * this.rainAmt;
-        const newLat = latSpeed * Math.pow(grip, dt * 60);
-        const drag = thrust === 0 ? Math.pow(0.955, dt * 60) : Math.pow(0.982, dt * 60);
-
-        v.vx = (fx * fwdSpeed + rx * newLat) * drag;
-        v.vy = (fy * fwdSpeed + ry * newLat) * drag;
-
-        const curSpeed = Math.hypot(v.vx, v.vy);
-        if (curSpeed > topSpeed) {
-          v.vx = (v.vx / curSpeed) * topSpeed;
-          v.vy = (v.vy / curSpeed) * topSpeed;
-        }
-
-        AudioEngine.updateEngineRpm(true, Math.min(1, curSpeed / topSpeed));
-
-        // Persistent black tire skid marks when handbrake drifting
-        if ((drifting && curSpeed > 90) || Math.abs(latSpeed) > 82) {
-          this.skidMarks.push({ x: v.x - fx * 15, y: v.y - fy * 15, life: 12.0 });
-          if (Math.random() < 0.45) this.spawnSmoke(v.x - fx * 17, v.y - fy * 17);
-          if (Math.random() < 0.14) AudioEngine.playScreech();
-        }
-        this.updateDrift(dt, curSpeed, latSpeed, drifting, v);
-
-        const radius = spec.w * 0.4;
-        const nx = v.x + v.vx * dt;
-        const ny = v.y + v.vy * dt;
-
-        if (!this.collidesWorld(nx, v.y, radius) && !(window.Zonas && v === this.player.inVehicle && Zonas.block(v.x, v.y, nx, v.y, radius))) v.x = nx;
-        else { v.vx *= -0.4; v.hp -= curSpeed * 0.03; this.onCrash(curSpeed); }
-
-        if (!this.collidesWorld(v.x, ny, radius) && !(window.Zonas && v === this.player.inVehicle && Zonas.block(v.x, v.y, v.x, ny, radius))) v.y = ny;
-        else { v.vy *= -0.4; v.hp -= curSpeed * 0.03; this.onCrash(curSpeed); }
-
-        this.player.x = v.x;
-        this.player.y = v.y;
-
-        if (v.hp <= 0) {
-          this.spawnExplosion(v.x, v.y);
-          this.player.inVehicle = null;
-          TouchInput.syncContextMode(false);
-          this.player.hp -= 25;
-          this.vehicles = this.vehicles.filter(item => item !== v);
-          AudioEngine.stopRadio();
-          showToast('💥 ¡El coche ha reventado! Sales saltando');
-        }
-      },
+      updatePlayerDriving(dt, char) { Conduccion.jugador(dt, char); },
 
       updateVehicles(dt, px, py) {
         const zone = this.getDistrictAt(px, py);
@@ -2582,7 +2493,8 @@
             this.spawnSmoke(v.x + Math.cos(v.angle) * 14, v.y + Math.sin(v.angle) * 14, 'rgba(249, 115, 22, 0.75)', 10);
           }
 
-          if (v === this.player.inVehicle) continue;
+          if (v === this.player.inVehicle || v.rival) continue;
+          if (v.ko && Conduccion.golpeado(v, dt)) continue;
 
           if (v.isPoliceAI) {
             if (this.player.calenton < 1) {
@@ -2591,103 +2503,7 @@
               v.curAiSpeed = 0; v.turnCd = 0; v.honkCd = 0; v.panicTimer = 0; v.deployedOfficer = false;
               continue;
             }
-            v.sirenOn = true;
-            const spec = VEHICLES[v.specKey];
-            const toP = Math.hypot(px - v.x, py - v.y);
-            if (v.hitCd > 0) v.hitCd -= 0;
-            if (v.backoff > 0) v.backoff -= dt;
-
-            // pierde el rastro
-            if (toP > (window.Dif ? Dif.lostD() : 800) || px < -80) { v.lostT = (v.lostT || 0) + dt; if (v.lostT > (window.Dif ? Dif.lostT() : 8)) { v.gone = true; continue; } } else v.lostT = 0;
-
-            if (zone.id === 'friendly' && Math.random() < dt * 0.35 && toP < 460) {
-              this.neighborBarricades.push({ x: v.x + Math.cos(v.angle) * 60, y: v.y + Math.sin(v.angle) * 60, life: 9.0 });
-            }
-            const hitBarricade = this.neighborBarricades.some(nb => Math.hypot(nb.x - v.x, nb.y - v.y) < 30);
-            const slowMult = hitBarricade ? 0.35 : 1.0;
-
-            // si el sospechoso va a pie, aparcan y bajan los agentes
-            if (!this.player.inVehicle && toP < 190) {
-              if (!v.deployedOfficer) {
-                v.deployedOfficer = true;
-                for (let k = 0; k < 2; k++) this.peds.push({
-                  id: 'cop_ped_' + Date.now() + k, role: 'police', charRole: 'police',
-                  x: v.x + Math.cos(v.angle + (k ? -1 : 1) * Math.PI / 2) * 28, y: v.y + Math.sin(v.angle + (k ? -1 : 1) * Math.PI / 2) * 28,
-                  angle: Math.atan2(py - v.y, px - v.x), walkPhase: 0, hp: 80, maxHp: 80, free: true,
-                  moveTimer: 0, shootCd: 0.8 + k * 0.4, strafeDir: k ? -1 : 1, aiState: 'combat'
-                });
-              }
-              v.curAiSpeed = (v.curAiSpeed || 0) * Math.max(0, 1 - dt * 5);
-              continue;
-            }
-
-            const tx = px + (this.player.inVehicle ? this.player.inVehicle.vx * 0.35 : 0), ty = py + (this.player.inVehicle ? this.player.inVehicle.vy * 0.35 : 0);
-            const desiredAngle = Math.atan2(ty - v.y, tx - v.x);
-            let steerAdjust = 0;
-            const lookAhead = 62;
-            const probe = (da, dist) => this.collidesWorld(v.x + Math.cos(v.angle + da) * dist, v.y + Math.sin(v.angle + da) * dist, 16);
-            const leftBlocked = probe(-0.55, lookAhead), rightBlocked = probe(0.55, lookAhead), centerBlocked = probe(0, lookAhead * 0.85);
-            if (centerBlocked || leftBlocked || rightBlocked) {
-              if (leftBlocked && !rightBlocked) steerAdjust = 1.2;
-              else if (rightBlocked && !leftBlocked) steerAdjust = -1.2;
-              else steerAdjust = (v.unstuckDir || 1) * 1.5;
-            }
-            // evita a otros coches (no se empotra en el tráfico ni en sus compañeros)
-            let carAhead = false;
-            const fxp = Math.cos(v.angle), fyp = Math.sin(v.angle);
-            for (let j = 0; j < this.vehicles.length; j++) {
-              if (j === i) continue;
-              const o = this.vehicles[j];
-              if (o === this.player.inVehicle) continue;
-              const dx = o.x - v.x, dy = o.y - v.y, dd = Math.hypot(dx, dy);
-              if (dd > 70 || dd < 1) continue;
-              const fwd = (dx * fxp + dy * fyp) / dd, lat = -dx * fyp + dy * fxp;
-              if (fwd > 0.55 && Math.abs(lat) < 34) { carAhead = true; steerAdjust += (lat > 0 ? -1 : 1) * 0.9; }
-              if (dd < 46) { v.x -= dx / dd * 45 * dt; v.y -= dy / dd * 45 * dt; }
-            }
-
-            const targetAngle = desiredAngle + steerAdjust;
-            let angleDiff = targetAngle - v.angle;
-            while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-            while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
-            const turnRate = 2.6 * Math.min(1, 0.35 + Math.abs(v.curAiSpeed || 0) / 120);
-            v.angle += Math.max(-turnRate * dt, Math.min(turnRate * dt, angleDiff));
-
-            const lvl = Math.min(5, Math.ceil(this.player.calenton));
-            let target = Math.min(spec.maxSpeed * 0.85, 140 + lvl * 20) * slowMult * (window.Dif ? Dif.copSpeed() : 1);
-            if (Math.abs(angleDiff) > 0.8) target *= 0.55;
-            if (centerBlocked) target *= 0.45;
-            if (carAhead) target *= 0.35;
-            if (toP < 70) target *= 0.5;
-            if (v.backoff > 0) target = -70;
-            v.curAiSpeed = (v.curAiSpeed || 0) + (target - (v.curAiSpeed || 0)) * Math.min(1, dt * 2.4);
-
-            const nx = v.x + Math.cos(v.angle) * v.curAiSpeed * dt;
-            const ny = v.y + Math.sin(v.angle) * v.curAiSpeed * dt;
-            let moved = false;
-            if (!this.collidesWorld(nx, v.y, 17)) { v.x = nx; moved = true; }
-            if (!this.collidesWorld(v.x, ny, 17)) { v.y = ny; moved = true; }
-
-            if (!moved) {
-              v.stuckTimer = (v.stuckTimer || 0) + dt;
-              v.totalStuck = (v.totalStuck || 0) + dt;
-              if (v.stuckTimer > 0.5) { v.unstuckDir = -(v.unstuckDir || 1); v.backoff = 0.6; v.angle += v.unstuckDir * 0.9; v.stuckTimer = 0; }
-              if (v.totalStuck > 3.5) {
-                const sp = this.roadSpawnPoint(px, py, 480, 700);
-                if (sp) { v.x = sp.x; v.y = sp.y; v.angle = sp.angle; v.curAiSpeed = 0; }
-                v.totalStuck = 0;
-              }
-            } else { v.stuckTimer = 0; v.totalStuck = Math.max(0, (v.totalStuck || 0) - dt); }
-
-            if (v.hp < v.maxHp * 0.35 && !v.deployedOfficer && toP < 280) {
-              v.deployedOfficer = true;
-              this.peds.push({
-                id: 'cop_ped_' + Date.now(), role: 'police', charRole: 'police', free: true,
-                x: v.x + Math.cos(v.angle + Math.PI / 2) * 26, y: v.y + Math.sin(v.angle + Math.PI / 2) * 26,
-                angle: desiredAngle, walkPhase: 0, hp: 80, maxHp: 80,
-                moveTimer: 0, shootCd: 0.6, strafeDir: 1, aiState: 'combat'
-              });
-            }
+            Conduccion.policia(v, dt, px, py, zone);
           } else if (v.isCivilTraffic) {
             if (v.turnCd > 0) v.turnCd -= dt;
             if (v.honkCd > 0) v.honkCd -= dt;
@@ -2738,6 +2554,7 @@
 
             const baseCruise = v.panicTimer > 0 ? 185 : 92;
             const targetSpd = blockedAhead ? 0 : baseCruise;
+            v.frena = targetSpd < (v.curAiSpeed || 0) - 14;
             v.curAiSpeed = (v.curAiSpeed || 0) + (targetSpd - (v.curAiSpeed || 0)) * Math.min(1, dt * 6);
 
             const nx = v.x + fwdX * v.curAiSpeed * dt;
@@ -2758,25 +2575,8 @@
             }
           }
 
-          if (v.hitCd > 0) v.hitCd -= dt;
-          if (this.player.inVehicle) {
-            const pv = this.player.inVehicle;
-            if (Math.hypot(pv.x - v.x, pv.y - v.y) < 38) {
-              const pushAng = Math.atan2(v.y - pv.y, v.x - pv.x);
-              const isAvia = pv.specKey === 'avia';
-              const nx2 = v.x + Math.cos(pushAng) * (isAvia ? 24 : 9), ny2 = v.y + Math.sin(pushAng) * (isAvia ? 24 : 9);
-              if (!this.collidesWorld(nx2, ny2, 16)) { v.x = nx2; v.y = ny2; }
-              if ((v.hitCd || 0) <= 0) {
-                const rel = Math.min(1.6, 0.4 + Math.hypot(pv.vx, pv.vy) / 220);
-                v.hp -= (isAvia ? 32 : 10) * rel;
-                if (v.isPoliceAI) { v.hitCd = 0.9; v.backoff = 0.8; pv.hp -= 2.5 * rel * (window.Dif ? Dif.dmg() : 1); }
-                else { v.hitCd = 0.45; pv.hp -= (isAvia ? 2 : 6) * rel; }
-                this.spawnSparks((pv.x + v.x) / 2, (pv.y + v.y) / 2, 4, pushAng, 1.2);
-                AudioEngine.playMelee();
-              }
-            }
-          }
         }
+        Conduccion.tick(dt);
 
         this.vehicles = this.vehicles.filter(v => {
           if (v.gone) return false;
@@ -3167,7 +2967,8 @@
         const w = this.canvas.width;
         const h = this.canvas.height;
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = (window.__coarse === undefined ? (window.__coarse = matchMedia('(pointer:coarse)').matches) : window.__coarse) ? 'low' : 'high';
+        // nunca 'high' aquí: en Chrome rehace las reducciones de cada imagen en cada fotograma (38 ms → 4 ms en un M1)
+        ctx.imageSmoothingQuality = this.suave || (this.suave = matchMedia('(pointer:coarse)').matches ? 'low' : 'medium');
 
         ctx.fillStyle = '#0c0b0e';
         ctx.fillRect(0, 0, w, h);
@@ -3216,9 +3017,6 @@
           if (s.isScorch) {
             ctx.fillStyle = `rgba(10, 8, 8, ${Math.min(0.85, s.life * 0.15)})`;
             ctx.beginPath(); ctx.arc(s.x, s.y, 34, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.fillStyle = `rgba(8, 8, 10, ${Math.min(0.72, s.life * 0.12)})`;
-            ctx.fillRect(s.x - 4, s.y - 4, 8, 8);
           }
         });
 
@@ -3327,7 +3125,7 @@
           const tex = SpriteAtlas.tex[v.sprite] || SpriteAtlas.tex[(VEHICLES[v.specKey] || {}).isPolice ? 'horizon_zeta' : 'r5copa'] || SpriteAtlas.tex.seat1430_red;
           const isPlayerCar = v === this.player.inVehicle;
           const steer = isPlayerCar ? this.player.steerVisual : 0;
-          const braking = isPlayerCar && (this.keys['KeyS'] || this.keys['ArrowDown'] || TouchInput.buttons.brake);
+          const braking = v.frena && !v.parked;
 
           if (!DirVeh.draw(ctx, v, braking, this.tick)) {
           ctx.save();
@@ -3633,7 +3431,7 @@
 
         this.vehicles.forEach(v => {
           if (!v.isPoliceAI) return;
-          ctx.fillStyle = '#38bdf8';
+          ctx.fillStyle = Conduccion.cerca() ? '#38bdf8' : '#64748b';
           ctx.beginPath(); ctx.arc(cx + (v.x - px) * scale, cy + (v.y - py) * scale, 3, 0, Math.PI * 2); ctx.fill();
         });
 

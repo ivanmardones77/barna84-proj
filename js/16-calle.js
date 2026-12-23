@@ -1,13 +1,15 @@
     /* ===== CALLE: carreras ilegales, repartos en moto y retos del barrio =====
-       - Carreras: 3 circuitos por las avenidas (salida con la bandera a cuadros). Cuestan 100 PTA y dan premio según el tiempo.
+       - Carreras: 5 circuitos por las avenidas contra 3 rivales (Carrera, 33-retos-coche.js). Cuestan 100 PTA y dan premio según el puesto.
        - Repartos: con una moto, recoge un paquete en un local y llévalo a otro antes de que se acabe el tiempo.
        - Retos: objetivos de largo plazo (robar coches, derrapar, carreras...) con premio; se ven en el Álbum.
        Todo con un único botón en pantalla (o tecla G). Se guarda con la partida. */
     const Calle = {
       built: false, race: null, job: null, best: {}, done: {}, btn: null, hud: null, _chk: 0,
       CIRC: [
+        { id: 'mina', name: 'SPRINT DE LA MINA', c0: 2, c1: 12, r0: 2, r1: 6, par: 20 },
         { id: 'besos', name: 'CIRCUITO DEL BESÒS', c0: 2, c1: 22, r0: 2, r1: 11, par: 36 },
         { id: 'paralelo', name: 'CIRCUITO DEL PARAL·LEL', c0: 7, c1: 17, r0: 11, r1: 21, par: 30 },
+        { id: 'bellvitge', name: 'CIRCUITO DE BELLVITGE', c0: 7, c1: 22, r0: 21, r1: 26, par: 34 },
         { id: 'puerto', name: 'CIRCUITO DEL PUERTO', c0: 2, c1: 22, r0: 26, r1: 36, par: 42 }
       ],
       RETOS: [
@@ -15,6 +17,8 @@
         { id: 'coches25', t: '🚗 Roba 25 coches', k: 'coches', n: 25, pta: 1200, fama: 6 },
         { id: 'derrapes10', t: '💨 10 derrapes', k: 'derrapes', n: 10, pta: 200, fama: 1 },
         { id: 'derrapes50', t: '💨 50 derrapes', k: 'derrapes', n: 50, pta: 900, fama: 4 },
+        { id: 'saltos10', t: '🚗 10 saltos con rampa', k: 'saltos', n: 10, pta: 400, fama: 2 },
+        { id: 'pedidos6', t: '🚗 Entrega 6 coches por encargo', k: 'pedidos', n: 6, pta: 900, fama: 4 },
         { id: 'tirones5', t: '👜 5 tirones de bolso', k: 'tirones', n: 5, pta: 200, fama: 1 },
         { id: 'bajas20', t: '🥊 20 bajas', k: 'bajas', n: 20, pta: 400, fama: 3 },
         { id: 'puentes10', t: '🔌 10 puentes', k: 'puentes', n: 10, pta: 350, fama: 2 },
@@ -34,7 +38,7 @@
           // sentido horario saliendo del centro del lado norte
           const pts = [[mx, y0], [(mx + x1) / 2, y0], [x1, y0], [x1, (y0 + y1) / 2], [x1, y1], [(mx + x1) / 2, y1], [mx, y1], [(mx + x0) / 2, y1], [x0, y1], [x0, (y0 + y1) / 2], [x0, y0], [(mx + x0) / 2, y0], [mx, y0]];
           let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-          return Object.assign({}, c, { pts, gx: mx, gy: y0, len, par: Math.round(len / 150) });
+          return Object.assign({}, c, { pts, gx: mx, gy: y0, len, par: Math.round(len / 175) });
         });
         // botón único
         this.btn = document.createElement('button'); this.btn.className = 'btn-84 btn-amber';
@@ -42,10 +46,10 @@
         this.btn.onclick = () => this.press(); document.body.appendChild(this.btn);
         addEventListener('keydown', e => { if (e.code === 'KeyG' && !e.repeat && this.btn.style.display !== 'none') this.press(); });
       },
-      nearGate() { const v = Game.player.inVehicle; if (!v) return null; return this.circ.find(c => Math.hypot(v.x - c.gx, v.y - c.gy) < 110) || null; },
+      nearGate() { const v = Game.player.inVehicle; if (!v) return null; return this.circ.find(c => Carrera.abierto(c) && Math.hypot(v.x - c.gx, v.y - c.gy) < 110) || null; },
       press() {
         const G = Game, P = G.player, v = P.inVehicle;
-        if (this.race) { this.race = null; showToast('🏁 Abandonas la carrera'); return; }
+        if (this.race) { Carrera.fin(this.race); this.race = null; showToast('🏁 Abandonas la carrera'); return; }
         if (this.job) { this.job = null; showToast('📦 Dejas el reparto'); return; }
         if (!v || Golpe.ph || (typeof Interior !== 'undefined' && Interior.on)) return;
         const gate = this.nearGate();
@@ -53,7 +57,7 @@
           if (P.calenton >= 1) return showToast('🏁 Con la pasma detrás no te dejan correr');
           if (P.pelas < 100) return showToast('🏁 La inscripción son 100 PTA y no te llegan');
           P.pelas -= 100; G.updateHud && G.updateHud();
-          this.race = { c: gate, i: 1, t: 0, cd: 3.2, started: false, hit: 0 };
+          this.race = { c: gate, i: 1, t: 0, cd: 3.2, started: false, hit: 0 }; Carrera.parrilla(this.race, v);
           showToast('🏁 ' + gate.name + ': ¡a la parrilla! Pasa por todos los puntos en orden');
           return;
         }
@@ -69,7 +73,7 @@
         j.lim = 25 + j.d1 / 120 + j.d2 / 125;
         showToast('📦 Paquete en ' + a.name + ' (flecha amarilla)');
       },
-      cancelAll(msg) { if (this.race && msg) showToast(msg); if (this.job && msg) showToast(msg); this.race = null; this.job = null; },
+      cancelAll(msg) { if (this.race) Carrera.fin(this.race); if (this.race && msg) showToast(msg); if (this.job && msg) showToast(msg); this.race = null; this.job = null; },
       update(dt) {
         const G = Game, P = G.player; if (!this.built) { if (!G.buildings || !G.buildings.length) return; this.build(); }
         const v = P.inVehicle, spd = v ? Math.hypot(v.vx, v.vy) : 0;
@@ -90,7 +94,7 @@
           if (!v) return void this.cancelAll('🏁 Te bajas del coche: carrera anulada');
           if (P.calenton >= 2) return void this.cancelAll('🏁 La policía corta la carrera');
           if (R.cd > 0) { R.cd -= dt; if (R.cd <= 0) { R.started = true; AudioEngine.playOneShot(880, 'square', 0.35, 0.08, 880); G.addPopup(v.x, v.y - 40, '¡YA!', '#4ade80'); } else if (Math.ceil(R.cd) !== R.last) { R.last = Math.ceil(R.cd); AudioEngine.playOneShot(440, 'square', 0.15, 0.06, 440); } return; }
-          R.t += dt;
+          R.t += dt; Carrera.corre(R, v, dt);
           if (R.t > R.c.par * 3) return void this.cancelAll('🏁 Te has quedado sin tiempo');
           const pt = R.c.pts[R.i];
           if (Math.hypot(v.x - pt[0], v.y - pt[1]) < 125) {
@@ -119,13 +123,13 @@
       finishRace() {
         const G = Game, P = G.player, R = this.race, c = R.c; this.race = null;
         const t = R.t, par = c.par; let tier = 0, pta = 0, nm = '🏁 Fuera del podio';
-        if (t < par * 0.8) { tier = 3; pta = 500; nm = '🥇 ORO'; } else if (t < par) { tier = 2; pta = 250; nm = '🥈 PLATA'; } else if (t < par * 1.25) { tier = 1; pta = 120; nm = '🥉 BRONCE'; }
+        const pos = Carrera.puesto(R); Carrera.fin(R); tier = Math.max(0, 4 - pos); pta = [0, 120, 250, 500][tier]; if (tier) nm = ['', '🥉 TERCERO', '🥈 SEGUNDO', '🥇 PRIMERO'][tier];
         P.pelas += pta; G.stat('carreras'); if (tier === 3) G.stat('oros');
         const prev = this.best[c.id], rec = prev === undefined || t < prev; if (rec) this.best[c.id] = Math.round(t * 10) / 10;
         if (tier) { Fama.add(tier, 'CARRERA'); G.addScore(100 * tier, '🏁 CARRERA', '#fbbf24'); }
         AudioEngine.playOneShot(tier ? 880 : 300, 'triangle', 0.4, 0.09, tier ? 1320 : 200);
         const v = P.inVehicle; if (v) G.addPopup(v.x, v.y - 44, nm, tier ? '#fde047' : '#fca5a5');
-        showToast(`${nm} · ${this.fmt(t)} (par ${this.fmt(par)})${rec ? ' · ¡RÉCORD!' : ''}${pta ? ' · +' + pta + ' PTA' : ' · pierdes la inscripción'}`);
+        showToast(`${nm} · ${this.fmt(t)}${rec ? ' · ¡RÉCORD!' : ''}${pta ? ' · +' + pta + ' PTA' : ' · pierdes la inscripción'}`);
         G.updateHud && G.updateHud();
       },
       checkRetos() {
@@ -142,7 +146,7 @@
           const v = Math.min(r.n, G.stats[r.k] || 0), ok = !!this.done[r.id];
           return `<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #292524;opacity:${ok ? 0.6 : 1}"><span>${ok ? '✅' : '⬜'} ${r.t}</span><span class="mono" style="color:${ok ? '#86efac' : '#fde68a'};white-space:nowrap">${ok ? 'HECHO' : v + '/' + r.n + ' · ' + r.pta + ' PTA'}</span></div>`;
         }).join('');
-        const rec = this.circ ? this.circ.map(c => `<div style="display:flex;justify-content:space-between;font-size:12px"><span>🏁 ${c.name}</span><span class="mono">${this.best[c.id] !== undefined ? this.fmt(this.best[c.id]) : '—'} · par ${this.fmt(c.par)}</span></div>`).join('') : '';
+        const rec = this.circ ? this.circ.map(c => `<div style="display:flex;justify-content:space-between;font-size:12px"><span>🏁 ${c.name}</span><span class="mono">${this.best[c.id] !== undefined ? this.fmt(this.best[c.id]) : '—'}</span></div>`).join('') : '';
         return `<div style="margin:0 0 10px;padding:8px 10px;background:#1c1917;border:1px solid #57534e;border-radius:6px"><div style="font-weight:700;color:#fbbf24;margin-bottom:4px">🏆 RETOS DEL BARRIO</div><div style="font-size:12px">${rows}</div><div style="font-weight:700;color:#fbbf24;margin:8px 0 3px">🏁 MEJORES TIEMPOS</div>${rec}</div>`;
       },
       waypoint() {
@@ -153,7 +157,7 @@
         if (!this.built) return;
         const G = Game, cam = G.camera, vw = G.canvas.width / 2 / cam.zoom + 120, vh = G.canvas.height / 2 / cam.zoom + 120;
         this.circ.forEach(c => {
-          if (Math.abs(c.gx - cam.x) > vw || Math.abs(c.gy - cam.y) > vh) return;
+          if (!Carrera.abierto(c) || Math.abs(c.gx - cam.x) > vw || Math.abs(c.gy - cam.y) > vh) return;
           // línea de salida/meta: franja a cuadros a lo ancho de la calzada
           const x = c.gx - 46, y = c.gy - 10, s = 10;
           ctx.save(); ctx.globalAlpha = 0.92;
@@ -182,8 +186,8 @@
         const top = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hudB')) || 130;
         if (R) {
           if (R.cd > 0) { ctx.font = 'bold 64px Chakra Petch, sans-serif'; ctx.fillStyle = R.cd > 0.2 ? '#fde047' : '#4ade80'; ctx.fillText(R.cd > 0.2 ? Math.ceil(R.cd) : '¡YA!', w / 2, h * 0.38); }
-          ctx.font = 'bold 15px Share Tech Mono, monospace'; ctx.fillStyle = R.t > R.c.par ? '#fca5a5' : '#fde68a';
-          ctx.fillText(`🏁 ${this.fmt(R.t)} · PUNTO ${Math.min(R.i, R.c.pts.length - 1)}/${R.c.pts.length - 1} · PAR ${this.fmt(R.c.par)}`, w / 2, top + 58);
+          ctx.font = 'bold 15px Share Tech Mono, monospace'; ctx.fillStyle = Carrera.puesto(R) === 1 ? '#86efac' : '#fde68a';
+          ctx.fillText(`🏁 ${this.fmt(R.t)} · PUNTO ${Math.min(R.i, R.c.pts.length - 1)}/${R.c.pts.length - 1} · ${Carrera.puesto(R)}º DE ${R.riv ? R.riv.length + 1 : 1}`, w / 2, top + 58);
         } else if (j) {
           const left = j.ph === 0 ? null : Math.max(0, j.lim - j.t);
           ctx.font = 'bold 15px Share Tech Mono, monospace'; ctx.fillStyle = left !== null && left < 10 ? '#fca5a5' : '#fde68a';
@@ -200,7 +204,7 @@
       w(V5, 'renderGround', function (o, ctx) { o.call(this, ctx); Calle.renderGround(ctx); });
       w(V5, 'renderScreen', function (o, ctx, w2, h, sx, sy) { o.call(this, ctx, w2, h, sx, sy); Calle.renderScreen(ctx, w2, h); });
       w(Golpe, 'waypoint', function (o) { return o.call(this) || Calle.waypoint(); });
-      w(V5, 'onBusted', function (o) { Calle.race = null; Calle.job = null; return o.call(this); });
+      w(V5, 'onBusted', function (o) { if (Calle.race) Carrera.fin(Calle.race); Calle.race = null; Calle.job = null; return o.call(this); });
       w(Game, 'saveExtra', function (o) { const r = o.call(this) || {}; r.calle = Calle.save(); return r; });
       w(Game, 'loadExtra', function (o, e) { o.call(this, e); if (e && e.calle) Calle.load(e.calle); });
       w(V6, 'openAlbum', function (o) { o.call(this); const b = document.getElementById('modalBody'); if (b) b.insertAdjacentHTML('afterbegin', Calle.retosHtml()); });

@@ -69,7 +69,7 @@
           if (v.isGolpe || v.vargas) return;
           if (this.cars.length >= this.MAX) { this.cd = 4; showToast('🅿️ El garaje está lleno. Saca algún coche antes'); return; }
           if (this.seen(v.x, v.y)) { this.cd = 3; showToast('👮 Te están viendo: así no puedes meter el coche en el garaje'); return; }
-          this.cars.push({ k: v.specKey, s: v.sprite, hp: Math.round(v.hp), mhp: v.maxHp, rp: !!v.repainted, arm: !!v.armored });
+          this.cars.push({ k: v.specKey, s: v.sprite, hp: Math.round(v.hp), mhp: v.maxHp, rp: !!v.repainted, arm: !!v.armored, mj: v.mej });
           G.interact(true); v.gone = true; P.x = 470; P.y = 552; this.cd = 2;
           const had = P.calenton >= 1; P.calenton = 0; G.vehicles.forEach(c => { if (c.isPoliceAI) c.gone = true; }); G.roadblocks = []; G.peds = G.peds.filter(p => !(p.role === 'police' && !p.fctrl));
           AudioEngine.playOneShot(140, 'sawtooth', 0.5, 0.06, 60); Cine.fade = 0.9; G.stat('garaje'); G.saveGame(true); G.updateHud();
@@ -82,13 +82,13 @@
         return null;
       },
       modal() {
-        const rows = this.cars.length ? this.cars.map((c, i) => `<button class="btn-84 btn-blue" style="display:block;width:100%;margin:4px 0;text-align:left" onclick="Garaje.take(${i})">🚗 ${VEHICLES[c.k].name}${c.arm ? ' · blindado' : ''} <span style="float:right;color:#a8a29e">${Math.round(100 * c.hp / c.mhp)}%</span></button>`).join('') : '<p style="color:#a8a29e;margin:0">Vacío. Entra despacio con un coche por la rampa para guardarlo.</p>';
+        const rows = this.cars.length ? this.cars.map((c, i) => `<button class="btn-84 btn-blue" style="display:block;width:100%;margin:4px 0;text-align:left" onclick="Garaje.take(${i})">🚗 ${VEHICLES[c.k].name}${c.arm ? ' · blindado' : ''} <span style="float:right;color:#a8a29e">${Math.round(100 * c.hp / c.mhp)}%</span></button>${Mejoras.html(c, 'g' + i)}`).join('') : '<p style="color:#a8a29e;margin:0">Vacío. Entra despacio con un coche por la rampa para guardarlo.</p>';
         openModal('🅿️ GARAJE DEL PISO FRANCO', `<p style="margin:0 0 8px">Mete aquí el coche sin que te vea la policía y <b>la búsqueda se queda a cero</b>. Caben ${this.MAX}. Los coches guardados se reparan solos.</p>${rows}`, `<button class="btn-84 btn-amber" onclick="closeModal()">Cerrar</button>`);
       },
       take(i) {
         const G = Game, c = this.cars[i]; if (!c) return; closeModal(); if (Interior.on) Interior.leave(true);
         const s = Libre.spot(this.spot.x, this.spot.y + 62, 24) || { x: this.spot.x, y: this.spot.y + 62 };
-        const v = Golpe.mkVeh(c.k, s.x, s.y, 0, { isCivilTraffic: false, owned: true, sprite: c.s, hp: c.mhp, maxHp: c.mhp, repainted: c.rp, armored: c.arm, id: 'gar_' + Date.now() });
+        const v = Golpe.mkVeh(c.k, s.x, s.y, 0, { isCivilTraffic: false, owned: true, sprite: c.s, hp: c.mhp, maxHp: c.mhp, repainted: c.rp, armored: c.arm, mej: c.mj, id: 'gar_' + Date.now() });
         G.vehicles.push(v); this.cars.splice(i, 1); G.enterVehicleSuccess(v); showToast(`🚗 Sacas el ${VEHICLES[c.k].name}, como nuevo`);
       },
       renderGround(ctx) {
@@ -248,7 +248,7 @@
       near() { const G = Game, P = G.player; let b = null, bd = 150; G.vehicles.forEach(v => { if (v.isPoliceAI || v.isGolpe || v.vargas || v.isCivilTraffic) return; const d = Math.hypot(v.x - P.x, v.y - P.y); if (d < bd) { bd = d; b = v; } }); return b; },
       modal() {
         const v = this.near(), n = v ? VEHICLES[v.specKey].name : null;
-        openModal('🔩 DESGUACE EL CHATARRERO', v ? `<p style="margin:0">Tienes el <b>${n}</b> en la puerta (${Math.round(100 * v.hp / v.maxHp)}% de chapa${v.armored ? ', blindado' : ''}).</p>` : '<p style="margin:0">Deja un coche aparcado junto a la puerta y vuelve a entrar.</p>',
+        openModal('🔩 DESGUACE EL CHATARRERO', v ? `<p style="margin:0">Tienes el <b>${n}</b> en la puerta (${Math.round(100 * v.hp / v.maxHp)}% de chapa${v.armored ? ', blindado' : ''}).</p>${Mejoras.html(v, 't')}` : '<p style="margin:0">Deja un coche aparcado junto a la puerta y vuelve a entrar.</p>',
           v ? `<button class="btn-84 btn-green" onclick="Taller.do('rep')">🔧 Reparar · 200 PTA</button> <button class="btn-84 btn-amber" onclick="Taller.do('arm')">🛡 Blindaje (+60% chapa) · 700 PTA</button> <button class="btn-84 btn-blue" onclick="Taller.do('mat')">🪪 Matrícula falsa (−1 búsqueda, coche tuyo) · 400 PTA</button> <button class="btn-84" onclick="closeModal()">Cerrar</button>` : `<button class="btn-84 btn-amber" onclick="closeModal()">Vale</button>`);
       },
       do(k) {
@@ -436,7 +436,7 @@
           origLaunch.call(window, cont); await frame();
           const G = Game, c = G.camera, sx = c.x, sy = c.y, tc = document.createElement('canvas').getContext('2d'), offs = [[0, 0], [-700, 0], [700, 0], [0, -700], [0, 700], [-700, -700], [700, -700], [-700, 700], [700, 700]];
           for (let i = 0; i < offs.length; i++) { c.x = sx + offs[i][0]; c.y = sy + offs[i][1]; try { G.renderGroundTiles(tc, G.canvas.width, G.canvas.height); } catch (e) {} Load.set(55 + 30 * (i + 1) / offs.length, 'Preparando calles'); await frame(); }
-          c.x = sx; c.y = sy; Load.set(90, 'Encendiendo farolas'); await frame(); await frame();
+          c.x = sx; c.y = sy; Load.set(90, 'Encendiendo farolas'); { const dk = G.darkness; G.darkness = 1; try { G.render(); await frame(); G.render(); } catch (e) {} G.darkness = dk; } await frame(); await frame();
           Load.set(100, 'Listo'); await new Promise(r => setTimeout(r, Math.max(250, 1600 - (performance.now() - tStart))));
         } catch (e) { try { console.error(e); } catch (_) {} }
         Load.done(); Precarga.start();

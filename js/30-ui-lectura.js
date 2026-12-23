@@ -75,6 +75,7 @@
       try { const m = window.HuidaMision; h += this.row('🚗', 'EL GOLPE EXPRÉS', 'Revienta la caja de la sucursal y escapa en coche hasta el piso franco. Puerta lateral de la Caja de Ahorros.', (m.best ? `🏆 Récord ${m.best} PTA · ` : '') + (m.cd > 0 ? `⏳ ${Math.ceil(m.cd)} s` : 'LISTO'), this.btnMark('huida')); } catch (e) { }
       try { const m = window.VigilanteMision; h += this.row('👊', 'EL PISO DE LOS ZETAS', 'Pelea a puñetazos escalera arriba hasta El Teniente, en la Finca La Mina.', (m.done ? `Limpiado ${m.done}× · ` : '') + (m.cd > 0 ? `⏳ ${Math.ceil(m.cd)} s` : 'LISTO'), this.btnMark('zetas')); } catch (e) { }
       try { const m = window.TapperMision; h += this.row('🍺', 'EL CHATO A TOPE', 'Sirve cañas a la clientela antes de que lleguen a la barra. Entra en el Bar El Chato y abre la carta de la barra.', m && m.best ? `🏆 Récord ${m.best}` : '', this.btnMark('chato')); } catch (e) { }
+      try { h += Pedidos.fila(this); } catch (e) { }
       openModal('🎯 HISTORIA Y MISIONES', '<p style="margin:0 0 8px;font-size:13px;color:#a8a29e">Todo esto se puede jugar ya. «Marcar» pone una flecha en el radar.</p>' + h, '<button class="btn-84 btn-red" style="width:100%" onclick="closeModal()">CERRAR</button>');
     },
     setMark(k) {

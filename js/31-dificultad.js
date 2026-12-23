@@ -30,9 +30,7 @@
       if (hot && !this.chase) { this.chase = true; this.away = 0; this.said = false; }
       if (!hot && this.chase) { this.chase = false; if (this.said || this.away > 0.5) G.notify('✅', 'Has despistado a la policía', 'info'); this.away = 0; }
       if (!hot) return;
-      const px = P.inVehicle ? P.inVehicle.x : P.x, py = P.inVehicle ? P.inVehicle.y : P.y, R = this.copR();
-      const near = G.vehicles.some(v => v.isPoliceAI && Math.hypot(v.x - px, v.y - py) < R);
-      if (near) { this.away = 0; return; }
+      if (Conduccion.cerca()) { this.away = 0; return; }
       this.away += dt;
       if (this.away > 1.2 && !this.said) { this.said = true; G.notify('👀', 'Te han perdido de vista: sigue alejándote y se enfriará', 'info'); }
     }

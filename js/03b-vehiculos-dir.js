@@ -100,6 +100,13 @@
       img: {},
       atlas(k) {
         let im = this.img[k];
+        const T = DIR_VEH_PACKS[k].tinte;
+        if (!im && T) {      // variante de color: se tiñe una vez a partir del atlas original
+          const o = this.atlas(T[0]); if (!o) return null;
+          im = this.img[k] = document.createElement('canvas'); im.width = o.naturalWidth || o.width; im.height = o.naturalHeight || o.height;
+          const g = im.getContext('2d'); g.filter = T[1]; g.drawImage(o, 0, 0); g.filter = 'none'; DIR_VEH_PACKS[k].vb = DIR_VEH_PACKS[T[0]].vb;
+        }
+        if (T) return im;
         if (!im) {
           im = this.img[k] = warmDecode(new Image()); im.decoding = 'async';
           im.onload = () => this.measure(k, im);
@@ -140,8 +147,31 @@
         if (DIR_VEH_PARKED[v.specKey] && !this.occupied(v)) return DIR_VEH_PARKED[v.specKey];
         // patrulla de control parada: puertas abiertas
         if (v.sprite === 'patrulla_ctrl') return Math.hypot(v.vx || 0, v.vy || 0) < 25 ? 'patrulla_open' : 'zeta';
-        if (v.sprite === spec.sprite) return spec.dirPack || DIR_VEH_BY_KEY[v.specKey] || null;
+        if (v.sprite === spec.sprite) {
+          const k = spec.dirPack || DIR_VEH_BY_KEY[v.specKey] || null, N = this.TINTES[k];
+          if (!N) return k;
+          if (v._tin === undefined) { let h = 0; const id = String(v.id); for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; v._tin = h % (N.length + 1); }
+          return v._tin ? k + '_t' + v._tin : k;
+        }
         return DIR_VEH_BY_SPRITE[v.sprite] || null;   // pintura/sprite distinto: solo si hay arte para ese color
+      },
+      // Colores extra de los coches civiles (filtro de color sobre el mismo arte)
+      TINTES: { seat127: ['hue-rotate(95deg) saturate(.7)', 'hue-rotate(195deg) saturate(.75)', 'saturate(.15) brightness(1.25)'], r4l: ['hue-rotate(150deg) saturate(.9)', 'saturate(.2) brightness(1.2)'],
+        solara: ['hue-rotate(150deg)', 'hue-rotate(300deg) saturate(1.3)'], c2cv: ['hue-rotate(110deg) saturate(.7)', 'hue-rotate(220deg) saturate(.7)'] },
+      // Abolladuras: copia de una vista con golpes, arañazos y hollín, solo dentro de la chapa. nivel 1 (<66 %) y 2 (<33 %)
+      dan: new Map(),
+      danado(k, i, niv, im, FW, FH, b) {
+        const id = k + i + '_' + niv; let c = this.dan.get(id); if (c) return c;
+        if (this.dan.size > 40) this.dan.delete(this.dan.keys().next().value);
+        c = document.createElement('canvas'); c.width = FW; c.height = FH; const g = c.getContext('2d'); g.drawImage(im, (i & 3) * FW, (i >> 2) * FH, FW, FH, 0, 0, FW, FH);
+        g.globalCompositeOperation = 'source-atop'; let s = i * 97 + 13; const rn = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, W = b[2] - b[0], H = b[3] - b[1];
+        for (let n = 0; n < (niv > 1 ? 11 : 5); n++) {
+          const x = b[0] + W * rn(), y = b[1] + H * (0.25 + 0.65 * rn()), r = 3 + rn() * (niv > 1 ? 9 : 6);
+          g.fillStyle = 'rgba(12,10,10,.42)'; g.beginPath(); g.ellipse(x, y, r, r * 0.55, rn() * 3, 0, 7); g.fill(); g.strokeStyle = 'rgba(235,230,220,.4)'; g.lineWidth = 1; g.beginPath(); g.ellipse(x, y + 1, r, r * 0.55, 0, 0.3, 2.6); g.stroke();
+          g.strokeStyle = n % 2 ? 'rgba(214,208,196,.6)' : 'rgba(80,38,16,.65)'; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x + r * (1 + rn()), y + rn() * 6 - 3); g.stroke();
+        }
+        if (niv > 1) { const q = g.createLinearGradient(0, b[1], 0, b[3]); q.addColorStop(0, 'rgba(10,8,8,.12)'); q.addColorStop(1, 'rgba(10,8,8,.5)'); g.fillStyle = q; g.fillRect(0, 0, FW, FH); }
+        this.dan.set(id, c); return c;
       },
       // Helicóptero policial (pack 22): cuerpo en 8 vistas sin girar el dibujo y rotor de 8 fases encima
       drawHeli(ctx, x, y, hd, t) {
@@ -178,16 +208,27 @@
         // sombra = huella proyectada (rectángulo girado y aplastado), justo bajo las ruedas
         ctx.save(); ctx.translate(v.x + 2, v.y + 2); ctx.scale(1, K); ctx.rotate(v.angle);
         ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+        const alto = v.z || 0; if (alto) ctx.scale(1 - Math.min(0.3, alto / 260), 1 - Math.min(0.3, alto / 260));
         const sw = spec.w * 1.02 * VK, sh = spec.h * 1.05 * VK, r = Math.min(8, sh / 2.5);
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-sw / 2, -sh / 2, sw, sh, r) : ctx.rect(-sw / 2, -sh / 2, sw, sh); ctx.fill();
         ctx.restore();
-        ctx.drawImage(im, (i & 3) * FW, (i >> 2) * FH, FW, FH, dx, dy, FW * s, FH * s);
+        // entre vista y vista el dibujo gira un poco con el coche; balanceo, cabeceo y golpe de suspensión
+        const vivo = v.fw !== undefined && !v.parked && (Math.abs(v.fw) > 4 || v.bl || v.ko || alto);
+        const niv = v.hp < v.maxHp * 0.33 ? 2 : v.hp < v.maxHp * 0.66 ? 1 : 0, src = niv ? this.danado(k, i, niv, im, FW, FH, b) : im, qx = niv ? 0 : (i & 3) * FW, qy = niv ? 0 : (i >> 2) * FH;
+        if (vivo) {
+          let res = v.angle - i * Math.PI / 4; res = Math.atan2(Math.sin(res), Math.cos(res));
+          const base = v.y + footY, bl = v.bl || 0, cab = v.cab || 0, su = v.susp || 0;
+          ctx.save(); ctx.translate(v.x, base - alto); ctx.rotate(res * 0.38 + bl * Math.abs(ca) * 0.05 * Math.sign(ca) - cab * 0.035 * ca - (v.vz ? v.vz * 0.0011 * ca : 0));
+          ctx.transform(1, 0, bl * sa * 0.16, 1 + su * 0.1 - cab * 0.02 * sa, 0, 0);
+          ctx.drawImage(src, qx, qy, FW, FH, dx - v.x, dy - base, FW * s, FH * s); ctx.restore();
+        } else ctx.drawImage(src, qx, qy, FW, FH, dx, dy, FW * s, FH * s);
         // luces de freno: solo cuando la trasera mira a cámara
         if (braking && !P.moto && Math.sin(v.angle) < 0.3) {
           const c = ca, sn = sa, L = spec.w * 0.42 * VK, W = spec.h * 0.32 * VK;
-          const rx = v.x - c * L * 0.9, ry = v.y + footY - 10 * (s / 0.36);
+          const rx = v.x - c * L * 0.9, ry = v.y + footY - 10 * (s / 0.36) - alto;
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255, 40, 40, 0.8)';
-          ctx.beginPath(); ctx.arc(rx - sn * W, ry, 2.4, 0, tau); ctx.arc(rx + sn * W, ry, 2.4, 0, tau); ctx.fill();
+          ctx.beginPath(); ctx.arc(rx - sn * W, ry, 3, 0, tau); ctx.arc(rx + sn * W, ry, 3, 0, tau); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 30, 20, 0.16)'; ctx.beginPath(); ctx.arc(rx, ry, 20, 0, tau); ctx.fill();
           ctx.restore();
         }
         if (v.sirenOn && !P.moto) {
@@ -215,3 +256,4 @@
       limusina: { name: 'Limusina', sprite: 'seat1430_red', dirPack: 'limo', w: 78, h: 30, accel: 215, maxSpeed: 300, turn: 2.2, grip: 0.88, driftGrip: 0.94, maxHp: 220, isGangCar: false, isCivilian: true, isPolice: false },
       mobylette:{ name: 'Mobylette', sprite: 'vespino', dirPack: 'mobylette', w: 34, h: 14, accel: 225, maxSpeed: 270, turn: 3.6, grip: 0.85, driftGrip: 0.91, maxHp: 80, isGangCar: false, isCivilian: true, isPolice: false }
     });
+    for (const k in DirVeh.TINTES) DirVeh.TINTES[k].forEach((f, i) => { DIR_VEH_PACKS[k + '_t' + (i + 1)] = Object.assign({}, DIR_VEH_PACKS[k], { tinte: [k, f] }); });

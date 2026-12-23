@@ -1,0 +1,7 @@
+# Street NPC art v8.4 alpha
+- Source: original 4x4 neutral chroma sheet, stored in art_source/npc_v84/source.png. 16 separate identities with the same head-left pose and 38 world-unit footprint as the crew.
+- 76x76 cells; central pivot; atlas 380x1292, five columns (idle, four derived walking frames). The seventeenth row is the bagless version of the elderly woman. Chroma keyed offline, fringe removed, compact atlas WebP. The walk is a foot-region stretch approximation, not independently drawn or a physical contact-certified cycle.
+- Police clothing is an artistic period approximation, not historically verified. All names in the manifest are visual labels only: AI, roles, collision radii, health, spawning and save schema are unchanged. Neighbor skins also appear among civilians. Special named NPC billboards remain in place. The original sprite layer beneath legacy billboard elders has been removed; the handbag interaction remains.
+- NPC render checks: one body draw when the atlas is valid, one cached stable skin per NPC object; missing assets and custom NB3 overrides fall back to original rendering. `#legacynpc` permits A/B comparison. Old assets remain byte-for-byte identical.
+- New secondary portraits were not integrated; the generation returned concept boards instead of clean individual images. No external credit service used.
+- CPU/contract tests are not measured mobile FPS or visual gameplay acceptance.

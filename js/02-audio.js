@@ -1,8 +1,6 @@
     const AudioEngine = {
       ctx: null,
       enabled: true,
-      engineOsc: null,
-      engineGain: null,
       sirenTimer: null,
       sirenHigh: true,
       radioTimer: null,
@@ -63,20 +61,6 @@
           this.master.connect(this.ctx.destination);
         }
         if (this.ctx.state === 'suspended') this.ctx.resume();
-        if (!this.engineOsc) {
-          this.engineOsc = this.ctx.createOscillator();
-          this.engineGain = this.ctx.createGain();
-          this.engineOsc.type = 'sawtooth';
-          this.engineOsc.frequency.value = 45;
-          this.engineGain.gain.value = 0.0001;
-          const filter = this.ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 250;
-          this.engineOsc.connect(filter);
-          filter.connect(this.engineGain);
-          this.engineGain.connect(this.master);
-          this.engineOsc.start();
-        }
       },
 
       toggle() {
@@ -90,25 +74,12 @@
           if (Game.weather === 'RAIN') this.setRain(true);
         } else {
           btn.textContent = '🔇';
-          if (this.engineGain && this.ctx) this.engineGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.05);
+          Conduccion.calla();
           this.stopSiren();
           this.stopRadio();
           this.stopAmbience();
           this.setRain(false);
         }
-      },
-
-      updateEngineRpm(inVehicle, speedRatio) {
-        if (!this.enabled || !this.ctx || !this.engineOsc) return;
-        const now = this.ctx.currentTime;
-        if (!inVehicle) {
-          this.engineGain.gain.setTargetAtTime(0.0001, now, 0.08);
-          return;
-        }
-        const gearProgress = (speedRatio * 4) % 1;
-        const baseFreq = 42 + (speedRatio > 0.03 ? (34 + gearProgress * 66) : 0);
-        this.engineOsc.frequency.setTargetAtTime(baseFreq * (1 + (Math.random() - 0.5) * 0.02), now, 0.05);
-        this.engineGain.gain.setTargetAtTime(0.04 + gearProgress * 0.025, now, 0.06);
       },
 
       cycleRadio() {
@@ -222,7 +193,6 @@
         this.playOneShot(987.7, 'square', 0.07, 0.09);
         setTimeout(() => this.playOneShot(1318.5, 'square', 0.16, 0.09), 65);
       },
-      playScreech() { this.playOneShot(520 + Math.random() * 140, 'sawtooth', 0.07, 0.022, 360); },
       playGlassSmash() {
         this.playOneShot(1800, 'square', 0.05, 0.09, 600);
         setTimeout(() => this.playOneShot(2200, 'sawtooth', 0.06, 0.08, 450), 35);

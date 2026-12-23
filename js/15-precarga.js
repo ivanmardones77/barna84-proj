@@ -36,10 +36,11 @@
     if (acc < 4000) return;                                           // ventanas de 4 s
     const avg = acc / n; acc = 0; n = 0;
     bad = avg > 29 ? bad + 1 : 0;
-    if (bad >= 2 && step < 2) {                                       // 8 s seguidos por debajo de ~35 fps
+    if (bad >= (step ? 1 : 2) && step < 3) {                                       // 8 s seguidos por debajo de ~35 fps
       bad = 0; step++;
       try {
-        if (step === 1) { if (Lux.q > 0) { Lux.q = 0; Lux.sync(); } }
+        if (step === 1) { Game.suave = 'low'; if (Lux.q > 0) { Lux.q = 0; Lux.sync(); } }
+        else if (step === 2) Game.sinFiltro = true;      // sin GPU, el viñeteado y el tinte a pantalla completa son lo siguiente más caro
         else if (Game.weather === 'RAIN') Game.setWeather('CLEAR');
       } catch (e) {}
     }

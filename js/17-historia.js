@@ -50,8 +50,7 @@
   // ----- guion -----
   // cap: tarjeta de capítulo. Cada línea puede llevar s: 'sonido'. opcion: decisión que cambia algo del juego.
   // punto de interés horizontal (%) de cada ilustración: en móvil vertical la imagen se recorta y así enfoca a los personajes clave
-  const ALIAS = { zetas_in: 's2', zetas_fin: 's3', golpe_in: 's3', golpe_fin: 's4', chato_in: 's1' };   // las escenas especiales reutilizan ilustraciones
-  const FOCO = { prologo: 48, s1: 62, s2: 20, s3: 55, s4: 46, fin_rey: 55, fin_costa: 45 };
+  const FOCO = { prologo: 48, s1: 62, s2: 20, s3: 55, s4: 46, fin_rey: 55, fin_costa: 45, zetas_in: 62, zetas_fin: 52, golpe_in: 58, golpe_fin: 62, chato_in: 36 };
   const ESCENAS = {
     prologo: {
       cap: ['CAPÍTULO 1', 'SE ACABÓ EL PLAZO'], fecha: 'BARCELONA · 23 DE OCTUBRE DE 1984', lugar: 'Pensión Las Tres Gracias · Poble Sec', amb: 'radio',
@@ -258,7 +257,7 @@
       const sc = ESCENAS[id]; if (!sc) { cb && cb(); return; }
       this.build(); this.cur = sc; this.id = id; this.i = -1; this.cb = cb || null; this.active = true; this.wait = false;
       this.el.style.display = 'flex'; this.q.fecha.textContent = sc.fecha; this.q.lugar.textContent = sc.lugar; this.q.who.textContent = ''; this.q.txt.textContent = ''; this.q.opt.style.display = 'none';
-      try { const im = this.img, u = 'assets/escenas/' + (ALIAS[id] || id) + '.webp', pre = new Image(); const fx = (FOCO[ALIAS[id] || id] != null ? FOCO[ALIAS[id] || id] : 50) + '%'; im.style.backgroundPosition = fx + ' 50%'; im.style.transformOrigin = fx + ' 50%'; im.style.opacity = 0; pre.onload = () => { if (this.id === id) { im.style.backgroundImage = 'url(' + u + ')'; im.style.opacity = 1; } }; pre.src = u; } catch (e) {}
+      try { const im = this.img, u = 'assets/escenas/' + id + '.webp', pre = new Image(); const fx = (FOCO[id] || 50) + '%'; im.style.backgroundPosition = fx + ' 50%'; im.style.transformOrigin = fx + ' 50%'; im.style.opacity = 0; pre.onload = () => { if (this.id === id) { im.style.backgroundImage = 'url(' + u + ')'; im.style.opacity = 1; } }; pre.src = u; } catch (e) {}
       this.luz.style.display = sc.amb === 'sirena' ? 'block' : 'none';
       try { Snd.play('bajo'); if (sc.amb) { Snd.play(sc.amb === 'sirena' ? 'estatica' : 'estatica'); } } catch (e) {}
       const c = this.q.cap; c.querySelector('.c1').textContent = sc.cap[0]; c.querySelector('.c2').textContent = sc.cap[1]; c.querySelector('.c3').textContent = sc.fecha; c.style.display = 'flex'; c.style.opacity = 1;

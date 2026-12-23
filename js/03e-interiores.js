@@ -8,13 +8,10 @@
       base: 'assets/interior09/',
       img: {}, pat: {},
       FURN: { barra: 1, mesa: 1, billar: 1, maq: 1, cama: 1, arm: 1, mostr: 1, estante: 1, caja: 1, sofa: 1, gramola: 1, escen: 1, butacas: 1, celda: 1, puesto: 1, vitrina: 1 },
-      // pared del fondo por tipo de local
-      WALL: { safehouse: 'estuco', billar: 'madera_panel', corrupt_bar: 'madera_panel', tienda: 'ladrillo', market: 'ladrillo', pharmacy: 'azul_zocalo',
-              bank: 'estuco', arcade: 'ladrillo', cabaret: 'madera_panel', pension: 'estuco', comisaria: 'azul_zocalo', cine: 'madera_panel', mercado: 'azul_zocalo', lonja: 'ladrillo' },
       on() { return typeof City25 !== 'undefined' && City25.on; },
       im(k) {
         let i = this.img[k];
-        if (!i) { i = this.img[k] = new Image(); i.decoding = 'async'; i.src = (k.indexOf('p10/') === 0 ? 'assets/interior10/props/' + k.slice(4) : k.indexOf('c11/') === 0 ? 'assets/culture11/props/' + k.slice(4) : this.base + k) + '.webp'; }
+        if (!i) { i = this.img[k] = new Image(); i.decoding = 'async'; i.src = (k.indexOf('p10/') === 0 ? 'assets/interior10/props/' + k.slice(4) : k.indexOf('m/') === 0 ? 'assets/interior11/' + k.slice(2) : k.indexOf('c11/') === 0 ? 'assets/culture11/props/' + k.slice(4) : this.base + k) + '.webp'; }
         return i.complete && i.naturalWidth ? i : null;
       },
       FLOOR_S: 0.3,                                                                   // escala de las baldosas (antes 0,42: una baldosa era casi tan grande como una persona)
@@ -25,16 +22,17 @@
         const fs = this.FLOOR_S; ctx.save(); ctx.scale(fs, fs); ctx.fillStyle = p; ctx.fillRect(0, 0, W / fs + 2, H / fs + 2); ctx.restore();
         return true;
       },
-      // pared del fondo: banda de 56 de alto sobre la sala, repetida en horizontal
-      wall(ctx, type, W) {
+      // pared del fondo ilustrada (588x100 unidades, de lado a lado) y lo que va plano en el suelo: felpudo, alfombra y manchas
+      FLAT: { safehouse: [['alfombra_persa', 275, 252, 150]], pension: [['alfombra_persa', 280, 262, 160]], corrupt_bar: [['mancha_suelo', 350, 280, 54]], billar: [['mancha_suelo', 300, 215, 50]], arcade: [['mancha_suelo', 160, 290, 54]], tienda: [['mancha_suelo', 160, 280, 60]], lonja: [['mancha_suelo', 250, 200, 60]] },
+      wall(ctx, type, W, H) {
         if (!this.on()) return;
-        const k = this.WALL[type]; if (!k) return; const im = this.im('walls/' + k); if (!im) return;
-        const s = 56 / im.naturalHeight, p = this.pat['w' + k] || (this.pat['w' + k] = ctx.createPattern(im, 'repeat-x'));
-        ctx.save(); ctx.translate(-14, -56); ctx.scale(s, s); ctx.fillStyle = p; ctx.fillRect(0, 0, (W + 28) / s, im.naturalHeight); ctx.restore();
-        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-14, -4, W + 28, 4);           // rodapié / sombra contra el suelo
+        const im = this.im('m/pared_' + type); if (im) ctx.drawImage(im, -14, -100, W + 28, 100);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-14, 0, W + 28, 5);           // sombra de la pared en el suelo
+        [['felpudo', W / 2 + 7, H - 2, 74]].concat(this.FLAT[type] || []).forEach(([k, cx, y, w]) => { const f = this.im('m/' + k); if (f) { const h = w * f.naturalHeight / f.naturalWidth; ctx.drawImage(f, cx - w / 2, y - h, w, h); } });
       },
       // pack 10: objetos que ocupan suelo (llevan colisión, sin acción)
       P10: { futbolin: 1, pinball: 1, banco_herramientas: 1, carro_herramientas: 1, gato_hidraulico: 1, neumaticos: 1, televisor_crt: 1 },
+      P11: { cajas_cerveza: 1, cartones: 1, cuerda_banco: 1, estufa_butano: 1, lampara_pie: 1, papelera: 1, paraguero: 1, perchero: 1, silla_madera: 1, taburete: 1 },
       // pack 11: muebles de cultura que ocupan suelo
       C11: { estanteria_vhs: 1, expositor_casetes: 1, expositor_vinilos: 1, expositor_revistas: 1, expositor_prensa: 1, perchero_ropa: 1, mesa_libros: 1, maquina_tabaco: 1, proyector_cine: 1 },
       // ¿qué dibujo del pack lleva este mueble? null = el de siempre
@@ -42,6 +40,7 @@
         if (!this.on()) return null;
         this._t = type;
         if (it[4] > it[3] * 1.3) return null;                                           // vertical en planta: no hay vista lateral
+        if (this.P11[k]) return this.im('m/' + k);
         if (this.P10[k]) return this.im('p10/' + k);
         if (this.C11[k]) return this.im('c11/' + k);
         if (k === 'maq') return it[5] === '🕹' ? this.im('furniture/maq') : it[5] === '🎰' ? this.im('p10/tragaperras') : it[5] === '🎯' ? this.im('p10/diana') : null;
@@ -59,14 +58,20 @@
       },
       // pack 10: objetos nuevos que se añaden a la sala al entrar (sin acción; no tapan puerta ni caminos)
       EXTRA: {
-        arcade: [['pinball', 250, 30, 40, 46], ['futbolin', 200, 100, 100, 44]],
-        corrupt_bar: [['futbolin', 360, 130, 100, 44], ['maquina_tabaco', 470, 262, 40, 30]],
-        safehouse: [['banco_herramientas', 196, 112, 110, 40], ['carro_herramientas', 330, 104, 40, 36], ['gato_hidraulico', 400, 232, 60, 28], ['neumaticos', 470, 236, 60, 50]],
-        tienda: [['estanteria_vhs', 380, 100, 90, 34], ['expositor_casetes', 90, 100, 60, 36]],
-        market: [['expositor_vinilos', 40, 240, 100, 40], ['expositor_revistas', 480, 220, 40, 40]],
-        mercado: [['mesa_libros', 50, 120, 100, 40], ['perchero_ropa', 400, 120, 110, 36]],
-        pension: [['expositor_prensa', 80, 100, 50, 40]],
-        cine: [['proyector_cine', 470, 250, 50, 40]]
+        billar: [['cajas_cerveza', 22, 22, 36, 24], ['perchero', 502, 26, 30, 16], ['taburete', 214, 150, 18, 14], ['taburete', 474, 128, 18, 14], ['taburete', 92, 282, 18, 14], ['taburete', 136, 282, 18, 14], ['papelera', 366, 304, 18, 14]],
+        pharmacy: [['silla_madera', 440, 200, 22, 16], ['silla_madera', 474, 200, 22, 16], ['silla_madera', 508, 200, 22, 16], ['papelera', 350, 134, 18, 14], ['paraguero', 196, 308, 18, 14]],
+        bank: [['cuerda_banco', 150, 196, 60, 14], ['cuerda_banco', 222, 196, 60, 14], ['perchero', 24, 24, 30, 16], ['papelera', 34, 196, 18, 14], ['paraguero', 196, 308, 18, 14]],
+        cabaret: [['lampara_pie', 120, 30, 22, 14], ['lampara_pie', 420, 30, 22, 14], ['cuerda_banco', 184, 108, 60, 14], ['cuerda_banco', 316, 108, 60, 14], ['taburete', 60, 286, 18, 14], ['taburete', 106, 286, 18, 14], ['perchero', 502, 40, 30, 16]],
+        comisaria: [['perchero', 24, 30, 30, 16], ['estufa_butano', 110, 50, 28, 18], ['silla_madera', 470, 110, 22, 16], ['silla_madera', 504, 110, 22, 16], ['papelera', 380, 200, 18, 14], ['paraguero', 196, 308, 18, 14]],
+        lonja: [['cajas_cerveza', 20, 70, 36, 24], ['cajas_cerveza', 504, 70, 36, 24], ['cartones', 24, 290, 44, 24], ['cartones', 486, 290, 44, 24], ['papelera', 366, 306, 18, 14]],
+        arcade: [['pinball', 250, 30, 40, 46], ['futbolin', 200, 100, 100, 44], ['taburete', 52, 94, 18, 14], ['taburete', 192, 94, 18, 14], ['cajas_cerveza', 20, 290, 36, 24], ['papelera', 510, 296, 18, 14]],
+        corrupt_bar: [['futbolin', 360, 130, 100, 44], ['maquina_tabaco', 470, 262, 40, 30], ['cajas_cerveza', 20, 20, 36, 24], ['paraguero', 196, 308, 18, 14], ['papelera', 366, 308, 18, 14]],
+        safehouse: [['banco_herramientas', 196, 112, 110, 40], ['carro_herramientas', 330, 104, 40, 36], ['gato_hidraulico', 400, 232, 60, 28], ['neumaticos', 470, 236, 60, 50], ['perchero', 146, 20, 30, 16], ['estufa_butano', 28, 124, 28, 18], ['lampara_pie', 516, 180, 22, 14], ['cajas_cerveza', 22, 286, 36, 24], ['cartones', 96, 290, 44, 24], ['papelera', 366, 300, 18, 14]],
+        tienda: [['estanteria_vhs', 380, 100, 90, 34], ['expositor_casetes', 90, 100, 60, 36], ['cartones', 24, 232, 44, 24], ['cartones', 60, 284, 44, 24], ['estufa_butano', 506, 200, 28, 18], ['cajas_cerveza', 470, 284, 36, 24], ['papelera', 366, 306, 18, 14]],
+        market: [['expositor_vinilos', 40, 240, 100, 40], ['expositor_revistas', 480, 220, 40, 40], ['lampara_pie', 24, 34, 22, 14], ['silla_madera', 350, 96, 22, 16], ['perchero', 500, 30, 30, 16], ['cartones', 420, 290, 44, 24], ['paraguero', 196, 308, 18, 14]],
+        mercado: [['mesa_libros', 50, 120, 100, 40], ['perchero_ropa', 400, 120, 110, 36], ['cajas_cerveza', 172, 56, 36, 24], ['cajas_cerveza', 352, 56, 36, 24], ['cartones', 40, 270, 44, 24], ['cartones', 476, 270, 44, 24], ['papelera', 366, 306, 18, 14]],
+        pension: [['expositor_prensa', 80, 100, 50, 40], ['lampara_pie', 140, 196, 22, 14], ['lampara_pie', 402, 196, 22, 14], ['perchero', 500, 100, 30, 16], ['estufa_butano', 352, 74, 28, 18], ['paraguero', 196, 308, 18, 14]],
+        cine: [['proyector_cine', 470, 250, 50, 40], ['cuerda_banco', 352, 296, 60, 14], ['cuerda_banco', 166, 296, 60, 14], ['papelera', 100, 278, 18, 14], ['lampara_pie', 24, 60, 22, 14], ['lampara_pie', 512, 60, 22, 14]]
       },
       extra(d, type) {
         this._done = new Set();                                                        // objetos sobre muebles: se recalculan en cada visita
@@ -79,18 +84,11 @@
               pension: [['mostr', 0.18, 'telefono_rotatorio', 20], ['mostr', 0.45, 'c11:cinta_casete', 10]],
               market: [['mostr', 0.2, 'c11:disco_vinilo', 18]],
               comisaria: [['mostr', 0.86, 'telefono_rotatorio', 20]] },
-      // carteles y chapas en la pared del fondo: [cartel, posición (0-1), alto]
-      POSTERS: { cine: [['cartel_cine', 0.26, 44], ['cartel_cine', 0.92, 44]], corrupt_bar: [['cartel_rock', 0.27, 42], ['chapa_refresco', 0.9, 34]],
-                 cabaret: [['cartel_rock', 0.92, 42]], safehouse: [['cartel_rock', 0.92, 42]], mercado: [['chapa_refresco', 0.95, 32]],
-                 arcade: [['carteles_arrancados', 0.9, 44]] },
-      // en pared y techo: relojes, fluorescentes y lámparas sobre los billares
-      CLOCK: { pension: 1, comisaria: 1, bank: 1, corrupt_bar: 1, pharmacy: 1 },
-      TUBES: { tienda: 1, market: 1, comisaria: 1, mercado: 1, lonja: 1, pharmacy: 1, bank: 1 },
       decor(ctx, I) {
         if (!this.on()) return;
         this.calib(ctx, I);
-        if (I.b.type === 'cine') I.room.it.forEach(it => { if (it[0] !== 'pantalla') return; const [, x, y, w, h] = it, t = Game.tick;
-          ctx.fillStyle = '#1c1917'; ctx.fillRect(x - 6, y - 40, w + 12, h + 46);                                        // marco
+        if (I.b.type === 'cine') I.room.it.forEach(it => { if (it[0] !== 'pantalla') return; const [, x, , w] = it, y = -58, h = 48, t = Game.tick;   // la pantalla va en la pared
+          ctx.fillStyle = '#1c1917'; ctx.fillRect(x - 5, y - 39, w + 10, h + 44);                                        // marco
           const g = ctx.createLinearGradient(x, 0, x + w, 0), k = 0.75 + 0.25 * Math.sin(t * 7) * Math.sin(t * 2.3);
           g.addColorStop(0, `rgba(${170 * k | 0},${190 * k | 0},${220 * k | 0},1)`); g.addColorStop(0.5, `rgba(${235 * k | 0},${225 * k | 0},${200 * k | 0},1)`); g.addColorStop(1, `rgba(${160 * k | 0},${150 * k | 0},${190 * k | 0},1)`);
           ctx.fillStyle = g; ctx.fillRect(x, y - 34, w, h + 34);
@@ -99,11 +97,6 @@
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(200,210,255,0.06)';                 // haz del proyector
           ctx.beginPath(); ctx.moveTo(x + w * 0.4, y + h); ctx.lineTo(x + w * 0.6, y + h); ctx.lineTo(x + w * 0.56, 300); ctx.lineTo(x + w * 0.44, 300); ctx.closePath(); ctx.fill(); ctx.restore(); });
         const type = I.b.type, W = I.W, put = (k, cx, top, h) => { const im = this.im('p10/' + k); if (!im) return; const w = h * im.naturalWidth / im.naturalHeight; ctx.drawImage(im, Math.round(cx - w / 2), Math.round(top), Math.round(w), Math.round(h)); };
-        if (this.TUBES[type]) { put('fluorescente', W * 0.18, -50, 18); put('fluorescente', W * 0.82, -50, 18); }
-        if (this.CLOCK[type]) put('reloj_pared', W * 0.66, -44, 26);
-        (this.POSTERS[type] || []).forEach(([k, f, h]) => { const im = this.im('c11/' + k); if (!im) return; const w = h * im.naturalWidth / im.naturalHeight;
-          ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(Math.round(W * f - w / 2) + 2, -52 + 2, Math.round(w), h);
-          ctx.drawImage(im, Math.round(W * f - w / 2), -52, Math.round(w), h); });
         I.room.it.forEach(it => { if (it[0] !== 'billar') return; const im = this.sprite('billar', it, type); const top = im ? this.box(it, im).y1 - this.box(it, im).dh : it[2];
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,230,150,0.10)'; ctx.beginPath(); ctx.ellipse(it[1] + it[3] / 2, top + 30, it[3] * 0.45, 26, 0, 0, 7); ctx.fill(); ctx.restore();
           put('lampara_billar', it[1] + it[3] / 2, top - 46, 40); });
@@ -138,6 +131,7 @@
       // al dibujo (lo que ves es lo que choca). Los módulos (butacas, puestos, estantes, barras largas) se repiten hasta cubrir la huella.
       MAXH: { barra: 64, mostr: 56, arm: 66, estante: 56, estanteria_vhs: 62, caja: 60, billar: 56, futbolin: 50, pinball: 50, maq: 54, maquina_tabaco: 52,
               banco_herramientas: 50, neumaticos: 40, gato_hidraulico: 50, expositor_casetes: 56, expositor_prensa: 56, expositor_revistas: 56, expositor_vinilos: 56,
+              cajas_cerveza: 40, cartones: 34, cuerda_banco: 32, estufa_butano: 40, lampara_pie: 68, papelera: 24, paraguero: 30, perchero: 64, silla_madera: 32, taburete: 32,
               mesa: 52, mesa_libros: 52, perchero_ropa: 62, proyector_cine: 49, vitrina: 56, puesto: 56, celda: 72, butacas: 56, sofa: 56, cama: 62 },
       MODULAR: { butacas: 1, puesto: 1, estante: 1, vitrina: 1, arm: 1 },
       K: {}, ver: 1, sel: null,

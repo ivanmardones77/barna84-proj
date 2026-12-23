@@ -422,9 +422,7 @@
       g.save(); g.translate(x, y);
       if (ground) { const b = Math.sin(performance.now() / 260) * 3; g.fillStyle = '#fde68a'; g.beginPath(); g.moveTo(-6, -46 + b); g.lineTo(6, -46 + b); g.lineTo(0, -38 + b); g.fill(); g.rotate(k === 'bat' ? 1.35 : 0); }
       else g.rotate(rot);
-      if (k === 'bottle') { g.fillStyle = '#166534'; g.fillRect(-4, -20, 8, 20); g.fillRect(-2, -30, 4, 10); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-2, -18, 2, 12); }
-      else if (k === 'stool') { g.fillStyle = '#92400e'; g.fillRect(-13, -26, 26, 6); g.strokeStyle = '#78350f'; g.lineWidth = 3; g.beginPath(); g.moveTo(-9, -20); g.lineTo(-12, 0); g.moveTo(9, -20); g.lineTo(12, 0); g.moveTo(0, -20); g.lineTo(0, 0); g.stroke(); }
-      else { g.fillStyle = '#a16207'; g.fillRect(-3, -40, 6, 40); g.fillStyle = '#ca8a04'; g.fillRect(-4, -40, 8, 14); }
+      const [f, h] = { bottle: ['botella', 30], stool: ['taburete', 32], bat: ['bate', 48] }[k], i = im(`assets/lucha/arma_${f}.webp`); if (ok(i)) { const w = h * i.naturalWidth / i.naturalHeight; g.drawImage(i, -w / 2, -h, w, h); }
       g.restore();
     },
     drawFG(g) {   // primer plano, más rápido que la cámara: farolas, columnas y barandillas en sombra

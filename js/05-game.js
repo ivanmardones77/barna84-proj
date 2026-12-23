@@ -1538,7 +1538,7 @@
       notify(icon, text, kind = 'info') {
         const box = document.getElementById('avisoStack'); if (!box) return;
         const el = document.createElement('div');
-        el.className = 'aviso ' + kind; el.textContent = icon + ' ' + text;
+        el.className = 'aviso ' + kind; el.innerHTML = conIconos((icon + ' ' + text).replace(/</g, '&lt;'));
         box.appendChild(el);
         while (box.children.length > 4) box.removeChild(box.firstChild);
         setTimeout(() => el.classList.add('out'), 4800);
@@ -3023,6 +3023,7 @@
       },
 
       updateHud() {
+        document.body.classList.toggle('dentro', Interior.on);
         const char = this.getChar();
         document.getElementById('hudCharName').textContent = char.name;
 
@@ -3084,7 +3085,7 @@
 
         const stars = Math.floor(this.player.calenton);
         const badgesEl = document.getElementById('hudBadges');
-        const bk = stars + ''; if (this._bk !== bk) { this._bk = bk; badgesEl.style.display = stars ? '' : 'none'; badgesEl.innerHTML = '🚨'.repeat(stars) + `<span style="opacity:.22;filter:grayscale(1)">${'🚨'.repeat(5 - stars)}</span>`; }
+        const bk = stars + ''; if (this._bk !== bk) { this._bk = bk; badgesEl.style.display = stars ? '' : 'none'; badgesEl.innerHTML = conIconos('🚨'.repeat(stars) + `<span style="opacity:.25;filter:grayscale(1)">${'🚨'.repeat(5 - stars)}</span>`); }
         badgesEl.className = stars > 0 ? 'wanted-blink' : '';
 
         const carMini = document.getElementById('hudCarMini');

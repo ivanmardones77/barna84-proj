@@ -44,14 +44,15 @@
 
   // ---------- arte ----------
   const Art = {
-    side: {},
+    side: {}, fondos: {},
+    fondo(v) { return this.fondos[v] || (this.fondos[v] = CharArt.load(`assets/lucha/fondo_${v}.webp`)); },
     // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
     SIDE_H: { angel: 138, merche: 134, toni: 128, paco: 128, vargas: 125, rival: 127, bar_rival: 128, bar_mujer: 125, mudo: 108 },
     TEST: {}, N9: { mudo: 5 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
     NPC_SIDE: { 0: 'bar_mujer', 1: 'bar_obrero', 2: 'bar_mujer', 3: 'bar_borracho', 8: 'bar_rival', 9: 'bar_rival', 10: 'bar_rival', 11: 'bar_rival', 12: 'bar_obrero', 13: 'bar_mujer', 14: 'bar_borracho', 15: 'bar_macarra' },
-    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1, rubio: 1 }, ob: {}, WIDE9: { rival: 1, bar_obrero: 1, toni_banda: 1 }, w9: {},
+    OWN_BOTTLE: { toni: 1, paco: 1, merche: 1, bar_borracho: 1, bar_macarra: 1, rubio: 1 }, ob: {}, WIDE9: { rival: 1, bar_rival: 1, bar_mujer: 1, bar_obrero: 1, toni_banda: 1 }, w9: {},
     wide9(id) { if (!this.WIDE9[id]) return null; const im = this.w9[id] || (this.w9[id] = CharArt.load(`assets/lucha/${id}_side9.webp`)); return CharArt.ok(im) ? im : null; },   // fila de poder ancha (celdas 320x200, pie 160,190)
     ownBottle(id) { if (!this.OWN_BOTTLE[id]) return null; const im = this.ob[id] || (this.ob[id] = CharArt.load(`assets/lucha/${id}_botella.webp`)); return CharArt.ok(im) ? im : null; },
     hasSheet(row) { const id = this.NPC_SIDE[row]; return !!(id && this.sideImg(id)); },
@@ -107,12 +108,12 @@
       if (this.on) return false; this.cfg = cfg || {}; this.on = true; this.build();
       const pd = this.playerDef(); this.P = mkF(pd, 200, 1, true); this.E = mkF(this.cfg.rival || this.defFromPed({ role: 'quinqui' }), 440, -1, false);
       this.round = 1; this.stats = { hits: 0, maxCombo: 0, specials: 0, perfect: false }; this.newRound(true);
-      this.venue = this.cfg.venue || 'calle'; this.bgC = null;
+      this.venue = this.cfg.venue || 'calle';
       Rot.enter(); this.el.style.display = 'flex'; this.fit(); this.last = performance.now(); this.keys = {}; this.btn = {}; this.prev = {};
       try { AudioEngine.updateSiren && AudioEngine.updateSiren(false); } catch (e) { }
       // no se empieza hasta tener las hojas de los dos: antes se veía un muñeco borroso los primeros instantes
       const t0 = performance.now(), ids = [this.P, this.E].map(f => { const A = Art.get(f.def); return A.sideId || A.id; });
-      const go = t => { if (!this.on) return; const lista = ids.every(id => Art.sideImg(id) || Art.side[`assets/lucha/${id}_side.webp`] === null); if (!lista && t - t0 < 4000) return requestAnimationFrame(go); this.last = t; this.loop(t); };
+      const go = t => { if (!this.on) return; ids.forEach(id => Art.wide9(id)); const lista = CharArt.ok(Art.fondo(this.venue)) && ids.every(id => Art.sideImg(id) || Art.side[`assets/lucha/${id}_side.webp`] === null); if (!lista && t - t0 < 4000) return requestAnimationFrame(go); this.last = t; this.loop(t); };
       requestAnimationFrame(go); return true;
     },
     newRound(first) {
@@ -181,7 +182,7 @@
       let w = Math.min(vw, (vh - (touch && port ? 230 : touch ? 0 : 40)) * LW / LH); w = Math.max(240, w);
       const h = w * LH / LW, dpr = Math.min(2.5, window.devicePixelRatio || 1), R = w * dpr / LW;
       this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; this.cv.style.marginTop = '0px';
-      this.cv.width = Math.round(LW * R); this.cv.height = Math.round(LH * R); this.R = R; this.bgC = null;
+      this.cv.width = Math.round(LW * R); this.cv.height = Math.round(LH * R); this.R = R;
       const s = port ? Math.min(1.25, Math.max(0.85, vw / 390)) : Math.min(1, vh / 420);
       this.el.querySelectorAll('.lzone,.lact').forEach(gp => { gp.style.transform = `scale(${s.toFixed(2)})`; gp.style.transformOrigin = gp.classList.contains('lzone') ? 'left bottom' : 'right bottom'; });
     },
@@ -361,57 +362,10 @@
       this.hud(g);
     },
     bg(g) {
-      if (!this.bgC) { const c = document.createElement('canvas'); c.width = Math.round(LW * this.R); c.height = Math.round(LH * this.R); const x = c.getContext('2d'); x.setTransform(this.R, 0, 0, this.R, 0, 0); this.paintBg(x, this.venue); this.bgC = c; }
-      const t = this.pt;
-      if (this.venue === 'bar') { const im = Art.fondoBar || (Art.fondoBar = CharArt.load('assets/lucha/fondo_bar.webp')); if (CharArt.ok(im)) {
-        // panorámica del bar: el suelo del dibujo (y≈195) coincide con el del combate y se desplaza con los luchadores
-        const sc = 1.22, w = im.naturalWidth * sc, h = im.naturalHeight * sc, mid = (this.P.x + this.E.x) / 2, x = Math.max(LW - w, Math.min(0, -(w - LW) / 2 - (mid - LW / 2) * 0.55)), top = GY - 192 * sc;
-        if (top > 0) { g.drawImage(im, 0, 0, im.naturalWidth, 14, x, 0, w, top + 2); const sh = g.createLinearGradient(0, 0, 0, top); sh.addColorStop(0, 'rgba(8,5,3,.85)'); sh.addColorStop(1, 'rgba(8,5,3,.15)'); g.fillStyle = sh; g.fillRect(0, 0, LW, top + 2); }
-        g.drawImage(im, x, top, w, h); if (top + h < LH) { g.fillStyle = '#2a1a10'; g.fillRect(0, top + h, LW, LH - top - h); } return;
-      } }
-      if (this.venue === 'calle') { const im = Art.fondoCalle || (Art.fondoCalle = CharArt.load('assets/lucha/fondo_calle.webp')); if (CharArt.ok(im)) {
-        // fachada de noche: el asfalto (y≈830 del dibujo) bajo los pies; se desplaza un poco con los luchadores
-        const k = LH / im.naturalHeight * 1.12, w = im.naturalWidth * k, h = im.naturalHeight * k, mid = (this.P.x + this.E.x) / 2, x = Math.max(LW - w, Math.min(0, -(w - LW) / 2 - (mid - LW / 2) * 0.12)), top = Math.min(0, Math.max(LH - h, GY - 830 * k));
-        g.drawImage(im, x, top, w, h); return;
-      } }
-      g.drawImage(this.bgC, 0, 0, LW, LH);
-      // público que se mueve
-      g.save();
-      for (let i = 0; i < 14; i++) { const x = 18 + i * 46 + (i % 2) * 10, j = Math.abs(Math.sin(t * (3 + i % 3) + i)) * (this.phase === 'ko' ? 9 : 3), h = 46 + (i * 7) % 14; g.fillStyle = i % 2 ? '#0d0b10' : '#16121b'; g.beginPath(); g.ellipse(x, GY - 104 - h - j, 11, 12, 0, 0, 7); g.fill(); g.fillRect(x - 15, GY - 96 - h - j, 30, h + 10); if ((i + Math.floor(t * 2)) % 5 === 0) { g.fillRect(x + 10, GY - 120 - h - j, 6, 22); } }
-      g.restore();
-      if (this.venue === 'descampado') { const f = 0.6 + 0.4 * Math.sin(t * 11) * Math.sin(t * 7); g.fillStyle = `rgba(251,146,60,${0.18 * f})`; g.beginPath(); g.ellipse(560, GY - 20, 90, 60, 0, 0, 7); g.fill(); g.fillStyle = '#f97316'; for (let i = 0; i < 5; i++) { const h = 14 + Math.sin(t * 9 + i) * 6; g.beginPath(); g.ellipse(548 + i * 6, GY - 66 - h / 2, 4, h / 2, 0, 0, 7); g.fill(); } }
-    },
-    paintBg(x, v) {
-      const sky = x.createLinearGradient(0, 0, 0, GY);
-      if (v === 'bar') {
-        x.fillStyle = '#2a1a12'; x.fillRect(0, 0, LW, GY);
-        x.fillStyle = '#3b2416'; for (let i = 0; i < LW; i += 34) x.fillRect(i, 0, 3, 150);
-        x.fillStyle = '#1d4d3a'; x.fillRect(0, 150, LW, GY - 150); x.fillStyle = 'rgba(255,255,255,.05)'; for (let yy = 150; yy < GY; yy += 18) for (let xx = (yy / 18 % 2) * 18; xx < LW; xx += 36) x.fillRect(xx, yy, 17, 17);
-        x.fillStyle = '#4a2c17'; x.fillRect(20, 40, 240, 14); x.fillRect(20, 92, 240, 14);
-        const bc = ['#15803d', '#a16207', '#b91c1c', '#e5e7eb', '#166534', '#92400e']; for (let i = 0; i < 20; i++) { x.fillStyle = bc[i % 6]; x.fillRect(28 + i * 11, 14 + (i % 3) * 2, 7, 26 - (i % 3) * 2); x.fillStyle = bc[(i + 3) % 6]; x.fillRect(28 + i * 11, 68 + (i % 2) * 3, 7, 24 - (i % 2) * 3); }
-        x.shadowColor = '#22d3ee'; x.shadowBlur = 14; x.fillStyle = '#67e8f9'; x.font = 'bold 24px "Chakra Petch",sans-serif'; x.textAlign = 'center'; x.fillText('BAR EL CHATO', 470, 136); x.shadowBlur = 0;
-        x.fillStyle = '#111'; x.fillRect(290, 76, 74, 54); x.fillStyle = '#3f6212'; x.fillRect(296, 82, 62, 42); x.fillStyle = '#ecfccb'; x.fillRect(326, 82, 2, 42);
-        x.fillStyle = '#7c2d12'; x.fillRect(530, 76, 70, 92); x.fillStyle = '#fde68a'; x.font = 'bold 11px sans-serif'; x.fillText('RUMBA', 565, 110); x.fillText('84', 565, 130);
-      } else if (v === 'descampado') {
-        sky.addColorStop(0, '#0b1026'); sky.addColorStop(1, '#3b1d2e'); x.fillStyle = sky; x.fillRect(0, 0, LW, GY);
-        x.fillStyle = '#fff'; for (let i = 0; i < 40; i++) x.fillRect((i * 97) % LW, (i * 53) % 120, 1.5, 1.5);
-        x.fillStyle = '#121019'; [[0, 70, 90], [86, 40, 120], [200, 90, 80], [300, 30, 130], [430, 60, 100], [530, 20, 110]].forEach(([bx, by, bw]) => { x.fillRect(bx, by + 40, bw, GY); for (let wy = by + 52; wy < GY - 120; wy += 16) for (let wx = bx + 8; wx < bx + bw - 8; wx += 14) { if (((wx * 7 + wy * 3) % 11) < 3) { x.fillStyle = '#fbbf24'; x.fillRect(wx, wy, 6, 8); x.fillStyle = '#121019'; } } });
-        x.strokeStyle = 'rgba(160,160,170,.4)'; x.lineWidth = 1; for (let i = -GY; i < LW; i += 12) { x.beginPath(); x.moveTo(i, GY - 40); x.lineTo(i + 60, GY - 100); x.stroke(); x.beginPath(); x.moveTo(i + 60, GY - 40); x.lineTo(i, GY - 100); x.stroke(); }
-        x.fillStyle = '#44403c'; x.fillRect(530, GY - 60, 46, 60); x.fillStyle = '#292524'; x.fillRect(530, GY - 60, 46, 6);
-      } else {
-        x.fillStyle = '#6b2d1f'; x.fillRect(0, 0, LW, GY);
-        for (let yy = 0; yy < GY; yy += 12) for (let xx = (yy / 12 % 2) * 16; xx < LW; xx += 32) { x.fillStyle = ((xx + yy) % 5) ? '#7c3a26' : '#5b2618'; x.fillRect(xx, yy, 30, 10); }
-        x.fillStyle = '#57534e'; x.fillRect(220, 60, 200, 200); x.fillStyle = '#78716c'; for (let yy = 64; yy < 258; yy += 8) x.fillRect(222, yy, 196, 3);
-        x.font = 'bold 38px "Chakra Petch",sans-serif'; x.textAlign = 'center'; x.lineWidth = 5; x.strokeStyle = '#111'; x.strokeText("B'84", 320, 170); x.fillStyle = '#f472b6'; x.fillText("B'84", 320, 170);
-        x.font = 'bold 22px "Chakra Petch",sans-serif'; x.strokeText('BESÒS', 110, 120); x.fillStyle = '#38bdf8'; x.fillText('BESÒS', 110, 120); x.strokeText('LA MINA', 530, 150); x.fillStyle = '#facc15'; x.fillText('LA MINA', 530, 150);
-        x.fillStyle = '#1f2937'; x.fillRect(600, 10, 6, GY - 10); x.fillStyle = '#fde68a'; x.beginPath(); x.ellipse(590, 14, 18, 6, 0, 0, 7); x.fill();
-      }
-      // suelo
-      const fl = x.createLinearGradient(0, GY - 20, 0, LH); fl.addColorStop(0, v === 'bar' ? '#5b4636' : v === 'descampado' ? '#3f2e22' : '#3f3f46'); fl.addColorStop(1, '#0c0a09');
-      x.fillStyle = fl; x.fillRect(0, GY - 18, LW, LH);
-      if (v === 'bar') { for (let i = -10; i < 30; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.18)'; x.beginPath(); x.moveTo(i * 40, GY - 18); x.lineTo(i * 40 + 40, GY - 18); x.lineTo(i * 70 + 70 - 200, LH); x.lineTo(i * 70 - 200, LH); x.fill(); } }
-      if (v === 'descampado') { x.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 30; i++) x.fillRect((i * 71) % LW, GY - 10 + (i * 13) % 40, 18, 3); }
-      x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, GY - 18, LW, 3);
+      // ilustración del sitio: el suelo (y≈830 del dibujo) bajo los pies; se desplaza un poco con los luchadores
+      const im = Art.fondo(this.venue); if (!CharArt.ok(im)) { g.fillStyle = '#17120f'; g.fillRect(0, 0, LW, LH); return; }
+      const k = LH / im.naturalHeight * 1.12, w = im.naturalWidth * k, h = im.naturalHeight * k, mid = (this.P.x + this.E.x) / 2, x = Math.max(LW - w, Math.min(0, -(w - LW) / 2 - (mid - LW / 2) * 0.12)), top = Math.min(0, Math.max(LH - h, GY - 830 * k));
+      g.drawImage(im, x, top, w, h);
     },
     shadow(g, f) { const s = clamp(1 + f.y / 260, 0.4, 1); g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(f.x, GY + 2, 34 * s, 8 * s, 0, 0, 7); g.fill(); },
     drawF(g, f) {

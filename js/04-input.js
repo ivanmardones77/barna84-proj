@@ -132,7 +132,7 @@
         if (!btn) return;
         btn.style.borderColor = ctxInfo.border;
         btn.style.background = ctxInfo.bg;
-        iconEl.textContent = ctxInfo.icon;
+        if (this._ico !== ctxInfo.icon) { this._ico = ctxInfo.icon; iconEl.innerHTML = conIconos(ctxInfo.icon); }
         lblEl.textContent = ctxInfo.label;
       }
     };

@@ -4,7 +4,7 @@
     function toastNext() {
       const el = document.getElementById('toastBanner'); if (!el) return;
       if (!toastQ.length) { toastCur = null; el.style.opacity = '0'; return; }
-      toastCur = toastQ.shift(); el.textContent = toastCur; el.style.opacity = '1';
+      toastCur = toastQ.shift(); el.innerHTML = conIconos(toastCur.replace(/</g, '&lt;')); el.style.opacity = '1';
       clearTimeout(toastTimer); toastTimer = setTimeout(toastNext, toastQ.length ? 1500 : 2800);
     }
     function showToast(msg) {
@@ -30,9 +30,9 @@
       b._txt = b.textContent; b.textContent = '¿SEGURO? TOCA OTRA VEZ'; b._sure = setTimeout(() => { b._sure = 0; b.textContent = b._txt; }, 2500);
     }
     function openModal(title, bodyHtml, actionsHtml) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = bodyHtml;
-      document.getElementById('modalActions').innerHTML = actionsHtml;
+      document.getElementById('modalTitle').innerHTML = conIconos(title);
+      document.getElementById('modalBody').innerHTML = conIconos(bodyHtml);
+      document.getElementById('modalActions').innerHTML = conIconos(actionsHtml);
       document.getElementById('modalOverlay').style.display = 'flex';
     }
 

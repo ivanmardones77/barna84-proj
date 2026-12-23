@@ -790,7 +790,7 @@
         // brillo detrás del mancebo según estado
         const gl = g.createRadialGradient(520, 190, 10, 520, 190, 150); gl.addColorStop(0, look ? 'rgba(239,68,68,.55)' : (tell ? 'rgba(251,191,36,.4)' : 'rgba(34,197,94,.3)')); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.fillRect(340, 40, 300, 300);
         if (MGI.ok('mg_till')) { g.drawImage(MGI.mg_till, 104, 0, 586, 960, 0, 9, 226, 371); g.strokeStyle = '#d97706'; g.lineWidth = 2; g.strokeRect(0, 9, 226, 371); }   // farmacia pintada, recorte central
-        if (SPR.ok('mancebo_farmacia')) { const sw = look ? 0 : Math.sin(S.bob * 2) * 2; g.save(); if (look) { g.translate(520, 0); g.scale(1.06, 1.06); g.translate(-520, -8); } g.drawImage(SPR.mancebo_farmacia, 458 + sw, 110, 124, 130); g.restore(); }
+        { const k = look ? 'mancebo_mira' : tell ? 'mancebo_sospecha' : 'mancebo_distraido'; if (MGI.ok(k)) g.drawImage(MGI[k], 0, 0, 480, 514, 412, 126, 228, 245); }
         // ojos / estado
         this.panel(g, 235, 54, 170, 70, 12);
         g.save(); g.shadowColor = col; g.shadowBlur = 18; g.fillStyle = col; g.beginPath(); g.arc(320, 80, 13, 0, 7); g.fill(); g.restore();
@@ -804,7 +804,7 @@
         this.panel(g, 232, 214, 176, 52, 10); this.gtxt(g, 'ALARMA', 244, 232, 10, '#fca5a5', 'left'); this.bar(g, 244, 238, 152, 14, S.alarm, '#f59e0b', '#ef4444');
         const pulse = 0.5 + 0.5 * Math.sin(t * (4 + S.alarm * 20)); g.save(); g.shadowColor = '#ef4444'; g.shadowBlur = 6 + 22 * S.alarm * pulse; g.fillStyle = `rgba(239,68,68,${0.3 + 0.7 * S.alarm * pulse})`; g.beginPath(); g.arc(388, 227, 6, Math.PI, 0); g.fill(); g.restore();
         // mano
-        const hy = S.hold ? 232 : 262; g.fillStyle = look && S.hold ? '#ef4444' : '#e7bf98'; g.strokeStyle = '#7a4a28'; g.lineWidth = 2; g.beginPath(); g.ellipse(140, hy, 17, 13, 0, 0, 7); g.fill(); g.stroke();
+        if (MGI.ok('mano_robo')) g.drawImage(MGI.mano_robo, 62, S.hold ? 232 : 268, 150, 112);
         g.fillStyle = 'rgba(0,0,0,.35)'; this.rr(g, 232, 282, 176, 34, 8); g.fill(); this.gtxt(g, `${Math.max(0, Math.ceil(S.time))}s`, 320, 306, 18, '#fde68a', 'center', '#f59e0b');
         this.drawSpark(g, S);
         if (look && S.alarm > 0.2) { g.fillStyle = `rgba(239,68,68,${0.15 * S.alarm * (0.6 + 0.4 * Math.sin(t * 16))})`; g.fillRect(0, 0, 640, 380); }

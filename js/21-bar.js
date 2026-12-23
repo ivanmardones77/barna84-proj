@@ -461,10 +461,11 @@
       [['#fef3c7', 6, 5], ['#fde68a', 26, 8], ['#fecaca', 44, 5], ['#e5e7eb', 12, 21], ['#fef3c7', 36, 22]].forEach(([c, dx, dy], i) => { ctx.save(); ctx.translate(x + dx + 8, y + dy + 6); ctx.rotate((i % 2 ? 0.08 : -0.06)); ctx.fillStyle = c; ctx.fillRect(-8, -6, 16, 12); ctx.fillStyle = '#7f1d1d'; ctx.beginPath(); ctx.arc(0, -5, 1.6, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-6, -2, 12, 1); ctx.fillRect(-6, 1, 9, 1); ctx.restore(); });
       ctx.restore();
     },
+    arma(ctx, k, x, y) { const i = CharArt.load(`assets/lucha/arma_${k}.webp`), h = k === 'botella' ? 18 : 24; if (CharArt.ok(i)) ctx.drawImage(i, x - h * i.naturalWidth / i.naturalHeight / 2, y - h, h * i.naturalWidth / i.naturalHeight, h); },
     drawFx(ctx) {
       this.drawTablon(ctx);
-      const B = this.brawl; if (B && B.items) { ctx.save(); ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; B.items.forEach(it => { const bob = Math.sin(this.t * 4 + it.x) * 1.5; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(it.x, it.y + 4, 8, 3, 0, 0, 7); ctx.fill(); ctx.fillText(it.k === 'botella' ? '🍾' : '🪑', it.x, it.y + bob); }); ctx.restore(); }
-      if (B && B.w) { const q = Interior.P; ctx.save(); ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(B.w.k === 'botella' ? '🍾' : '🪑', q.x + 12, q.y - 18); ctx.restore(); }
+      const B = this.brawl; if (B && B.items) { ctx.save(); ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; B.items.forEach(it => { const bob = Math.sin(this.t * 4 + it.x) * 1.5; ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(it.x, it.y + 4, 8, 3, 0, 0, 7); ctx.fill(); this.arma(ctx, it.k, it.x, it.y + 4 + bob); }); ctx.restore(); }
+      if (B && B.w) { const q = Interior.P; ctx.save(); ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; this.arma(ctx, B.w.k, q.x + 12, q.y - 14); ctx.restore(); }
       ctx.save(); ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
       this.fx.forEach(f => { const k = f.t / f.ttl, y = f.y - f.up * k, w = ctx.measureText(f.txt).width + 10; ctx.globalAlpha = 1 - Math.pow(k, 3); ctx.fillStyle = 'rgba(12,10,9,.82)'; ctx.fillRect(f.x - w / 2, y - 11, w, 15); ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x, y); });
       ctx.restore();

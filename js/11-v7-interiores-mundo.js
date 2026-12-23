@@ -122,7 +122,7 @@
           cabaret: { name: 'CABARET LA GATA NEGRA', floor: 'moqueta', it: [['escen', 150, 20, 260, 70, '💃', 'VER EL NÚMERO 100 PTA', pay(100, () => { heal(40); G.clock += 20; cool(1, '💃 Qué arte. Sales como nuevo, y nadie te ha visto la cara (−1 búsqueda)'); })], ['barra', 24, 236, 150, 44, '🍸', 'CUBALIBRE 60 PTA', pay(60, () => { heal(18); showToast('🍸 Cubalibre cargado: +18 salud'); })], ['maq', 500, 150, 40, 46, '🎰', 'TRAGAPERRAS', bet('slots', 100, 'TRAGAPERRAS')], ['mesa', 190, 170, 60, 50, '🕯', '', null], ['mesa', 320, 170, 60, 50, '🕯', '', null], ['mesa', 420, 240, 60, 50, '🤫', 'RUMORES 50 PTA', pay(50, () => showToast(['🤫 "El furgón de la Caja cambia de ruta los días de lluvia."', '🤫 "A Vargas le sudan las manos cuando oye hablar de unas libretas."', '🤫 "En el Port, la Aduana guarda más de lo que declara."', '🤫 "Los de Bellvitge no te tocan si tú no les tocas."'][(Math.random() * 4) | 0]))]], npc: [[280, 55], [220, 230], [350, 230], [90, 200]] },
           pension: { name: 'PENSIÓN LOLA', floor: 'madera', it: [['mostr', 180, 40, 200, 36, '🛎', 'HABITACIÓN 150 PTA', pay(150, () => { if (me.seen) { P.pelas += 150; return showToast('👮 "Con los grises en la puerta, aquí no te quedas." Te devuelve el dinero'); } heal(999); P.calenton = 0; G.clock += 90; Cine.fade = 1.2; G.vehicles.forEach(c => { if (c.isPoliceAI) c.gone = true; }); G.saveGame(true); showToast('🛏 Duermes del tirón. Al despertar nadie te busca. Partida guardada'); })], ['cama', 30, 180, 100, 64, '🛏', '', null], ['cama', 430, 180, 100, 64, '🛏', '', null], ['planta', 30, 30, 30, 30, '🪴', '', null], ['radio', 480, 34, 40, 30, '📻', '', null]], npc: [[280, 24]] },
           comisaria: { name: 'COMISARÍA', floor: 'damero', it: [['mostr', 150, 60, 260, 36, '👮', 'VENTANILLA', () => { const lv = Math.ceil(P.calenton), cost = 350 * Math.max(1, lv) + Math.round(Fama.v) * 6; openModal('👮 COMISARÍA DE DISTRITO', `<p style="margin:0 0 6px">El sargento de guardia ni levanta la vista. <i>"¿Viene a pagar una multa… o a que se pierda un papel?"</i></p><p style="margin:0;color:#a8a29e;font-size:12px">Ficha: ${Fama.names[Fama.stars()]} · búsqueda ${lv}</p>`, `<button class="btn-84 btn-amber" onclick="Interior.soborno(${cost})">✉️ Sobre para el sargento · ${v5fmt(cost)} PTA (búsqueda a cero)</button> <button class="btn-84 btn-blue" onclick="closeModal()">Me he equivocado de puerta</button>`); }], ['celda', 30, 180, 120, 110, '⛓', 'CALABOZO', null], ['mesa', 400, 190, 100, 60, '📁', '', null], ['estante', 460, 24, 80, 28, '🗄', '', null]], npc: [[280, 40], [450, 170]] },
-          cine: { name: 'CINE AVENIDA', floor: 'moqueta', it: [['pantalla', 120, 14, 320, 26, '🎬', '', null], ['butacas', 120, 90, 320, 36, '🎟', 'VER LA PELÍCULA 80 PTA', pay(80, () => { heal(20); G.clock += 60; Cine.fade = 1.2; cool(2, '🎬 Dos horas a oscuras. Cuando sales, la calle se ha olvidado de ti (−2 búsqueda)'); })], ['butacas', 120, 150, 320, 36, '', '', null], ['butacas', 120, 210, 320, 36, '', '', null], ['mostr', 20, 230, 70, 60, '🍿', 'PALOMITAS 25 PTA', pay(25, () => { heal(8); showToast('🍿 +8 salud'); })]], npc: [[200, 132], [330, 192]] },
+          cine: { name: 'CINE AVENIDA', floor: 'moqueta', it: [['pantalla', 120, -40, 320, 20, '🎬', '', null], ['butacas', 120, 90, 320, 36, '🎟', 'VER LA PELÍCULA 80 PTA', pay(80, () => { heal(20); G.clock += 60; Cine.fade = 1.2; cool(2, '🎬 Dos horas a oscuras. Cuando sales, la calle se ha olvidado de ti (−2 búsqueda)'); })], ['butacas', 120, 150, 320, 36, '', '', null], ['butacas', 120, 210, 320, 36, '', '', null], ['mostr', 20, 230, 70, 60, '🍿', 'PALOMITAS 25 PTA', pay(25, () => { heal(8); showToast('🍿 +8 salud'); })]], npc: [[200, 132], [330, 192]] },
           mercado: { name: 'MERCAT DEL SUD', floor: 'damero', it: [['puesto', 40, 40, 120, 50, '🍊', 'FRUTA 25 PTA', pay(25, () => { heal(15); showToast('🍊 Naranjas de Valencia: +15 salud'); })], ['puesto', 220, 40, 120, 50, '🥖', 'BOCATA 60 PTA', pay(60, () => { heal(40); showToast('🥖 Bocata de tortilla: +40 salud'); })], ['puesto', 400, 40, 120, 50, '🐟', '', null], ['puesto', 40, 190, 120, 50, '🧀', '', null], ['puesto', 400, 190, 120, 50, '🧄', 'COTILLEOS', () => showToast(['👵 "Dicen que anoche volvieron a oírse tiros en la plaza."', '👵 "El de los billares ya no fía a nadie."', '👵 "Mi nieto dice que te ha visto en El Suceso, hijo."'][(Math.random() * 3) | 0])]], npc: [[100, 30], [280, 30], [460, 30], [280, 150], [200, 230]] },
           lonja: { name: 'LONJA DEL PEIX', floor: 'cemento', it: [['puesto', 60, 50, 180, 50, '🐟', 'PESCAÍTO 50 PTA', pay(50, () => { heal(35); showToast('🐟 Pescaíto frito y un vaso de vino: +35 salud'); })], ['puesto', 320, 50, 180, 50, '🦐', '', null], ['estante', 60, 200, 70, 60, '🧊', '', null], ['estante', 430, 200, 70, 60, '🧊', '', null]], npc: [[150, 40], [410, 40], [280, 200]] }
         };
@@ -177,22 +177,23 @@
       render() {
         const G = Game, ctx = G.ctx, w = G.canvas.width, h = G.canvas.height, W = this.W, H = this.H, d = this.room, p = this.P;
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#08070a'; ctx.fillRect(0, 0, w, h);
-        const zFit = Math.min(w / (W + 70), (h - 120) / (H + 90)), zf = this.camClose === false ? 1 : h >= 560 && w > h ? 1.32 : (this.b && this.b.type === 'corrupt_bar' ? 1.45 : 1.8), z = zFit * zf;   // en PC se ve la sala entera con sus paredes
-        let ox = (w - W * z) / 2, oy = Math.max(96, (h - H * z) / 2 + 20);
-        if (zf > 1) {   // camara mas cerca: sigue al jugador sin salirse de la sala
+        const zFit = Math.min(w / (W + 70), (h - 120) / (H + 90)), entera = h >= 560 && w > h, zf = this.b && this.b.type === 'corrupt_bar' ? 1.45 : 1.8, z = entera ? Math.min(w / (W + 28), h / (H + 114)) : zFit * zf;   // en PC se ve la sala entera, con su pared
+        let ox = (w - W * z) / 2, oy = (h - H * z) / 2;
+        {   // camara mas cerca: sigue al jugador sin salirse de la sala
           const tx = w / 2 - p.x * z, ty = h / 2 + 24 - p.y * z;
           if (W * z > w - 20) { const lo = w - (W + 14) * z, hi = 14 * z; ox = Math.min(hi, Math.max(lo, tx)); }
-          if (H * z > h - 130) { const lo = h - (H + 14) * z, hi = 40 + 56 * z; oy = Math.min(hi, Math.max(lo, ty)); }
+          if (H * z > h - 130) { const lo = h - (H + 14) * z, hi = 100 * z; oy = Math.min(hi, Math.max(lo, ty)); }
           if (this.cox === undefined || this.t < 0.05) { this.cox = ox; this.coy = oy; } else { const k = Math.min(1, (G.dt || 1 / 60) * 8); this.cox += (ox - this.cox) * k; this.coy += (oy - this.coy) * k; }
           ox = this.cox; oy = this.coy;
         }
+        if (entera) { ox = Math.max(14 * z, w - (W + 14) * z - Math.max(0, (w - (W + 28) * z) / 2 - 150)); oy = 100 * z; }   // hacia la derecha: el HUD no tapa la pared
         ctx.save(); ctx.translate(ox, oy); ctx.scale(z, z); ctx.imageSmoothingEnabled = true;
-        ctx.fillStyle = '#1c1917'; ctx.fillRect(-14, -30, W + 28, H + 44);
+        ctx.fillStyle = '#1c1917'; ctx.fillRect(-14, -100, W + 28, H + 114);
         const bg = V7I.ok('int_' + this.b.type) ? V7I['int_' + this.b.type] : null;
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); if (!Int9.floor(ctx, d.floor, W, H)) this.floor(ctx, d.floor, W, H); ctx.restore();
         // paredes
         ctx.fillStyle = this.b.wall || '#3f3f46'; ctx.fillRect(-14, -30, W + 28, 30); ctx.fillRect(-14, 0, 14, H + 14); ctx.fillRect(W, 0, 14, H + 14); ctx.fillRect(-14, H, W / 2 - 34, 14); ctx.fillRect(W / 2 + 48, H, W / 2 - 34, 14);
-        ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(-14, -6, W + 28, 6); Int9.wall(ctx, this.b.type, W);
+        ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(-14, -6, W + 28, 6); Int9.wall(ctx, this.b.type, W, H);
         { const pu = 0.5 + 0.5 * Math.sin(G.tick * 4), dg = ctx.createLinearGradient(0, H - 26, 0, H + 14); dg.addColorStop(0, 'rgba(74,222,128,0)'); dg.addColorStop(1, `rgba(74,222,128,${0.22 + pu * 0.18})`); ctx.fillStyle = dg; ctx.fillRect(W / 2 - 34, H - 26, 82, 40); ctx.textAlign = 'center'; }   // felpudo de luz en la puerta
         ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.font = 'bold 15px "Chakra Petch", sans-serif'; ctx.shadowColor = this.b.neonColor || '#fbbf24'; ctx.shadowBlur = 10; ctx.shadowBlur = 0;
         const hot = this.hot();
@@ -227,14 +228,16 @@
         if (this.b.type === 'cabaret') { const bx = 280 + Math.sin(G.tick * 1.4) * 70; if (V6I.ok('toni')) v6bill(ctx, 'toni', bx, 78, Math.cos(G.tick * 1.4) < 0, Math.abs(Math.sin(G.tick * 6)) * -3 - 0.01, 40, Object.assign(this._toni || (this._toni = {}), { angle: Math.cos(G.tick * 1.4) < 0 ? Math.PI : 0 })); }
         if (hot && hot[6]) { ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; const tw = ctx.measureText(hot[6]).width + 12, tx = Math.max(tw / 2, Math.min(W - tw / 2, hot[1] + hot[3] / 2)), ty = hot[2] - 10 < 8 ? hot[2] + hot[4] + 18 : hot[2] - 8; ctx.fillStyle = 'rgba(12,10,9,.9)'; ctx.fillRect(tx - tw / 2, ty - 12, tw, 16); ctx.fillStyle = '#fde68a'; ctx.fillText(hot[6], tx, ty); }
         // luz cálida
-        const lg = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, W * 0.75); lg.addColorStop(0, 'rgba(255,200,120,0.06)'); lg.addColorStop(1, 'rgba(0,0,10,0.5)'); ctx.fillStyle = lg; ctx.fillRect(-14, -30, W + 28, H + 44);
+        const lg = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, W * 0.75); lg.addColorStop(0, 'rgba(255,200,120,0.06)'); lg.addColorStop(1, 'rgba(0,0,10,0.5)'); ctx.fillStyle = lg; ctx.fillRect(-14, -100, W + 28, H + 114);
         ctx.restore();
         // rótulo inferior: nombre del local al entrar y, si procede, el estado de la búsqueda
         const aviso = this.seen ? '👮 Te han visto entrar: te esperan fuera' : G.player.calenton >= 0.05 ? '🤫 Aquí dentro la búsqueda se enfría' : this.atDoor() ? 'SALIR A LA CALLE ▼' : this.t < 5 ? (this.b.name || d.name) : '';
         if (aviso) {
-          const fs = Math.max(13, Math.min(18, h / 42)); ctx.font = `bold ${fs}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(aviso).width + 28, by = h - (window.__coarse ? 26 : 34);
-          ctx.fillStyle = 'rgba(12,10,9,.86)'; ctx.fillRect(w / 2 - tw / 2, by - fs, tw, fs * 1.75); ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.fillRect(w / 2 - tw / 2, by - fs, 3, fs * 1.75);
-          ctx.fillStyle = this.seen ? '#fca5a5' : '#fde68a'; ctx.fillText(aviso, w / 2, by + fs * 0.22);
+          const fs = Math.max(13, Math.min(18, h / 42)); ctx.font = `bold ${fs}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(aviso).width + 28;
+          // en PC va en la columna libre de la izquierda; en móvil, justo bajo la sala (o al pie si la sala llega abajo)
+          const cx = entera ? Math.max(tw / 2 + 10, ox / 2 - 7 * z) : h > w ? tw / 2 + 12 : w / 2, by = entera ? h - 34 : Math.min(h - 26, oy + (H + 14) * z + fs * 1.7);
+          ctx.fillStyle = 'rgba(12,10,9,.86)'; ctx.fillRect(cx - tw / 2, by - fs, tw, fs * 1.75); ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.fillRect(cx - tw / 2, by - fs, 3, fs * 1.75);
+          ctx.fillStyle = this.seen ? '#fca5a5' : '#fde68a'; ctx.fillText(aviso, cx, by + fs * 0.22);
         }
         Cine.draw(ctx, w, h);
       }

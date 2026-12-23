@@ -28,3 +28,12 @@ Backup: _backup/pre-muse/
 - Minijuegos: fondos de dardos, puente, caja fuerte y farmacia. La cámara acorazada también se usa en la caja del Golpe exprés.
 - Huida: asfalto con textura.
 Pendiente de arte: ver PEDIDO_MUSE_BARNA84.md en la carpeta «arte muse».
+
+## Arte de Muse integrado (tandas 04-09)
+Backup: _backup/pre-muse2/ (incluye el arte que ya no se usa)
+- Huida: cuatro barrios a los lados (Eixample, Raval, Puerto, Besòs), a pantalla completa en apaisado; saca, llave, nitro y chinchetas con sprite.
+- Interiores: una pared por tipo de local (assets/interior11) y piezas de suelo nuevas. En PC la sala se desplaza a la derecha para que el HUD no tape la pared.
+- Escenas: cada misión especial tiene su ilustración; fondos propios para TRINCADO y AL HOSPITAL.
+- Lucha: fondos de bar y descampado, armas con sprite, hojas laterales de vecina y rival.
+- Farmacia: el mancebo tiene tres estados; mano en la caja.
+- Iconos: `ICO` y `conIconos()` en js/00-carga.js cambian los emojis por iconos propios.

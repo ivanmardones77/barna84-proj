@@ -41,7 +41,6 @@
       try {
         if (step === 1) { if (Lux.q > 0) { Lux.q = 0; Lux.sync(); } }
         else if (Game.weather === 'RAIN') Game.setWeather('CLEAR');
-        showToast('⚙️ Calidad ajustada para ir más fluido');
       } catch (e) {}
     }
   }

@@ -119,14 +119,14 @@
           : `<div style="font-size:42px;">${fallbackIcons[c.id]}</div>`;
         return `
           <div class="char-card ${i === selectedCharIdx ? 'selected' : ''}" onclick="pickChar(${i})">
-            <div class="arcade-portrait-box"><span class="arcade-p1-badge">P${i + 1}</span>${portraitHtml}</div>
+            <div class="arcade-portrait-box">${portraitHtml}</div>
             <div class="char-name">${c.name}</div>
           </div>`;
       }).join('');
       // ficha del elegido: vida, atributos y habilidad
       const c = PROTAGONISTS[selectedCharIdx], d = document.getElementById('charDetail');
       if (d) d.innerHTML = `
-        <div class="cd-head"><span class="cd-name">${c.name}</span><span class="mono cd-hp">BARCELONA · ${c.maxHp} HP</span></div>
+        <div class="cd-head"><span class="cd-name">${c.name}</span><span class="mono cd-hp">SALUD ${c.maxHp}</span></div>
         <div class="cd-stats">
           <div class="stat-row"><span>MAÑA</span><div>${pips(c.stats.mana)}</div></div>
           <div class="stat-row"><span>SIGILO</span><div>${pips(c.stats.sigilo)}</div></div>

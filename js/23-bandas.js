@@ -88,7 +88,7 @@
 <div class="ab" data-k="power" style="right:40px;bottom:134px;width:70px;height:70px;border-color:#f87171;color:#fecaca">🍾<br>PODER</div>
 <button class="ax">🏳 HUIR</button>`;
       document.body.appendChild(el); this.el = el; this.cv = el.querySelector('canvas'); this.g = this.cv.getContext('2d');
-      el.querySelector('.ax').addEventListener('click', () => { if (confirm('¿Huir? Cuenta como derrota.')) this.finish(false); });
+      el.querySelector('.ax').addEventListener('click', e => dosToques(e.currentTarget, () => { this.finish(false); }));
       el.querySelectorAll('.ab').forEach(b => { const k = b.dataset.k; const on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = () => { this.btn[k] = false; b.classList.remove('on'); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off); });
       const sk = el.querySelector('.as'), kn = sk.querySelector('i'), S = this.stick;
       const mv = (e) => { const r = sk.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2); const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } S.x = dx; S.y = dy; kn.style.transform = `translate(${dx * 38}px,${dy * 38}px)`; };

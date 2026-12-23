@@ -15,6 +15,20 @@
       if (!toastCur) toastNext();
     }
 
+    // Cartel al caer: TRINCADO (con la policía detrás) o AL HOSPITAL. Se quita solo o tocando.
+    function cartelCaida(preso, pago) {
+      let el = document.getElementById('cartelCaida');
+      if (!el) { el = document.createElement('div'); el.id = 'cartelCaida'; el.onclick = () => el.classList.remove('on'); document.body.appendChild(el); }
+      el.className = preso ? 'preso' : 'hospital';
+      el.innerHTML = `<b>${preso ? 'TRINCADO' : 'AL HOSPITAL'}</b><span>${preso ? 'Una noche en el calabozo de Via Laietana' : 'Te recogen de la acera y te cosen sin preguntar'}</span><i>${pago ? `${preso ? 'FIANZA' : 'FACTURA'} · ${pago.toLocaleString('es-ES')} PTA` : 'SIN UN DURO: TE SUELTAN POR PENA'}</i>`;
+      void el.offsetWidth; el.classList.add('on'); AudioEngine.playOneShot(preso ? 196 : 262, 'sawtooth', 0.9, 0.05, preso ? 98 : 131);
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 3200);
+    }
+    // Abandonar un minijuego: el primer toque pregunta en el propio botón y el segundo (antes de 2,5 s) confirma.
+    function dosToques(b, si) {
+      if (b._sure) { clearTimeout(b._sure); b._sure = 0; b.textContent = b._txt; return si(); }
+      b._txt = b.textContent; b.textContent = '¿SEGURO? TOCA OTRA VEZ'; b._sure = setTimeout(() => { b._sure = 0; b.textContent = b._txt; }, 2500);
+    }
     function openModal(title, bodyHtml, actionsHtml) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = bodyHtml;

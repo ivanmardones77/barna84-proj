@@ -31,6 +31,7 @@
     porrazo: { s: 0.22, a: 0.12, r: 0.3, cost: 25, range: 104, dmg: 13, kb: 140, stun: 0.35, stick: '#1c1917', name: 'PORRAZO' },
     cadenazo: { s: 0.2, a: 0.14, r: 0.32, cost: 25, range: 112, dmg: 12, kb: 120, stun: 0.35, low: 1, chain: 1, name: 'CADENAZO' },
     llave: { s: 0.2, a: 0.12, r: 0.3, cost: 25, range: 96, dmg: 12, kb: 130, stun: 0.35, name: 'LLAVAZO' },
+    bolsazo: { s: 0.2, a: 0.14, r: 0.3, cost: 25, range: 92, dmg: 11, kb: 150, stun: 0.4, name: 'BOLSAZO' },
     abrazo: { s: 0.16, a: 0.14, r: 0.4, cost: 35, range: 54, dmg: 18, kb: 160, stun: 0.5, kd: 1, unblock: 1, name: 'ABRAZO DEL OSO', arm: 1 }
   };
   const LVL = {
@@ -45,7 +46,7 @@
   const Art = {
     side: {},
     // altura del cuerpo dentro de la celda (px) para igualar tamaños; pruebas = pack 24C (rigs de prueba), solo con #luchapruebas
-    SIDE_H: { angel: 138, merche: 134, toni: 128, paco: 128, vargas: 125, rival: 127, mudo: 108 },
+    SIDE_H: { angel: 138, merche: 134, toni: 128, paco: 128, vargas: 125, rival: 127, bar_rival: 128, bar_mujer: 125, mudo: 108 },
     TEST: {}, N9: { mudo: 5 },
     pruebas: (() => { try { if (/luchapruebas/.test(location.hash)) localStorage.setItem('b84_lucha_pruebas', '1'); if (/luchanormal/.test(location.hash)) localStorage.removeItem('b84_lucha_pruebas'); return localStorage.getItem('b84_lucha_pruebas') === '1'; } catch (e) { return /luchapruebas/.test(location.hash); } })(),
     // peatones/clientes del bar -> hoja de lucha genérica (si existe assets/lucha/<id>_side.webp)
@@ -71,7 +72,7 @@
   };
 
   // ---------- luchador ----------
-  const NPC_SPEC = { bar_obrero: ['llave'] };
+  const NPC_SPEC = { bar_obrero: ['llave'], bar_mujer: ['bolsazo'] };
   const mkF = (def, x, face, isP) => {
     if (def.art && def.art.npc != null && Art.NPC_SIDE[def.art.npc] && NPC_SPEC[Art.NPC_SIDE[def.art.npc]] && (def.specials || []).length) def.specials = NPC_SPEC[Art.NPC_SIDE[def.art.npc]];
     const L = LVL[def.lvl || 'normal'], hp = Math.round((def.hp || 100) * (isP ? 1 : L.hp));
@@ -93,7 +94,7 @@
       else if (p.story === 'mudo') d = { name: 'EL MUDO', art: { story: 'mudo' }, lvl: 'jefe', hp: 180, specials: ['abrazo'], boss: 1 };
       else {
         const row = p._nr != null ? p._nr : (p.role === 'rival' ? 8 + ((Math.random() * 4) | 0) : 12 + ((Math.random() * 4) | 0));
-        const sheet = Art.hasSheet(row), lvl = p.role === 'rival' ? 'duro' : (p.role === 'quinqui' || sheet ? 'normal' : 'facil');
+        const sheet = !!Art.NPC_SIDE[row], lvl = p.role === 'rival' ? 'duro' : (p.role === 'quinqui' || sheet ? 'normal' : 'facil');
         const NOM = { bar_obrero: 'OBRERO CABREADO', bar_borracho: 'BORRACHO DEL BARRIO', bar_macarra: 'MACARRA DEL BARRIO', bar_mujer: 'VECINA CON MALA LECHE', bar_rival: 'MATÓN DE BELLVITGE' };
         d = { name: (p.name || (p.role === 'rival' ? 'MATÓN DE BELLVITGE' : p.role === 'quinqui' ? 'QUINQUI DEL BARRIO' : (sheet && NOM[Art.NPC_SIDE[row]]) || 'VECINO CABREADO')).toUpperCase(), art: { npc: row < 16 ? row : 13 }, lvl, hp: 90, specials: p.role === 'civil' && !sheet ? [] : ['litronazo'] };
         if (C && p.role && !(row < 16)) d.art = { npc: 13 };
@@ -109,7 +110,10 @@
       this.venue = this.cfg.venue || 'calle'; this.bgC = null;
       Rot.enter(); this.el.style.display = 'flex'; this.fit(); this.last = performance.now(); this.keys = {}; this.btn = {}; this.prev = {};
       try { AudioEngine.updateSiren && AudioEngine.updateSiren(false); } catch (e) { }
-      requestAnimationFrame(t => this.loop(t)); return true;
+      // no se empieza hasta tener las hojas de los dos: antes se veía un muñeco borroso los primeros instantes
+      const t0 = performance.now(), ids = [this.P, this.E].map(f => { const A = Art.get(f.def); return A.sideId || A.id; });
+      const go = t => { if (!this.on) return; const lista = ids.every(id => Art.sideImg(id) || Art.side[`assets/lucha/${id}_side.webp`] === null); if (!lista && t - t0 < 4000) return requestAnimationFrame(go); this.last = t; this.loop(t); };
+      requestAnimationFrame(go); return true;
     },
     newRound(first) {
       const P = this.P, E = this.E;
@@ -153,7 +157,7 @@
 <div class="lact"><div class="lrow"><div class="lb g" data-k="guard">🛡<br>GUARDIA</div><div class="lb p" data-k="power">🍾<br>PODER</div></div><div class="lrow"><div class="lb" data-k="kick">🦶<br>PATADA</div><div class="lb big" data-k="punch">👊<br>PUÑO</div></div></div></div>
 <div class="lk">A/D moverse · W saltar · S agacharse · J puño · K patada · L guardia · I poder (→ ▲ ▼ + poder)</div>`;
       document.body.appendChild(el); this.el = el; this.cv = el.querySelector('canvas'); this.g = this.cv.getContext('2d');
-      el.querySelector('.lx').addEventListener('click', () => { if (confirm('¿Te rindes? Cuenta como derrota.')) this.quit(); });
+      el.querySelector('.lx').addEventListener('click', e => dosToques(e.currentTarget, () => { this.quit(); }));
       el.querySelectorAll('.lb').forEach(b => {
         const k = b.dataset.k, on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = (e) => { this.btn[k] = false; b.classList.remove('on'); };
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);

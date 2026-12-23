@@ -444,8 +444,8 @@
       drw_safe(g, S) {
         const cx = 320, cy = 196, R = 138, t = this.now();
         g.fillStyle = '#0a0d12'; g.fillRect(0, 0, 640, 380);
-        const bgk = S.b && S.b.bg && V6I.ok(S.b.bg) ? V6I[S.b.bg] : (MGI.ok('mg_safe') ? MGI.mg_safe : null); if (bgk) { const im = bgk, sc = 380 / im.naturalHeight; g.globalAlpha = S.b && S.b.bg ? 0.75 : 0.42; g.drawImage(im, 320 - im.naturalWidth * sc / 2, 0, im.naturalWidth * sc, 380); g.globalAlpha = 1; }
-        g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, 640, 380);
+        const bgk = S.b && S.b.bg && V6I.ok(S.b.bg) ? V6I[S.b.bg] : (MGI.ok('mg_safe') ? MGI.mg_safe : null); if (bgk) { const im = bgk, sc = 380 / im.naturalHeight; g.globalAlpha = S.b && S.b.bg ? 0.75 : 1; g.drawImage(im, 320 - im.naturalWidth * sc / 2, 0, im.naturalWidth * sc, 380); g.globalAlpha = 1; }
+        g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, 640, 380);
         g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.arc(cx + 5, cy + 9, R + 22, 0, 7); g.fill();
         const rim = g.createRadialGradient(cx - 50, cy - 60, 20, cx, cy, R + 24); rim.addColorStop(0, '#d1d5db'); rim.addColorStop(0.5, '#6b7280'); rim.addColorStop(1, '#1f2937');
         g.fillStyle = rim; g.beginPath(); g.arc(cx, cy, R + 22, 0, 7); g.fill();
@@ -547,10 +547,11 @@
         const t = this.now(), sx = S.shake > 0 ? (Math.random() - 0.5) * 6 : 0;
         g.save(); g.translate(sx, 0);
         const bg = g.createLinearGradient(0, 0, 0, 380); bg.addColorStop(0, '#1a1d22'); bg.addColorStop(1, '#07080a'); g.fillStyle = bg; g.fillRect(-10, 0, 660, 380);
+        const foto = MGI.ok('mg_puente_bg'); if (foto) g.drawImage(MGI.mg_puente_bg, 0, 0, 640, 380);
         // salpicadero / columna
-        g.fillStyle = '#23272e'; this.rr(g, 30, 70, 580, 240, 26); g.fill(); g.strokeStyle = '#3b414b'; g.lineWidth = 3; g.stroke();
+        g.fillStyle = foto ? 'rgba(24,20,18,.3)' : '#23272e'; this.rr(g, 30, 70, 580, 240, 26); g.fill(); g.strokeStyle = '#3b414b'; g.lineWidth = 3; g.stroke();
         g.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 30; i++) g.fillRect(48 + i * 19, 84, 2, 212);
-        g.fillStyle = '#0d0f12'; this.rr(g, 58, 96, 524, 190, 14); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke();
+        g.fillStyle = foto ? 'rgba(8,8,10,.5)' : '#0d0f12'; this.rr(g, 58, 96, 524, 190, 14); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke();
         // cápsula de luz (linterna)
         const lg = g.createRadialGradient(320, 190, 20, 320, 190, 300); lg.addColorStop(0, 'rgba(250,240,200,.16)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(0, 0, 640, 380);
         const wx = [130, 320, 510];
@@ -788,7 +789,7 @@
         const col = look ? '#ef4444' : (tell ? '#fbbf24' : '#22c55e');
         // brillo detrás del mancebo según estado
         const gl = g.createRadialGradient(520, 190, 10, 520, 190, 150); gl.addColorStop(0, look ? 'rgba(239,68,68,.55)' : (tell ? 'rgba(251,191,36,.4)' : 'rgba(34,197,94,.3)')); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.fillRect(340, 40, 300, 300);
-        if (MGI.ok('mg_till')) g.drawImage(MGI.mg_till, 6, 100, 200, 200 * MGI.mg_till.naturalHeight / MGI.mg_till.naturalWidth);
+        if (MGI.ok('mg_till')) { g.drawImage(MGI.mg_till, 104, 0, 586, 960, 0, 9, 226, 371); g.strokeStyle = '#d97706'; g.lineWidth = 2; g.strokeRect(0, 9, 226, 371); }   // farmacia pintada, recorte central
         if (SPR.ok('mancebo_farmacia')) { const sw = look ? 0 : Math.sin(S.bob * 2) * 2; g.save(); if (look) { g.translate(520, 0); g.scale(1.06, 1.06); g.translate(-520, -8); } g.drawImage(SPR.mancebo_farmacia, 458 + sw, 110, 124, 130); g.restore(); }
         // ojos / estado
         this.panel(g, 235, 54, 170, 70, 12);
@@ -809,7 +810,7 @@
         if (look && S.alarm > 0.2) { g.fillStyle = `rgba(239,68,68,${0.15 * S.alarm * (0.6 + 0.4 * Math.sin(t * 16))})`; g.fillRect(0, 0, 640, 380); }
         if (S.msg) { this.panel(g, 170, 322, 300, 40, 10); this.gtxt(g, S.msg, 320, 348, 17, S.win ? '#86efac' : '#fff', 'center', S.win ? '#16a34a' : '#ef4444'); }
         this.vig(g, 0.45);
-        this.hint('Mantén pulsado (o ESPACIO) para coger la pasta mientras el mancebo mira al móvil. Cuando se ponga amarillo y se gire, SUELTA. Sin prisa: un fallo pequeño no es la alarma.');
+        this.hint('Mantén pulsado (o ESPACIO) para coger la pasta mientras el mancebo mira para otro lado. Cuando se ponga amarillo y se gire, SUELTA. Sin prisa: un fallo pequeño no es la alarma.');
       }
     });
 

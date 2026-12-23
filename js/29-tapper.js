@@ -71,7 +71,7 @@
 <div class="lact"><div class="lb p" data-k="throw">🍾<br>LITRONA</div><div class="lb big" data-k="serve">🍺<br>CAÑA</div></div></div>
 <div class="lk">W/S o ↑↓ cambiar de barra · A/D andar · J o espacio: caña · K: litrona a los matones</div>`;
       document.body.appendChild(el); this.el = el; this.cv = el.querySelector('canvas'); this.g = this.cv.getContext('2d');
-      el.querySelector('.lx').addEventListener('click', () => { if (confirm('¿Dejar la barra? Te pagan lo que lleves.')) { this.lives = 0; this.endT = 0.01; } });
+      el.querySelector('.lx').addEventListener('click', e => dosToques(e.currentTarget, () => { this.lives = 0; this.endT = 0.01; }));
       el.querySelectorAll('.lb').forEach(b => {
         const k = b.dataset.k, on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = () => { this.btn[k] = false; b.classList.remove('on'); };
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);

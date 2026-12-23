@@ -338,7 +338,7 @@
       const G = Game, pu = 0.5 + 0.5 * Math.sin(G.tick * 4);
       ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.55 + 0.4 * pu; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.lineDashOffset = -G.tick * 16;
       ctx.beginPath(); ctx.arc(x, y, 30 + pu * 4, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      if (txt) { ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText(txt, x + 1, y - 37); ctx.fillStyle = col; ctx.fillText(txt, x, y - 38); }
+      if (txt && G.nearP(x, y, 260)) { ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText(txt, x + 1, y - 37); ctx.fillStyle = col; ctx.fillText(txt, x, y - 38); }
       if (icon) { ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(icon, x, y - 52 + Math.sin(G.tick * 3) * 3); }
       ctx.restore();
     },

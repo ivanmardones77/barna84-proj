@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>BARNA '84: La Era Quinqui</title>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/chakra-petch-latin-600-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/chakra-petch-latin-700-normal.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/share-tech-mono-latin-400-normal.woff2" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/lectura.css">
 </head>
-<body>
 <body>
 
   <div id="crtOverlay"></div>
@@ -21,21 +23,13 @@
     <div class="intro-enter">
       <p>UNA CIUDAD. CUATRO DESTINOS.</p>
       <button type="button" onclick="document.getElementById('introPoster').style.display='none'">EMPEZAR LA AVENTURA <span aria-hidden="true">▶</span></button>
-      <small>ELIGE A TU PROTAGONISTA</small>
+      
     </div>
   </section>
 
   <!-- 1. TITLE & CHARACTER SELECT SCREEN -->
   <div id="titleScreen">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;">
-      <span style="background:#d97706; color:#09080a; font-weight:700; font-size:11px; padding:3px 10px; border-radius:3px; letter-spacing:1.5px;">
-        BARCELONA · OTOÑO DE 1984 · ANDROID &amp; PC · v2.0
-      </span>
-    </div>
-    <h1 class="title-logo">BARNA '84: LA ERA QUINQUI</h1>
-    <div style="font-size:12px; color:#d6cfc2; letter-spacing:2px; text-align:center;">
-      P1 SELECT · ELIGE TU PERSONAJE DE LA BANDA
-    </div>
+    <h1 class="title-logo">ELIGE A TU PROTAGONISTA</h1>
 
     <div class="sel-wrap">
       <div class="char-grid" id="charSelectGrid"></div>
@@ -50,8 +44,8 @@
         ▶ SALIR AL BARRIO
       </button>
     </div>
-    <div class="mono" style="font-size:11px; color:#a8a29e; margin-top:8px; text-align:center;">
-      Móvil: Joystick + Botón Inteligente + Pedales · PC: WASD/Flechas + E (mantén) + Espacio + Q/1-4 + R radio + H claxon + M mapa + Esc pausa
+    <div class="keys-help" aria-label="Controles de teclado">
+      <span><kbd>WASD</kbd> moverte</span><span><kbd>E</kbd> acción (mantén)</span><span><kbd>Espacio</kbd> pegar / derrapar</span><span><kbd>M</kbd> mapa</span><span><kbd>Esc</kbd> pausa</span>
     </div>
   </div>
 
@@ -142,7 +136,7 @@
   <div id="toastBanner" class="panel-84"></div>
 
   <div id="styleHud" style="display:none;position:fixed;right:12px;top:150px;z-index:40;text-align:right;pointer-events:none;font-family:'Chakra Petch',sans-serif;text-shadow:0 2px 4px #000">
-    <div id="styleTot" style="font-size:13px;font-weight:700;color:#fde68a;opacity:.85">ESTILO 0</div>
+    <div id="styleTot" style="font-size:13px;font-weight:700;color:#fde68a;opacity:.85"></div>
     <div id="styleLive" style="font-size:15px;font-weight:700;color:#38bdf8"></div>
     <div id="styleFeed" style="font-size:15px;color:#fff;opacity:0;transition:opacity .4s"></div>
   </div>
@@ -198,7 +192,7 @@
     <div id="modalBox" class="panel-84">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #4a453d; padding-bottom:8px; margin-bottom:10px;">
         <h2 id="modalTitle" style="margin:0; font-size:15px; color:#ffb703;">TÍTULO</h2>
-        <button class="btn-84 btn-red" style="padding:4px 10px; font-size:12px;" onclick="closeModal()">CERRAR</button>
+        <button id="modalX" class="btn-84" aria-label="Cerrar" onclick="closeModal()">✕</button>
       </div>
       <div id="modalBody" style="font-size:13px; line-height:1.4; color:#e7e5e4; margin-bottom:10px;"></div>
       <div id="modalActions" style="display:flex; flex-direction:column; gap:8px;"></div>

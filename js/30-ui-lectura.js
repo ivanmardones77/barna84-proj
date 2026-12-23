@@ -23,8 +23,7 @@
   } catch (e) { }
 
   // ---------- 2. HUD: botones secundarios tras el ⚙ ----------
-  const KEY = 'barna84_hudmore';
-  const wide = () => window.matchMedia && matchMedia('(pointer:fine) and (min-width:1000px)').matches;
+  const KEY = 'barna84_hudmore2';
   const UIL = {
     hint: false, mark: null,
     more(on) {
@@ -33,7 +32,7 @@
       try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { }
     },
     toggleMore() { const m = document.getElementById('hudMore'); this.more(!m || m.style.display === 'none'); },
-    initMore() { let v = null; try { v = localStorage.getItem(KEY); } catch (e) { } this.more(v === null ? wide() : v === '1'); },
+    initMore() { let v = null; try { v = localStorage.getItem(KEY); } catch (e) { } this.more(v === '1'); },
 
     // ---------- 3. lista de misiones ----------
     row(ico, t, d, st, btn) {
@@ -127,7 +126,8 @@
       }
       if (!UIL.hint || !Game.player) return;
       if ((window.Escena && Escena.active) || (document.getElementById('modalOverlay') || {}).style.display === 'flex') return;
-      UIL.hint = false; showToast('🎯 Misiones nuevas desde ya: pulsa MISIONES (arriba) para ver dónde están');
+      const box = document.getElementById('avisoStack'); if (box && box.children.length) return;   // de uno en uno
+      UIL.hint = false; showToast('🎯 En MISIONES tienes todo lo que se mueve por el barrio');
     }, 1500);
   };
   boot();

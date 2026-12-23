@@ -27,12 +27,12 @@
         {
           id: 1, title: 'MISIÓN 1: EL ENCARGO DISCRETO',
           brief: 'Vargas te espera en Bar El Chato (Centro). Quiere que robes un coche civil discreto (Renault 5 o Dyane 6) sin rasguños y lo aparques junto a la puerta del bar.',
-          hudText: 'M1: LLEVA COCHE CIVIL A BAR EL CHATO'
+          hudText: 'M1: LLEVA UN COCHE CIVIL AL BAR EL CHATO'
         },
         {
           id: 2, title: 'MISIÓN 2: RECETA ESPECIAL',
           brief: 'Bien hecho. Ahora entra en la Farmacia de Guardia del Centro, intimida al mancebo para sacar el alijo y tráelo de vuelta a Bar El Chato.',
-          hudText: 'M2: ATRACA FARMACIA Y VUELVE A VARGAS'
+          hudText: 'M2: ATRACA LA FARMACIA Y VUELVE CON VARGAS'
         },
         {
           id: 3, title: 'MISIÓN 3: ¡ENCERRONA EN EL CHATO!',
@@ -42,7 +42,7 @@
         {
           id: 4, title: 'MISIÓN 4: EL GRAN PALO DE LA CAJA',
           brief: 'Hora de devolverle el golpe. Revienta la caja fuerte de la Caja de Ahorros del Centro y escapa del cerco policial hasta el Piso Franco.',
-          hudText: 'M4: ROBA CAJA DE AHORROS Y ESCAPA'
+          hudText: 'M4: ATRACA LA CAJA DE AHORROS Y ESCAPA'
         }
       ],
       hasPharmacyStash: false,
@@ -723,6 +723,7 @@
           else showToast('🔌 Se te ha escapado el motor, inténtalo otra vez');
         } });
       },
+      nearP(x, y, d) { const q = this.player.inVehicle || this.player; return Math.abs(q.x - x) < d && Math.abs(q.y - y) < d; },
       addScore(n, label, color = '#fde047') {
         Cine.onScore(n, label); const P = this.player; P.score = (P.score || 0) + n; this.addRespect(Math.max(1, Math.round(n / 12)));
         this.addPopup(P.x, P.y - 34, `${label} +${n}`, color);
@@ -1655,7 +1656,7 @@
           let clk = '';
           if (this.timeOfDay === 'AUTO') { const hh = (8 + ((this.clock % 360) / 360) * 24) % 24; clk = ` · 🕒 ${String(Math.floor(hh)).padStart(2, '0')}:${String(Math.floor((hh % 1) * 60)).padStart(2, '0')}`; }
           const el = document.getElementById('hudStreet');
-          if (el) el.textContent = `📍 ${name}${ow}${clk}`;
+          if (el) el.textContent = name === 'Acera' ? clk.replace(' · ', '') : `📍 ${name}${ow}${clk}`;
         }
         if (!pv) { this._inter = null; return; }
         const sp = Math.hypot(pv.vx, pv.vy), spec = VEHICLES[pv.specKey];
@@ -1842,9 +1843,8 @@
           ctx.fillStyle = b.neonColor; ctx.fillRect(x + 10, y + h - 28, w - 20, 5);
         }
         ctx.fillStyle = 'rgba(10,10,14,0.84)'; ctx.fillRect(cx - 82, y + h + 6, 164, 17);
-        ctx.fillStyle = b.neonColor; ctx.font = 'bold 10px Share Tech Mono'; ctx.textAlign = 'center';
+        ctx.fillStyle = b.neonColor; ctx.font = 'bold 10px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
         ctx.fillText(b.name, cx, y + h + 18);
-        if (b.doorX !== null) { ctx.fillStyle = b.neonColor + '33'; ctx.beginPath(); ctx.arc(b.doorX, b.doorY, 24, 0, Math.PI * 2); ctx.fill(); }
       },
 
       renderTerrain(ctx, w, h) {
@@ -1998,7 +1998,7 @@
           }
           if (!City25.on) {
           ctx.fillStyle = 'rgba(8,8,12,0.85)'; ctx.fillRect(st.x - 52, st.y - 66, 104, 16);
-          ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px Chakra Petch'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#facc15'; ctx.font = 'bold 11px "Chakra Petch", sans-serif'; ctx.textAlign = 'center';
           ctx.fillText('⛽ GASOLINERA 24H', st.x, st.y - 54);
           }
           if (pv && Math.hypot(st.x - pv.x, st.y - pv.y) < 85) { ctx.strokeStyle = 'rgba(74,222,128,0.8)'; ctx.lineWidth = 3; ctx.strokeRect(st.x - 80, st.y - 48, 160, 96); }
@@ -2282,6 +2282,9 @@
         const lookAheadFactor = this.player.inVehicle ? 0.36 : 0.15;
         this.camera.x += (px + vx * lookAheadFactor - this.camera.x) * Math.min(1, dt * 6.5);
         this.camera.y += (py + vy * lookAheadFactor - this.camera.y) * Math.min(1, dt * 6.5);
+        // la cámara se para en el borde del mapa: nunca se ve el vacío negro
+        const chw = this.canvas.width / 2 / this.camera.zoom, chh = this.canvas.height / 2 / this.camera.zoom, lim = (v, a, b) => a > b ? (a + b) / 2 : Math.max(a, Math.min(b, v));
+        this.camera.x = lim(this.camera.x, -1536 + chw, 4128 - chw); this.camera.y = lim(this.camera.y, chh, 3840 - chh);
         let targetZoom = this.player.inVehicle ? Math.max(0.84, 1.0 - speed / 2100) : (Vivo.sit ? 0.74 : 1.05);
         if (this.camDyn !== false) {   // camara dinamica: se abre en peleas/persecuciones para ver quien te ataca y da un pequeno acercamiento al robar coche o fichar
           this.camKick = (this.camKick || 0) * Math.max(0, 1 - dt * 2.4);
@@ -3000,6 +3003,7 @@
       },
 
       handleBusted() {
+        const preso = this.player.calenton >= 1;
         V5.onBusted();
         const fine = Math.min(this.player.pelas, 300);
         this.player.pelas -= fine;
@@ -3014,7 +3018,8 @@
         this.roadblocks = [];
         AudioEngine.stopRadio();
         AudioEngine.updateSiren(false);
-        showToast(`🚓 ¡AL CALABOZO! Pagas ${fine} PTA de fianza`);
+        this.camera.x = 470; this.camera.y = 545;
+        cartelCaida(preso, fine);
       },
 
       updateHud() {
@@ -3079,7 +3084,7 @@
 
         const stars = Math.floor(this.player.calenton);
         const badgesEl = document.getElementById('hudBadges');
-        badgesEl.textContent = '🚨'.repeat(stars) + '🛡️'.repeat(5 - stars);
+        const bk = stars + ''; if (this._bk !== bk) { this._bk = bk; badgesEl.style.display = stars ? '' : 'none'; badgesEl.innerHTML = '🚨'.repeat(stars) + `<span style="opacity:.22;filter:grayscale(1)">${'🚨'.repeat(5 - stars)}</span>`; }
         badgesEl.className = stars > 0 ? 'wanted-blink' : '';
 
         const carMini = document.getElementById('hudCarMini');
@@ -3197,7 +3202,7 @@
           ctx.fillStyle = tc.conquered ? 'rgba(20, 83, 45, 0.85)' : 'rgba(127, 29, 29, 0.85)';
           ctx.fillRect(tc.x - 84, tc.y - 66, 168, 20);
           ctx.fillStyle = tc.conquered ? '#86efac' : '#fca5a5';
-          ctx.font = 'bold 11px Share Tech Mono';
+          ctx.font = 'bold 11px "Share Tech Mono", monospace';
           ctx.textAlign = 'center';
           ctx.fillText(tc.conquered ? `🎨 B'84 · ${tc.name}` : `🏴 ${tc.name}`, tc.x, tc.y - 52);
         });
@@ -3279,34 +3284,18 @@
               if (!cs && customRoof.width) { cs = document.createElement('canvas'); cs.width = Math.round(b.w); cs.height = Math.round(b.h); const g2 = cs.getContext('2d'); g2.imageSmoothingQuality = 'high'; g2.drawImage(customRoof, 0, 0, cs.width, cs.height); (customRoof._sc = customRoof._sc || {})[k] = cs; }
               ctx.drawImage(cs || customRoof, rx, ry, b.w, b.h); }
             ctx.save(); ctx.globalAlpha = 1 - 0.7 * (this.busy || 0);
-            ctx.fillStyle = 'rgba(10, 10, 14, 0.84)';
-            ctx.fillRect(rx + 18, ry + b.h - 22, b.w - 36, 18);
-            ctx.fillStyle = b.neonColor;
-            ctx.font = 'bold 11px Share Tech Mono';
-            ctx.textAlign = 'center';
-            ctx.fillText(`${b.name} · ${b.tag}`, rx + b.w / 2, ry + b.h - 9); ctx.restore();
+            City25.plaque(ctx, b, this); ctx.restore();
           } else {
             ctx.fillStyle = b.roof;
             ctx.fillRect(rx + 8, ry + 8, b.w - 16, b.h - 16);
             ctx.strokeStyle = b.neonColor;
             ctx.lineWidth = 3;
             ctx.strokeRect(rx, ry, b.w, b.h);
-            ctx.fillStyle = b.neonColor;
-            ctx.font = 'bold 16px Chakra Petch';
-            ctx.textAlign = 'center';
-            if (this.darkness > 0.3) { ctx.shadowColor = b.neonColor; ctx.shadowBlur = 16 * this.darkness; }
-            ctx.fillText(b.neon, rx + b.w / 2, ry + b.h / 2 - 4);
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = '#e7e5e4';
-            ctx.font = '11px Share Tech Mono';
-            ctx.fillText(b.tag, rx + b.w / 2, ry + b.h / 2 + 15);
+            City25.plaque(ctx, b, this);
           }
 
           if (b.doorX !== null) {
-            const pulse = 0.5 + 0.5 * Math.sin(this.tick * 5);
-            ctx.fillStyle = b.cooldown > 0 ? 'rgba(100,116,139,0.4)' : `rgba(255, 183, 3, ${0.35 + pulse * 0.35})`;
-            ctx.beginPath(); ctx.arc(b.doorX, b.doorY, 24, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = b.neonColor; ctx.lineWidth = 2; ctx.stroke();
+            City25.doorMark(ctx, b, this);
           }
         });
 
@@ -3318,8 +3307,8 @@
             const ringR = 22 + Math.sin(this.tick * 10) * 6;
             ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.arc(bt.x, bt.y, ringR, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px Share Tech Mono'; ctx.textAlign = 'center';
-            ctx.fillText('☎️ ENCARGO', bt.x, bt.y - 26);
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
+            if (this.nearP(bt.x, bt.y, 170)) ctx.fillText('☎️ ENCARGO', bt.x, bt.y - 26);
           }
         });
 
@@ -3380,12 +3369,12 @@
           }
 
           // Sparkle cassette icon above parked cars with removable radio cassette
-          if (v.hasRadio && !v.isCivilTraffic && !isPlayerCar) {
+          if (v.hasRadio && !v.isCivilTraffic && !isPlayerCar && !this.player.inVehicle && this.nearP(v.x, v.y, 150)) {
             const bob = Math.sin(this.tick * 6) * 3;
             ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
             ctx.fillRect(v.x - 26, v.y - 34 + bob, 52, 15);
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 10px Share Tech Mono';
+            ctx.font = 'bold 10px "Share Tech Mono", monospace';
             ctx.textAlign = 'center';
             const rIc = SpriteAtlas.tex.item_radio;
             if (rIc && rIc.lw) ctx.drawImage(rIc, v.x - 23, v.y - 33 + bob, 17, 12);
@@ -3440,7 +3429,7 @@
           } else if (p.aiState === 'snitch') {
             ctx.fillStyle = '#ef4444';
             ctx.beginPath(); ctx.arc(p.x, p.y - 24, 9, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px Share Tech Mono'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
             ctx.fillText('!', p.x, p.y - 20);
           }
         });
@@ -3511,7 +3500,7 @@
 
         this.popups.forEach(pp => {
           ctx.fillStyle = pp.color;
-          ctx.font = 'bold 14px Chakra Petch';
+          ctx.font = 'bold 14px "Chakra Petch", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(pp.text, pp.x, pp.y);
         });
@@ -3707,7 +3696,7 @@
         this.buildings.forEach(b => {
           ctx.fillStyle = b.neonColor;
           ctx.fillRect(X(b.x), Y(b.y), Math.max(4, b.w * scale), Math.max(4, b.h * scale));
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Share Tech Mono'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 10px "Share Tech Mono", monospace'; ctx.textAlign = 'center';
           ctx.fillText(b.name, X(b.x + b.w / 2), Y(b.y + b.h / 2) + 3);
         });
         this.stations.forEach(st => { ctx.fillStyle = '#facc15'; ctx.fillText('⛽', X(st.x), Y(st.y)); });
@@ -3722,7 +3711,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.beginPath(); ctx.arc(X(px), Y(py), 6, 0, Math.PI * 2); ctx.fill();
 
-        ctx.fillStyle = '#ffb703'; ctx.font = 'bold 16px Chakra Petch'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffb703'; ctx.font = 'bold 16px "Chakra Petch", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('MAPA DE BARCELONA \'84 (Pulsa [M] o [MAPA] para cerrar)', w / 2, my - 12);
         ctx.restore();
       },

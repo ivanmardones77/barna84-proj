@@ -46,7 +46,7 @@
       sync() {
         let el = document.getElementById('famaHud');
         if (!el) { const h = document.getElementById('styleHud'); if (!h) return; el = document.createElement('div'); el.id = 'famaHud'; el.style.cssText = 'font-size:12px;color:#f0abfc;font-weight:700;letter-spacing:1px'; h.appendChild(el); }
-        const s = this.stars(), key = s + '|' + Math.floor(this.v) + '|' + V6I.ok('star1'); if (el._k === key) return; el._k = key; el.innerHTML = 'FAMA ' + (V6I.ok('star1') ? v6img('star1', 14, 'vertical-align:-2px').repeat(s) + v6img('star0', 14, 'vertical-align:-2px;opacity:.75').repeat(5 - s) : '★'.repeat(s) + '☆'.repeat(5 - s)) + ' ' + Math.floor(this.v);
+        const s = this.stars(), key = s + '|' + Math.floor(this.v) + '|' + V6I.ok('star1'); if (el._k === key) return; el._k = key; if (this.v < 1) { el.textContent = ''; return; } el.innerHTML = 'FAMA ' + (V6I.ok('star1') ? v6img('star1', 14, 'vertical-align:-2px').repeat(s) + v6img('star0', 14, 'vertical-align:-2px;opacity:.75').repeat(5 - s) : '★'.repeat(s) + '☆'.repeat(5 - s)) + ' ' + Math.floor(this.v);
       },
       spawnHunter(name, hp) {
         const G = Game, P = v5pos(), sp = G.roadSpawnPoint(P.x, P.y, 380, 560); if (!sp) return null;

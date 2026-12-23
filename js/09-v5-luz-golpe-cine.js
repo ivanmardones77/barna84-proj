@@ -399,7 +399,7 @@
         if (this.cd > 0) this.cd -= dt;
         if (!this.spot) {
           search: for (let r = 0; r < 400; r += 40) for (let a = 0; a < 6.28; a += 0.5) {
-            const x = 545 + Math.cos(a) * r, y = 560 + Math.sin(a) * r, ci = Math.floor(x / TILE_SIZE), ri = Math.floor(y / TILE_SIZE);
+            const x = 340 + Math.cos(a) * r, y = 560 + Math.sin(a) * r, ci = Math.floor(x / TILE_SIZE), ri = Math.floor(y / TILE_SIZE);
             if (!G.collidesWorld(x, y, 16) && !G.roadTileCols.includes(ci) && !G.roadTileRows.includes(ri)) { this.spot = { x, y }; break search; }
           }
           if (!this.spot) this.spot = { x: 600, y: 600 };
@@ -444,7 +444,7 @@
         if (this.ph === 0 && this.spot) {
           const s = this.spot, tex = SpriteAtlas.tex.char_quinqui_3 || SpriteAtlas.tex.char_quinqui_0;
           if (V6I.ok('soplon')) v6bill(ctx, 'soplon', s.x, s.y, v5pos().x < s.x, 0, 40, Object.assign(s._o || (s._o = {}), { angle: Math.atan2(v5pos().y - s.y, v5pos().x - s.x) })); else if (tex) { const o = this._np || (this._np = { x: s.x, y: s.y, angle: 0 }); const pp = v5pos(); o.angle = Math.atan2(pp.y - s.y, pp.x - s.x); drawPerson(ctx, tex, o, false); }
-          ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = '#000'; ctx.fillText('EL SOPLÓN', s.x + 1, s.y - 27); ctx.fillStyle = this.cd > 0 ? '#a8a29e' : '#fbbf24'; ctx.fillText('EL SOPLÓN', s.x, s.y - 28);
+          ctx.textAlign = 'center'; if (G.nearP(s.x, s.y, 110)) { ctx.font = 'bold 11px "Share Tech Mono", monospace'; ctx.fillStyle = '#000'; ctx.fillText('EL SOPLÓN', s.x + 1, s.y + 25); ctx.fillStyle = this.cd > 0 ? '#a8a29e' : '#fbbf24'; ctx.fillText('EL SOPLÓN', s.x, s.y + 24); }
           ctx.font = '18px sans-serif'; ctx.fillText(this.cd > 0 ? '⏳' : '💰', s.x, s.y - 42 + Math.sin(G.tick * 3) * 3);
         }
         if (this.van && (this.ph === 1 || this.ph === 2)) {

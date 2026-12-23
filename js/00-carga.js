@@ -4,6 +4,7 @@
        Lo demás se baja poco a poco en segundo plano una vez empezada la partida (Precarga), para que al
        entrar en un local o abrir un minijuego ya esté listo. */
     // Decodifica la imagen en cuanto llega (sin bloquear el hilo principal), para que el primer dibujo no pague el decodificado.
+    try { ['700 12px "Chakra Petch"', '600 12px "Chakra Petch"', '12px "Share Tech Mono"'].forEach(f => document.fonts.load(f)); } catch (e) {}   // el canvas no espera a las fuentes: se piden ya
     window.warmDecode = function (im) { try { im.addEventListener('load', function () { if (im.decode) im.decode().catch(function () {}); }, { once: true }); } catch (e) {} return im; };
     function lazyImages(obj, src) {
       Object.keys(src).forEach(k => {

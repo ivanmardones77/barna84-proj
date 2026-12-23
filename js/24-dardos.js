@@ -148,6 +148,7 @@
       const bg = g.createRadialGradient(CX, 40, 30, CX, 220, 460); bg.addColorStop(0, '#5a3f28'); bg.addColorStop(1, '#0d0907'); g.fillStyle = bg; g.fillRect(0, 0, 640, 380);
       g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; for (let x = 0; x < 640; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 380); g.stroke(); }
       g.fillStyle = 'rgba(255,255,255,.03)'; for (let x = 0; x < 640; x += 80) g.fillRect(x, 0, 40, 380);
+      if (MGI.ok('mg_darts_bg')) g.drawImage(MGI.mg_darts_bg, 0, 0, 640, 380);
       // diana
       const S2 = Math.max(2, (M.R || 1) * 1.5); if (!board || board.s !== S2) { board = paintBoard(S2); board.s = S2; }
       g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.arc(CX + 8, CY + 10, board.R + 4, 0, 7); g.fill();

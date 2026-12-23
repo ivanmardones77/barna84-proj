@@ -831,6 +831,15 @@
         if (h2 > 1) { ctx.globalAlpha = near; ctx.font = `600 ${f2}px ${FONT}`; ctx.fillStyle = '#e7e5e4'; ctx.fillText(tag, cx, y1 + h1 + h2 / 2 - 1); ctx.globalAlpha = 1; }
         ctx.restore();
       },
+      // Marca de puerta: aro fino tumbado en el suelo; al acercarte se enciende y aparece una flecha que señala la entrada.
+      doorMark(ctx, b, G) {
+        const near = G.nearP(b.doorX, b.doorY, 190), off = b.cooldown > 0, c = off ? '#94a3b8' : (b.neonColor || '#fbbf24'), p = 0.5 + 0.5 * Math.sin(G.tick * 4);
+        ctx.save(); ctx.translate(b.doorX, b.doorY); ctx.strokeStyle = ctx.fillStyle = c;
+        ctx.globalAlpha = near ? 0.16 + p * 0.1 : 0.07; ctx.beginPath(); ctx.ellipse(0, 0, 24, 13, 0, 0, 7); ctx.fill();
+        ctx.globalAlpha = near ? 0.95 : 0.45; ctx.lineWidth = 2; ctx.stroke();
+        if (near && !off) { const y = -26 - p * 5; ctx.beginPath(); ctx.moveTo(-8, y - 7); ctx.lineTo(8, y - 7); ctx.lineTo(0, y + 3); ctx.closePath(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.stroke(); ctx.fill(); }
+        ctx.restore();
+      },
       // Paso 1 (con los edificios). Devuelve false para usar el tejado de siempre.
       drawInside(ctx, b, G) {
         if (!this.active(b) || !this.ready(b)) return false;
@@ -840,10 +849,7 @@
         this.drawPieces(ctx, b, false);
         this.plaque(ctx, b, G);
         if (b.doorX !== null) {
-          const pulse = 0.5 + 0.5 * Math.sin(G.tick * 5);
-          ctx.fillStyle = b.cooldown > 0 ? 'rgba(100,116,139,0.4)' : `rgba(255, 183, 3, ${0.35 + pulse * 0.35})`;
-          ctx.beginPath(); ctx.arc(b.doorX, b.doorY, 24, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = b.neonColor; ctx.lineWidth = 2; ctx.stroke();
+          this.doorMark(ctx, b, G);
         }
         return true;
       },

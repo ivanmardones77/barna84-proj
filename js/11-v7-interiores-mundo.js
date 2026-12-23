@@ -177,12 +177,12 @@
       render() {
         const G = Game, ctx = G.ctx, w = G.canvas.width, h = G.canvas.height, W = this.W, H = this.H, d = this.room, p = this.P;
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#08070a'; ctx.fillRect(0, 0, w, h);
-        const zFit = Math.min(w / (W + 70), (h - 120) / (H + 90)), zf = this.camClose === false ? 1 : (this.b && this.b.type === 'corrupt_bar' ? 1.45 : 1.8), z = zFit * zf;
+        const zFit = Math.min(w / (W + 70), (h - 120) / (H + 90)), zf = this.camClose === false ? 1 : h >= 560 && w > h ? 1.32 : (this.b && this.b.type === 'corrupt_bar' ? 1.45 : 1.8), z = zFit * zf;   // en PC se ve la sala entera con sus paredes
         let ox = (w - W * z) / 2, oy = Math.max(96, (h - H * z) / 2 + 20);
         if (zf > 1) {   // camara mas cerca: sigue al jugador sin salirse de la sala
           const tx = w / 2 - p.x * z, ty = h / 2 + 24 - p.y * z;
           if (W * z > w - 20) { const lo = w - (W + 14) * z, hi = 14 * z; ox = Math.min(hi, Math.max(lo, tx)); }
-          if (H * z > h - 130) { const lo = h - (H + 14) * z, hi = 96 + 30 * z; oy = Math.min(hi, Math.max(lo, ty)); }
+          if (H * z > h - 130) { const lo = h - (H + 14) * z, hi = 40 + 56 * z; oy = Math.min(hi, Math.max(lo, ty)); }
           if (this.cox === undefined || this.t < 0.05) { this.cox = ox; this.coy = oy; } else { const k = Math.min(1, (G.dt || 1 / 60) * 8); this.cox += (ox - this.cox) * k; this.coy += (oy - this.coy) * k; }
           ox = this.cox; oy = this.coy;
         }
@@ -193,8 +193,8 @@
         // paredes
         ctx.fillStyle = this.b.wall || '#3f3f46'; ctx.fillRect(-14, -30, W + 28, 30); ctx.fillRect(-14, 0, 14, H + 14); ctx.fillRect(W, 0, 14, H + 14); ctx.fillRect(-14, H, W / 2 - 34, 14); ctx.fillRect(W / 2 + 48, H, W / 2 - 34, 14);
         ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fillRect(-14, -6, W + 28, 6); Int9.wall(ctx, this.b.type, W);
-        ctx.fillStyle = '#4ade80'; ctx.fillRect(W / 2 - 48, H + 2, 96, 5); ctx.font = 'bold 10px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('▼ SALIDA', W / 2, H + 26);
-        ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.font = 'bold 15px "Chakra Petch", sans-serif'; ctx.shadowColor = this.b.neonColor || '#fbbf24'; ctx.shadowBlur = 10; ctx.fillText(this.b.name || d.name, W / 2, -10); ctx.shadowBlur = 0;
+        { const pu = 0.5 + 0.5 * Math.sin(G.tick * 4), dg = ctx.createLinearGradient(0, H - 26, 0, H + 14); dg.addColorStop(0, 'rgba(74,222,128,0)'); dg.addColorStop(1, `rgba(74,222,128,${0.22 + pu * 0.18})`); ctx.fillStyle = dg; ctx.fillRect(W / 2 - 34, H - 26, 82, 40); ctx.textAlign = 'center'; }   // felpudo de luz en la puerta
+        ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.font = 'bold 15px "Chakra Petch", sans-serif'; ctx.shadowColor = this.b.neonColor || '#fbbf24'; ctx.shadowBlur = 10; ctx.shadowBlur = 0;
         const hot = this.hot();
         d.it.forEach(it => {
           const [k, x, y, iw, ih, ic, lab] = it, s9 = Int9.sprite(k, it, this.b.type), spr = s9 ? null : (V7I.ok('mueble_' + k) ? V7I['mueble_' + k] : null);
@@ -229,8 +229,13 @@
         // luz cálida
         const lg = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, W * 0.75); lg.addColorStop(0, 'rgba(255,200,120,0.06)'); lg.addColorStop(1, 'rgba(0,0,10,0.5)'); ctx.fillStyle = lg; ctx.fillRect(-14, -30, W + 28, H + 44);
         ctx.restore();
-        ctx.font = 'bold 13px "Share Tech Mono", monospace'; ctx.textAlign = 'center'; ctx.fillStyle = this.seen ? '#f87171' : '#a8a29e';
-        ctx.fillText(this.seen ? '👮 Te han visto entrar: te esperan fuera' : (G.player.calenton >= 0.05 ? '🤫 Aquí dentro la búsqueda se enfría' : 'Acércate a algo y pulsa ACCIÓN · la salida está abajo'), w / 2, Math.min(h - 14, oy + (H + 44) * z + 6));
+        // rótulo inferior: nombre del local al entrar y, si procede, el estado de la búsqueda
+        const aviso = this.seen ? '👮 Te han visto entrar: te esperan fuera' : G.player.calenton >= 0.05 ? '🤫 Aquí dentro la búsqueda se enfría' : this.atDoor() ? 'SALIR A LA CALLE ▼' : this.t < 5 ? (this.b.name || d.name) : '';
+        if (aviso) {
+          const fs = Math.max(13, Math.min(18, h / 42)); ctx.font = `bold ${fs}px "Chakra Petch", sans-serif`; ctx.textAlign = 'center'; const tw = ctx.measureText(aviso).width + 28, by = h - (window.__coarse ? 26 : 34);
+          ctx.fillStyle = 'rgba(12,10,9,.86)'; ctx.fillRect(w / 2 - tw / 2, by - fs, tw, fs * 1.75); ctx.fillStyle = this.b.neonColor || '#fbbf24'; ctx.fillRect(w / 2 - tw / 2, by - fs, 3, fs * 1.75);
+          ctx.fillStyle = this.seen ? '#fca5a5' : '#fde68a'; ctx.fillText(aviso, w / 2, by + fs * 0.22);
+        }
         Cine.draw(ctx, w, h);
       }
     };
@@ -442,7 +447,7 @@
         const r = o.call(this);
         { const n0 = performance.now(), d0 = Perf.t ? n0 - Perf.t : 16; Perf.g = Perf.g || { s: 0, n: 0 }; if (d0 < 250) { Perf.g.s += d0; Perf.g.n++; }
           if (Perf.g.n >= 150) { const av = Perf.g.s / Perf.g.n; Perf.g.s = 0; Perf.g.n = 0;
-            if (av > 40 && Lux.q > 0 && Game.state !== 'menu') { Lux.q--; Lux.sync(); showToast('💡 Iluminación reducida para ir más fluido'); } } }
+            if (av > 40 && Lux.q > 0 && Game.state !== 'menu') { Lux.q--; Lux.sync(); } } }
         if (!Perf.on) { Perf.t = performance.now(); return r; }
         const n = performance.now(), d = Perf.t ? n - Perf.t : 16; Perf.t = n; Perf.f.push(d); if (Perf.f.length > 120) Perf.f.shift(); if (Perf.leave > 0) { Perf.leave--; Perf.worst = Math.max(Perf.worst, d); }
         const avg = Perf.f.reduce((a, b) => a + b, 0) / Perf.f.length, mx = Math.max(...Perf.f), ctx = this.ctx;

@@ -32,7 +32,7 @@
       const st = Game.stats, L = [['bajas','💀 Bajas'],['coches','🚗 Coches robados'],['tirones','👜 Tirones a abuelas'],['bolsazos','👵 Bolsazos recibidos'],['atropellos','🚗 Atropellos'],['derrapes','💨 Derrapes con clase'],['puentes','🔌 Coches puenteados'],['bancos','🏦 Bancos atracados'],['farmacias','💊 Farmacias atracadas'],['billarGanados','🎱 Partidas de billar ganadas'],['dardosGanados','🎯 Dardos ganados'],['pulsosGanados','💪 Pulsos ganados'],['tragaperras','🎰 Tiradas de tragaperras'],['slotsPremio','🎰 Premios gordos'],['compras','🛒 Compras en El Trastero'],['botinVendido','💰 PTA por botín vendido']];
       const rows = L.map(([k, n]) => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #3f3832;padding:3px 0"><span>${n}</span><b>${(st[k] || 0).toLocaleString('es-ES')}</b></div>`).join('');
       const inv = Object.entries(Game.player.inv).filter(([, v]) => v).map(([k, v]) => `${k} ×${v}`).join(' · ') || 'nada';
-      openModal('📓 DIARIO DEL BARRIO', `<p style="font-size:12px">Mochila: ${inv}<br>Botín por vender: ${Game.player.loot.length} objetos</p>`, `<div style="font-size:12px;max-height:50vh;overflow:auto">${rows}</div><button class="btn-84" onclick="closeModal()">Cerrar</button>`);
+      openModal('📓 DIARIO DEL BARRIO', `<p style="font-size:12px">Mochila: ${inv}<br>Botín por vender: ${Game.player.loot.length} objetos</p>`, `<div style="font-size:12px;max-height:50vh;overflow:auto">${rows}</div>`);
     }
     const SHOP = [
       { k: 'palanca', n: '🔧 Palanca', d: 'Fuerza la puerta de cualquier coche aparcado', p: 120, once: 1 },
@@ -54,13 +54,14 @@
         else if (it.k === 'botiquin' && have >= it.max) { dis = 'disabled'; tag = 'LLENO'; }
         else if (it.k === 'cartuchos' && !P.inv.recortada) { dis = 'disabled'; tag = 'NECESITAS RECORTADA'; }
         else if (P.pelas < it.p) dis = 'style="opacity:.55"';
-        const ico = ITEM_ICON[it.k === 'chaleco' || it.k === 'cartuchos' ? '' : it.k] && SPR_SRC[ITEM_ICON[it.k]] ? `<img src="${SPR_SRC[ITEM_ICON[it.k]]}" style="height:26px;vertical-align:middle;margin-right:8px;image-rendering:auto">` : '';
-        return `<button class="btn-84" ${dis} style="font-size:11px;text-align:left;${dis ? 'opacity:.5;' : ''}" onclick="shopBuy('${it.k}')">${ico}${it.n} — <b>${tag}</b><br><span style="opacity:.75;font-size:10px">${it.d}</span></button>`;
+        const ico = ITEM_ICON[it.k === 'chaleco' || it.k === 'cartuchos' ? '' : it.k] && SPR_SRC[ITEM_ICON[it.k]] ? `<img src="${SPR_SRC[ITEM_ICON[it.k]]}" alt="">` : '';
+        const [emo, ...nom] = it.n.split(' ');
+        return `<button class="btn-84 shop-row" ${dis === 'disabled' ? dis : ''} style="${dis ? 'opacity:.5' : ''}" onclick="shopBuy('${it.k}')"><span class="ico">${ico || emo}</span><span class="txt">${nom.join(' ')}<small>${it.d}</small></span><b class="pvp">${tag}</b></button>`;
       }).join('');
       const lootV = P.loot.reduce((a, o) => a + o.v, 0);
       openModal('EL TRASTERO · FERRETERÍA Y MÁS',
         `<p style="font-size:12px">El Paco no hace preguntas. Tienes <b>${P.pelas.toLocaleString('es-ES')} PTA</b>.</p>`,
-        `${lootV ? `<button class="btn-84 btn-green" onclick="sellLoot('trastero')">👜 Vender botín (${P.loot.length} objetos · ${lootV} PTA)</button>` : ''}<div style="display:grid;gap:6px;max-height:48vh;overflow:auto">${rows}</div><button class="btn-84" onclick="closeModal()">Salir</button>`);
+        `${lootV ? `<button class="btn-84 btn-green" onclick="sellLoot('trastero')">👜 Vender botín (${P.loot.length} objetos · ${lootV} PTA)</button>` : ''}<div style="display:grid;gap:6px;max-height:48vh;overflow:auto">${rows}</div>`);
     }
     function shopBuy(k) {
       const it = SHOP.find(x => x.k === k), P = Game.player;
@@ -130,8 +131,8 @@
          <div style="margin-top:10px; font-size:12px;">🔊 Volumen
            <input type="range" min="0" max="100" value="${Math.round(AudioEngine.volume * 100)}" oninput="AudioEngine.setVolume(this.value / 100)" style="width:55%; vertical-align:middle; touch-action:none;" />
          </div>
-         <div class="mono" style="font-size:10px; margin-top:8px; color:#a8a29e; line-height:1.5;">
-           PC: WASD/Flechas · E acción (mantén) · Espacio golpear/derrape · Q/1-4 armas · R radio · H claxon · M mapa · Esc pausa
+         <div class="mono keys-help" style="display:${matchMedia('(pointer:coarse)').matches ? 'none' : 'block'};font-size:10px; margin-top:8px; line-height:1.5;">
+           WASD/Flechas · E acción (mantén) · Espacio golpear/derrape · Q/1-4 armas · R radio · H claxon · M mapa · Esc pausa
          </div>`,
         `
           <button class="btn-84 btn-green" onclick="closeModal()">▶ CONTINUAR</button>

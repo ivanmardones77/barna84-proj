@@ -3,8 +3,7 @@
    la calle, el portal y la escalera, el pasillo del piso y el salón, donde espera EL TENIENTE.
    - Personajes con las hojas de lucha que ya hay (assets/lucha/<id>_side.webp, celdas 160x200, pie 80,190).
      Tú: el protagonista que llevas. Ellos: macarras (te agarran), obreros (pegan fuerte), borrachos (tiran litronas).
-   - Fondos: fondo_calle (lejos, parallax), texturas de interior09 (paredes y suelos), muebles de interior09/10,
-     coches de perfil (vista Este de los atlas de vehículos). Todo se dibuja por capas con velocidades distintas.
+   - Fondos: fondo_calle (lejos, parallax) con coches de perfil; dentro, una ilustración por tramo (assets/lucha/vig_*.webp).
    - Controles: joystick (← → andar, ↓ agacharse, ↑ saltar) · PUÑO · PATADA · SALTO · PODER (litrona).
      Teclado: A/D, S, W/espacio, J, K, I. Si te agarran: machaca botones o ← → para soltarte.
      Agachado: puño bajo. En el aire: patada voladora. Las litronas altas se esquivan agachado; las bajas, saltando.
@@ -48,8 +47,8 @@
       this.p = { x: 90, y: 0, vy: 0, face: 1, st: 'idle', t: 0, hp: st.hp, hpMax: st.hp, meter: 30, atk: null, inv: 0, grab: null, mash: 0, walkT: 0, hitDone: false, chain: 0, chainT: 0, weapon: null };
       this.items = []; this.freeze = 0; this.shake = 0; this.slowT = 0; this.bufT = {};
       this.seg = -1; this.score = 0; this.time = 210; this.ko = 0; this.fx = []; this.proj = []; this.en = []; this.txt = null; this.done = 0; this.fade = 0; this.won = false; this.combo = 0; this.comboT = 0;
-      [`assets/lucha/${id}_side.webp`, 'assets/lucha/bar_macarra_side.webp', 'assets/lucha/bar_obrero_side.webp', 'assets/lucha/bar_borracho_side.webp', 'assets/lucha/rival_side.webp', 'assets/lucha/rival_side9.webp', 'assets/lucha/fondo_calle.webp',
-        'assets/lucha/botella.webp', 'assets/lucha/bar_borracho_botella.webp', `assets/lucha/${id}_botella.webp`].forEach(im);
+      [`assets/lucha/${id}_side.webp`, 'assets/lucha/bar_macarra_side.webp', 'assets/lucha/bar_obrero_side.webp', 'assets/lucha/bar_borracho_side.webp', 'assets/lucha/rival_side.webp', 'assets/lucha/rival_side9.webp', 'assets/lucha/fondo_calle.webp', 'assets/lucha/vig_escalera.webp', 'assets/lucha/vig_pasillo.webp', 'assets/lucha/vig_salon.webp',
+        'assets/lucha/botella.webp', 'assets/lucha/bar_borracho_botella.webp', this.bot = id === 'angel' ? 'assets/lucha/botella.webp' : `assets/lucha/${id}_botella.webp`].forEach(im);
       this.nextSeg();
       if (window.LuchaRot) LuchaRot.enter(); this.el.style.display = 'flex'; this.fit(); this.keys = {}; this.btn = {}; this.prev = {}; this.last = performance.now();
       try { AudioEngine.updateSiren && AudioEngine.updateSiren(false); } catch (e) { }
@@ -77,9 +76,6 @@
       for (let i = 0; i < n; i++) {
         const x = 140 + i * 260 + ((i * 97) % 80);
         if (s.kind === 'calle') { L.push({ k: i % 3 === 1 ? 'car' : (i % 3 === 2 ? 'cont' : 'farola'), x, car: pick(['seat1430', 'seat600', 'r4l', 'seat127', 'dyane6']) }); }
-        else if (s.kind === 'escalera') L.push({ k: i % 2 ? 'puerta' : 'buzon', x, n: i });
-        else if (s.kind === 'pasillo') L.push({ k: ['estante', 'ventana', 'tele', 'puerta', 'sofa', 'ventana'][i % 6], x, n: i });
-        else L.push({ k: ['sofa', 'tele', 'mesa', 'ventana'][i % 4], x: 60 + i * 150 });
       }
       return L;
     },
@@ -112,7 +108,7 @@
 <div class="lact"><div class="lrow"><div class="lb g" data-k="up">⤴<br>SALTO</div><div class="lb p" data-k="power">🍾<br>PODER</div></div><div class="lrow"><div class="lb" data-k="kick">🦶<br>PATADA</div><div class="lb big" data-k="punch">👊<br>PUÑO</div></div></div></div>
 <div class="lk">A/D andar · S agacharse · W o espacio saltar · J puño · K patada · I litrona · si te agarran, machaca botones</div>`;
       document.body.appendChild(el); this.el = el; this.cv = el.querySelector('canvas'); this.g = this.cv.getContext('2d');
-      el.querySelector('.lx').addEventListener('click', () => { if (confirm('¿Huir del piso? Cuenta como fracaso.')) this.finish(false); });
+      el.querySelector('.lx').addEventListener('click', e => dosToques(e.currentTarget, () => { this.finish(false); }));
       el.querySelectorAll('.lb').forEach(b => {
         const k = b.dataset.k, on = (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } this.btn[k] = true; b.classList.add('on'); }, off = () => { this.btn[k] = false; b.classList.remove('on'); };
         b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
@@ -227,7 +223,7 @@
     },
     pHit(A) {
       const p = this.p;
-      if (A.k === 'power') { A.hitDone = true; this.proj.push({ x: p.x + p.face * 30, y: -64, vx: p.face * 360, own: 'p', img: `assets/lucha/${this.pid}_botella.webp`, rot: 0, h: 'high' }); sfx(420, 'triangle', 0.15, 0.05, 200); return; }
+      if (A.k === 'power') { A.hitDone = true; this.proj.push({ x: p.x + p.face * 30, y: -64, vx: p.face * 360, own: 'p', img: this.bot, rot: 0, h: 'high' }); sfx(420, 'triangle', 0.15, 0.05, 200); return; }
       let any = false;
       for (const e of this.en) {
         if (e.hp <= 0 || e.st === 'ko' || e.st === 'down') continue;
@@ -386,11 +382,6 @@
       } else { g.fillStyle = isP ? '#fbbf24' : '#b91c1c'; g.fillRect(x - 14, y - 110, 28, 110); }
       g.globalAlpha = 1;
     },
-    tile(g, src, x0, y0, w, h, par, sc) {   // textura repetida en horizontal con parallax
-      const i = im(src); if (!ok(i)) { g.fillStyle = '#2a211b'; g.fillRect(x0, y0, w, h); return; }
-      const tw = i.naturalWidth * sc, th = i.naturalHeight * sc, off = -((this.cam * par) % tw);
-      for (let yy = y0; yy < y0 + h; yy += th) for (let xx = off - tw; xx < w; xx += tw) g.drawImage(i, xx, yy, tw + 0.5, Math.min(th, y0 + h - yy) + 0.5);
-    },
     propImg(g, src, x, yb, hgt, par) {
       const i = im(src); if (!ok(i)) return;
       const k = hgt / i.naturalHeight, w = i.naturalWidth * k, sx = x - this.cam * par;
@@ -419,41 +410,12 @@
         g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, GY - 26, LW, LH - GY + 26);
         return;
       }
-      // interiores: pared (plano 1), ventanas que dejan ver la ciudad (0.4), suelo
-      const wall = S.kind === 'escalera' ? 'assets/interior09/walls/estuco.webp' : S.kind === 'pasillo' ? 'assets/interior09/walls/madera_panel.webp' : 'assets/interior09/walls/ladrillo.webp';
-      const floor = S.kind === 'escalera' ? 'assets/interior09/floors/damero.webp' : S.kind === 'pasillo' ? 'assets/interior09/floors/madera.webp' : 'assets/interior09/floors/moqueta.webp';
-      this.tile(g, wall, 0, 0, LW, GY - 20, 1, 0.9);
-      if (S.kind === 'escalera') { this.tile(g, 'assets/interior09/walls/azul_zocalo.webp', 0, GY - 92, LW, 72, 1, 0.56); this.stairs(g); }
-      if (S.kind === 'pasillo') { this.tile(g, 'assets/interior09/walls/estuco.webp', 0, 0, LW, 120, 1, 0.9); g.fillStyle = '#3f2a1a'; g.fillRect(0, 118, LW, 6); }
-      for (const o of this.props) this.prop(g, o);
-      g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, GY - 22, LW, 4);
-      // suelo con perspectiva: franjas que se estrechan hacia el fondo
-      const fl = im(floor);
-      if (ok(fl)) { for (let r = 0; r < 6; r++) { const y0 = GY - 18 + r * ((LH - GY + 18) / 6), hh = (LH - GY + 18) / 6 + 1, sc = 0.28 + r * 0.05, tw = fl.naturalWidth * sc, off = -((cam * (0.92 + r * 0.03)) % tw); for (let xx = off - tw; xx < LW; xx += tw) g.drawImage(fl, 0, (r * 40) % fl.naturalHeight, fl.naturalWidth, 40, xx, y0, tw + 0.5, hh); } }
-      const gr = g.createLinearGradient(0, GY - 20, 0, LH); gr.addColorStop(0, 'rgba(0,0,0,0.45)'); gr.addColorStop(1, 'rgba(0,0,0,0.05)'); g.fillStyle = gr; g.fillRect(0, GY - 20, LW, LH - GY + 20);
-      // luz de fluorescente
-      const lg = g.createRadialGradient(LW / 2, 30, 10, LW / 2, 80, 360); lg.addColorStop(0, 'rgba(255,240,200,0.10)'); lg.addColorStop(1, 'rgba(0,0,0,0.30)'); g.fillStyle = lg; g.fillRect(0, 0, LW, LH);
-    },
-    stairs(g) {   // escalera de fondo (plano 0.9) que sube en diagonal
-      const cam = this.cam * 0.9;
-      g.save(); g.fillStyle = 'rgba(40,30,24,0.55)';
-      for (let s = 0; s < 4; s++) { const bx = 300 + s * 620 - cam; if (bx < -320 || bx > LW + 40) continue; for (let i = 0; i < 12; i++) g.fillRect(bx + i * 22, GY - 26 - i * 16, 24, 6); g.strokeStyle = 'rgba(20,14,10,0.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, GY - 60); g.lineTo(bx + 264, GY - 252); g.stroke(); }
-      g.restore();
-    },
-    prop(g, o) {
-      const cam = this.cam, sx = o.x - cam;
-      if (sx < -220 || sx > LW + 220) return;
-      if (o.k === 'puerta') { g.fillStyle = '#4a2f1d'; g.fillRect(sx - 30, GY - 150, 60, 130); g.strokeStyle = '#2a1a10'; g.lineWidth = 3; g.strokeRect(sx - 30, GY - 150, 60, 130); g.fillStyle = '#c9a227'; g.beginPath(); g.arc(sx + 20, GY - 84, 3, 0, 7); g.fill(); g.font = 'bold 12px "Share Tech Mono",monospace'; g.textAlign = 'center'; g.fillStyle = '#e7d7a8'; g.fillText(`${1 + (o.n >> 1)}º ${'ABCD'[o.n % 4]}`, sx, GY - 158); }
-      else if (o.k === 'buzon') { g.fillStyle = '#5b4a2c'; g.fillRect(sx - 34, GY - 128, 68, 46); g.fillStyle = '#2b2116'; for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g.fillRect(sx - 30 + i * 22, GY - 124 + j * 22, 18, 18); this.propImg(g, 'assets/interior10/props/fluorescente.webp', o.x, 46, 34, 1); }
-      else if (o.k === 'ventana') {
-        const f = im('assets/lucha/fondo_calle.webp'); g.save(); g.beginPath(); g.rect(sx - 46, GY - 210, 92, 92); g.clip();
-        if (ok(f)) { const k = 0.32, ox = -((cam * 0.4 + o.x * 0.1) % (f.naturalWidth * k)); g.drawImage(f, sx - 46 + ox, GY - 230, f.naturalWidth * k, f.naturalHeight * k); g.drawImage(f, sx - 46 + ox + f.naturalWidth * k, GY - 230, f.naturalWidth * k, f.naturalHeight * k); } else { g.fillStyle = '#0b1530'; g.fillRect(sx - 46, GY - 210, 92, 92); }
-        g.restore(); g.strokeStyle = '#d6c8a8'; g.lineWidth = 5; g.strokeRect(sx - 46, GY - 210, 92, 92); g.beginPath(); g.moveTo(sx, GY - 210); g.lineTo(sx, GY - 118); g.moveTo(sx - 46, GY - 164); g.lineTo(sx + 46, GY - 164); g.stroke();
-      }
-      else if (o.k === 'estante') this.propImg(g, 'assets/interior09/furniture/estante.webp', o.x, GY - 16, 96, 1);
-      else if (o.k === 'tele') { this.propImg(g, 'assets/interior09/furniture/mesa.webp', o.x, GY - 16, 64, 1); this.propImg(g, 'assets/interior10/props/televisor_crt.webp', o.x, GY - 62, 46, 1); }
-      else if (o.k === 'sofa') this.propImg(g, 'assets/interior09/furniture/sofa.webp', o.x, GY - 14, 62, 1);
-      else if (o.k === 'mesa') { this.propImg(g, 'assets/interior09/furniture/mesa.webp', o.x, GY - 14, 72, 1); this.propImg(g, 'assets/interior10/props/radiocasete.webp', o.x, GY - 66, 24, 1); }
+      // interiores: ilustración del tramo con su propio suelo (a la velocidad del jugador, para que los pies no patinen), espejada al repetir
+      const f = im(`assets/lucha/vig_${S.kind}.webp`);
+      if (!ok(f)) { g.fillStyle = '#1a1210'; g.fillRect(0, 0, LW, LH); return; }
+      const w = LH * f.naturalWidth / f.naturalHeight;
+      for (let i = Math.floor(cam / w); i * w - cam < LW; i++) { g.save(); g.translate(i * w - cam, 0); if (i % 2) { g.translate(w, 0); g.scale(-1, 1); } g.drawImage(f, 0, 0, w + 0.5, LH); g.restore(); }
+      const lg = g.createRadialGradient(LW / 2, 60, 40, LW / 2, 150, 420); lg.addColorStop(0, 'rgba(0,0,0,0.12)'); lg.addColorStop(1, 'rgba(0,0,0,0.42)'); g.fillStyle = lg; g.fillRect(0, 0, LW, LH);   // los personajes destacan sobre el fondo
     },
     drawItem(g, k, x, y, rot, face, ground) {
       if (x < -40 || x > LW + 40) return;
